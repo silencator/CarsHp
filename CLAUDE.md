@@ -1,0 +1,133 @@
+# CarsHp: faceless car Shorts
+
+This repository makes vertical car Shorts: watchable, enjoyable explainers about cars
+(why a car is fast, how much it really costs, the stories behind famous models, the tricks of the
+car business). Each video takes one car, part or car moment and tells it as a story that ends on a twist.
+Read this file before starting any new video, and follow it without asking the person to explain the
+workflow or the rules again.
+
+**Scope:** cars only. Finance and money-psychology videos live in a separate repository
+(`silencator/Arian`); don't add them here. The rules below come from that channel, where the person
+approved them over three finished videos, and apply here too.
+
+## The workflow (always in this order)
+
+1. **Ideas.** When asked, propose 5 topics and recommend one. Each topic needs a hook, a breakdown, a twist and a one-line payoff.
+2. **Script.** Write it in the structure below, with short lines and no target length. The person decides length.
+   **The video is always exactly as long as the voiceover they send** (plus about 1 s of hold): a 2-minute voiceover makes a 2-minute video.
+3. **Voiceover.** The person makes it in **ElevenLabs** and sends the MP3. Do **not** try to clone,
+   pitch-shift or re-synthesize voices locally. It was tried (Chatterbox, Matchering, pitch shifting)
+   and the person rejected every result as robotic or unclear. Use the MP3 exactly as delivered.
+4. **Word timings.** Transcribe the MP3 with `faster-whisper` (`small.en`, `word_timestamps=True`) and save `words.json`
+   plus `words.js` (`window.WORDS = [...]`, each item `{w, s, e}`).
+5. **Storyboard first.** Render **6 key stills** (the person asks for "5 or 6 pictures") on one labelled sheet
+   (3×2, timecode + spoken line under each frame). Send it, then **wait for approval or fixes before
+   rendering the full video.** Check many more stills yourself first (20–30), to catch layout problems.
+6. **Render** the full MP4 only after approval (with sound effects). Send it, add a row to the video log, commit and push the project.
+
+## Script rules: "can't stop watching"
+
+The person wants scripts that make people watch to the end, save, share, comment and follow.
+
+1. **Hook in 1–2 s:** a contradiction or a shocking contrast, never an intro or a plain fact.
+   A spec is "info, not a hook" ("This car has 1,000 hp" ✗). A contradiction is a hook
+   ("This car has 1,000 hp. It's slower than a family hatchback off the line." ✓, if true).
+2. **Story, not list.** The person rejected listicles ("3 cars… the third one will shock you") as boring
+   and overused. Think like a top-tier creator: a story with stakes and characters, where every line raises
+   a question the next line answers. Beats: **hook → curiosity (remove easy explanations) → question
+   (say what the viewer wonders) → re-hook ("It's not X. Not Y. It's one thing.") → reveal → proof (simple
+   numbers) → unexpected twist that connects back → quotable payoff → ending.**
+3. **A new reveal every 3–5 s.** Cut any line that adds nothing new. Spec talk only when the number *is* the story.
+4. **Short lines:** about 10 words or fewer, one idea each.
+5. **Specific numbers**, never vague ("0–100 in 2.8 s", not "really fast").
+6. **Talk to "you".**
+7. **The "but" turn** about 70% of the way in, when attention drops.
+8. **A quotable payoff line** that people repeat and share.
+9. **Standalone ending, with no part 2 promised.** The person doesn't want to be committed to follow-up videos.
+   No follow-begging or pity lines; if there is a follow call, keep it short and identity-based.
+10. **Leave the viewer with something:** a fact they'll repeat to a friend, or something they can use
+    (how to spot a bad deal, why their own car does X).
+11. **Honest:** no invented statistics or made-up records. Check every real figure (prices, horsepower, times,
+    sales numbers, dates) before the script is final, and tell the person the sources. Frame examples as examples.
+
+## House style (carried over from the approved channel; change it only if the person asks)
+
+- **Format:** 1080×1350 (4:5), 60 fps, 20 Mbps (see Render settings). Length = the voiceover's length plus about 1 s of hold.
+- **Background:** warm cream paper, radial gradient `#EEE9E2` (centre) → `#CFC6BA` (edges), soft vignette,
+  very light animated grain. No clutter.
+- **Colours:** ink `#221d19`, soft ink `#3a332d`, muted labels `#7a7068`, **one accent: orange `#D9772B`**,
+  used for key numbers (price, hp, speed, time) only.
+- **Top line:** Inter Medium 46px, building **word by word in sync with the voice**. Each word blurs in
+  (blur 12→0, y+10→0, about 0.3 s, ease-out). The full line is laid out centred from the start.
+- **Big word:** Playfair Display *Italic* 500, 178px (auto-shrink to fit 950px). The key word or number of the
+  line, **not** repeated in the top line. Black for words, orange for numbers. Blur 22→0 plus scale 1.06→1 in;
+  blur out when replaced.
+- **Bottom counter:** spaced-caps label (17px, letter-spacing .32em, muted) plus a big Inter ExtraBold number
+  that **rolls** to its value with slight motion blur.
+- **Hero object:** a clean, minimal, softly shaded drawing (a car, an engine, a part) with a soft shadow.
+  No photos, no real footage.
+- **Labels on parts:** thin black leader line + dot + spaced-caps label ending in a period ("TURBO.").
+- **Icons:** thin line icons in white circles with a soft shadow, spaced-caps caption underneath.
+- **Pacing:** a new visual beat every 1–2 seconds, always landing on the spoken word.
+- **No static start, no fade-in from empty:** the video must grab attention from frame 1, or people skip.
+  The hero is **already fully on screen at t=0** and **already moving** (wheels turning, slow push-in, a
+  car rolling). Only the **text** has an entrance transition, starting with the first spoken word.
+  Something visibly changes in the first second. Check the stills at t=0 and t=0.5 before sending the storyboard.
+- **Clean text, always:** text (labels, captions, badges, counters, big words) must **never touch or overlap**
+  objects, lines or other text. Keep clear space around every piece of text. If an object has to pass where a
+  label is, fade the label out for that moment. Check this in the stills before sending the storyboard.
+- **Brands:** never draw a manufacturer's real logo, badge or grille emblem, or copy real documents or real
+  race footage. Draw generic cars that suggest the shape (a low wedge supercar, a boxy SUV) without
+  copying a trademarked design detail. Saying the car's name in the script is fine.
+
+## Motion and storytelling
+
+1. **Show what the voice says.** Every line gets a visible **action**, not just text over an object
+   ("floors it" → the car launches, speed lines, the counter rolls; "the turbo spools" → a cutaway turbo spins up).
+2. **Mini-scenes:** move through 3–7 simple places (showroom, road, track, factory, garage, gas station…),
+   joined by smooth camera moves (pan, push-in, zoom through an object), never hard cuts.
+3. **Simple characters:** minimal, faceless figures (head, body, arms) in the palette that walk, drive, point and react.
+4. **Objects that act:** doors open, wheels spin, needles sweep, gauges fill, keys turn, lights flick on, price tags flip.
+5. **Sound effects:** subtle sounds on actions (whoosh on transitions, pop on number reveals, click for a key or
+   door, a soft engine rumble or rev on launches), mixed well under the voice (SFX about −20 to −26 dB below it).
+   Make them with `tools/make_sfx.py` (synthesised, no licences needed) or use CC0 sources and note the licences
+   in the video folder. No music unless asked.
+6. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
+   repeating the last video's tricks.
+
+## Video log (devices used, so they aren't repeated by default)
+
+| Video | Folder | Hero object | Devices used |
+|---|---|---|---|
+
+Add a row after every finished video.
+
+## Technical setup
+
+- Each video is a folder (e.g. `my-car-video/`) with `index.html` (the whole animation is one deterministic
+  `seek(t)` function driven by `words.js`, exposing `window.seek`, `window.DUR` and `window.ready`),
+  `words.js`/`words.json`, `assets/voice.mp3`, `assets/fonts/` (copy from the repo's `assets/fonts/`:
+  Playfair Display Italic woff2; Inter is installed system-wide) and, once made, `assets/mix.wav` (voice + SFX).
+- **`example-video/` is a working reference** ("How TikTok Paid Me" from the finance channel): copy its structure
+  and helpers (easing `E`, `prog`, `set`, the `TOPS`/`BIGS` text system, the camera that slides between scenes),
+  not its visuals. Its audio isn't included.
+- Render from inside the video folder:
+  `node ../tools/render.cjs stills <dir> t1 t2 …` for stills, and
+  `node ../tools/render.cjs video out/<name>_4x5_1080p60.mp4 60` for the MP4 (Playwright screenshots piped into
+  FFmpeg; uses `assets/mix.wav` if present, otherwise `assets/voice.mp3`; loudness −14 LUFS). About 13–20 frames
+  per second, so a 75 s video takes about 6 minutes.
+- 20 Mbps renders are about 150 MB per minute, over GitHub's 100 MB file limit. `out/` and `*.mp4` are in
+  `.gitignore`: send the MP4 to the person directly and commit only the project files.
+- Python tools (faster-whisper, numpy, soundfile, PIL) go in a venv in the scratchpad; PyTorch's own download
+  host is blocked, so install from PyPI.
+- The HyperFrames plugin CLI failed in this environment ("Invalid HyperFrames plugin release"), so the plain
+  Playwright + FFmpeg pipeline is used instead.
+
+## Render settings (the person's choice)
+
+**1080×1350 (4:5), 60 fps, 20 Mbps** (H.264 `-b:v 20M -maxrate 24M -bufsize 40M`), AAC 256k, −14 LUFS.
+
+### 4:5 layout (positions on the 1080×1350 stage)
+- Top line at top 92px; big word box at top 148px, height 220px, font 178px (auto-fit to 950px).
+- Bottom counter at top 1142px, number 84px.
+- The hero/scene area is the band between about y 400 and y 1120.
