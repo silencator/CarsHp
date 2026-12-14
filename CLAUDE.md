@@ -49,6 +49,11 @@ The person wants scripts that make people watch to the end, save, share, comment
     (how to spot a bad deal, why their own car does X).
 11. **Honest:** no invented statistics or made-up records. Check every real figure (prices, horsepower, times,
     sales numbers, dates) before the script is final, and tell the person the sources. Frame examples as examples.
+12. **Only 10/10 scripts, first time.** The person doesn't want to waste time on drafts. Before sending a script,
+    review it yourself against every rule above, line by line: hook strength, no list-like stretches, a character
+    early, stakes on the twist, a reveal every 3–5 s, no contradictions or unanswered "why?" beats, every fact
+    verified, and a quotable payoff that loops back to the hook. Rewrite until nothing is left to fix, and send
+    only that final version (with sources), never a weaker draft to be rated and improved later.
 
 ## House style (carried over from the approved channel; change it only if the person asks)
 
