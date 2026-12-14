@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ferrari Didn't Choose Red</title>
+<style>
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+:root { --ink:#221d19; --soft:#3a332d; --muted:#7a7068; --orange:#D9772B; --red:#C8322B; --blue:#3E5F93; --paper:#FBF8F4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse 72% 62% at 50% 50%, #EEE9E2 0%, #E8E2DA 45%, #DAD2C8 80%, #CFC6BA 100%); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; pointer-events: none; }
+.scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 540px 760px; display: none; }
+.a { position: absolute; left: 0; top: 0; }
+.topline { position: absolute; left: 40px; right: 40px; top: 92px; text-align: center; font-size: 46px; font-weight: 500; letter-spacing: -0.015em; color: var(--soft); white-space: nowrap; }
+.topline span { display: inline-block; margin: 0 .12em; }
+.big { position: absolute; left: 0; right: 0; top: 148px; height: 220px; display: flex; align-items: center; justify-content: center;
+  font-family: "Playfair"; font-style: italic; font-weight: 500; font-size: 178px; letter-spacing: -0.02em; white-space: pre; line-height: 1; }
+.big span { display: inline-block; }
+.big .o { color: var(--orange); } .big .r { color: var(--red); } .big .b { color: var(--blue); }
+.klab { font-size: 17px; font-weight: 700; letter-spacing: .32em; color: var(--muted); white-space: nowrap; }
+.cap { position: absolute; width: 400px; margin-left: -200px; text-align: center; }
+.shadow { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(60,40,25,.3), rgba(60,40,25,0) 70%); }
+.icon { position: absolute; width: 220px; margin-left: -110px; text-align: center; }
+.icon .c { width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(70,50,30,.14), 0 2px 4px rgba(70,50,30,.08); }
+.icon svg { width: 54px; height: 54px; overflow: visible; }
+.icon .t { margin-top: 14px; }
+.chip { position: absolute; width: 104px; height: 240px; margin-left: -52px; border-radius: 12px; background: var(--paper); box-shadow: 0 10px 22px rgba(70,50,30,.18); transform-origin: 52px 228px; overflow: hidden; }
+.chip .sw { position: absolute; left: 8px; right: 8px; top: 8px; height: 164px; border-radius: 7px; }
+.chip i { position: absolute; left: 14px; height: 6px; border-radius: 3px; background: #E2DAD0; }
+.stamp { position: absolute; padding: 10px 20px 10px 26px; border: 5px solid var(--red); border-radius: 10px; background: rgba(251,248,244,.96); color: var(--red);
+  font-size: 30px; font-weight: 800; letter-spacing: .26em; white-space: nowrap; box-shadow: 0 8px 18px rgba(70,50,30,.18); }
+.tag { position: absolute; width: 104px; height: 52px; margin-left: -52px; border-radius: 9px; background: var(--paper); box-shadow: 0 6px 14px rgba(70,50,30,.22);
+  display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; letter-spacing: .24em; padding-left: .24em; color: var(--ink); }
+.tag::before { content: ""; position: absolute; left: 8px; top: 21px; width: 9px; height: 9px; border-radius: 50%; background: #CFC6BA; }
+.coin { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #EDBE7E, #D59A55 50%, #B97B3C);
+  color: #5A3612; font-weight: 800; font-size: 23px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px rgba(90,55,20,.25); }
+.cell { position: absolute; width: 58px; height: 58px; border-radius: 12px; background: var(--paper); box-shadow: 0 4px 10px rgba(70,50,30,.12); display: flex; align-items: center; justify-content: center; }
+.cell.e { background: transparent; box-shadow: inset 0 0 0 2px #CFC6BA; }
+#bottom { position: absolute; left: 0; right: 0; top: 1142px; text-align: center; }
+#blabel { font-size: 17px; font-weight: 600; letter-spacing: .32em; color: var(--muted); }
+#bnum { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--orange); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+ <!-- S1: the red car on the road, swatch fan, stamp, roundel, crossed icons -->
+ <div class="scene" id="s1">
+  <svg class="a" id="road1" width="1080" height="1350"></svg>
+  <svg class="a" id="speed1" width="1080" height="1350"></svg>
+  <div class="shadow" id="sh1" style="left:230px;top:968px;width:640px;height:46px"></div>
+  <div class="a" id="car1"></div>
+  <div class="a" id="fan1"></div>
+  <div class="stamp a" id="stamp">ASSIGNED.</div>
+  <div class="icon" id="ic0" style="left:330px;top:470px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26v12h8l22 12V14L18 26z"/><path d="M18 38l4 14h8l-3-11"/><path d="M48 24c3 2 4 5 4 8s-1 6-4 8"/></svg></div><div class="t klab">MARKETING.</div></div>
+  <div class="icon" id="ic1" style="left:750px;top:470px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg></div><div class="t klab">FAVOURITE.</div></div>
+  <svg class="a" id="x1" width="1080" height="1350" style="overflow:visible"><path id="x1a" d="M292 486 L368 562" stroke="#D9772B" stroke-width="9" stroke-linecap="round"/><path id="x1b" d="M368 486 L292 562" stroke="#D9772B" stroke-width="9" stroke-linecap="round"/>
+    <path id="x1c" d="M712 486 L788 562" stroke="#D9772B" stroke-width="9" stroke-linecap="round"/><path id="x1d" d="M788 486 L712 562" stroke="#D9772B" stroke-width="9" stroke-linecap="round"/></svg>
+ </div>
+
+ <!-- S2: the paint can: rosso = red, corsa = race -->
+ <div class="scene" id="s2">
+  <div class="shadow" id="sh2" style="left:330px;top:1010px;width:420px;height:50px"></div>
+  <svg class="a" id="can2" width="1080" height="1350" style="overflow:visible"></svg>
+  <div class="klab cap" id="def0" style="left:540px;top:772px;font-size:24px;color:#FBF8F4">ROSSO = RED.</div>
+  <div class="klab cap" id="def1" style="left:540px;top:826px;font-size:24px;color:#FBF8F4">CORSA = RACE.</div>
+ </div>
+
+ <!-- S3: who picks? team, driver, country -->
+ <div class="scene" id="s3">
+  <div class="shadow" id="sh3" style="left:230px;top:968px;width:640px;height:46px"></div>
+  <svg class="a" id="pole3" width="1080" height="1350" style="overflow:visible"><defs><linearGradient id="flagG" x1="0" x2="1"><stop id="fg0" offset="0"/><stop id="fg1" offset=".333"/><stop id="fg2" offset=".333"/><stop id="fg3" offset=".666"/><stop id="fg4" offset=".666"/><stop id="fg5" offset="1"/></linearGradient></defs>
+    <g id="flagG3"><rect x="536" y="0" width="8" height="560" rx="4" fill="#8f8880"/><circle cx="540" cy="0" r="10" fill="#D9C9AE"/><path id="flag3" fill="url(#flagG)" stroke="rgba(60,40,25,.15)" stroke-width="2"/></g></svg>
+  <div class="a" id="car3"></div>
+  <svg class="a" id="bub3" width="1080" height="1350" style="overflow:visible"><g id="bub3g">
+    <ellipse cx="540" cy="560" rx="150" ry="92" fill="#FBF8F4" style="filter:drop-shadow(0 10px 20px rgba(70,50,30,.16))"/><circle cx="510" cy="676" r="16" fill="#FBF8F4"/><circle cx="496" cy="710" r="9" fill="#FBF8F4"/>
+    <path id="dr0" d="M0 -30 C 12 -12 20 0 20 10 a20 20 0 0 1 -40 0 C -20 0 -12 -12 0 -30Z" fill="#C8322B"/><path id="dr1" d="M0 -30 C 12 -12 20 0 20 10 a20 20 0 0 1 -40 0 C -20 0 -12 -12 0 -30Z" fill="#3E5F93"/><path id="dr2" d="M0 -30 C 12 -12 20 0 20 10 a20 20 0 0 1 -40 0 C -20 0 -12 -12 0 -30Z" fill="#2F5B43"/></g></svg>
+  <div class="a" id="team3"></div><div class="a" id="drv3"></div>
+  <svg class="a" id="no3" width="1080" height="1350" style="overflow:visible"><g id="no3a"><circle r="24" fill="#D9772B"/><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><g id="no3b"><circle r="24" fill="#D9772B"/><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>
+ </div>
+
+ <!-- S4: 1900, nation against nation, three lanes -->
+ <div class="scene" id="s4">
+  <svg class="a" id="road4" width="1080" height="1350"></svg>
+  <div class="a" id="v0"></div><div class="a" id="v1"></div><div class="a" id="v2"></div>
+  <svg class="a" id="dust4" width="1080" height="1350" style="overflow:visible"></svg>
+  <div class="klab a" id="vl0" style="left:600px;top:512px">GERMANY.</div>
+  <div class="klab a" id="vl1" style="left:640px;top:702px">FRANCE.</div>
+  <div class="klab a" id="vl2" style="left:620px;top:892px">AMERICA.</div>
+  <svg class="a" id="q4" width="1080" height="1350" style="overflow:visible"><g id="q4g"><circle r="30" fill="#FBF8F4" style="filter:drop-shadow(0 6px 12px rgba(70,50,30,.18))"/><text y="13" text-anchor="middle" font-family="Playfair" font-style="italic" font-size="44" fill="#C8322B">?</text></g></svg>
+ </div>
+
+ <!-- S5: America switches, red flies to Italy, one man -->
+ <div class="scene" id="s5">
+  <div class="shadow" id="sh5" style="left:250px;top:970px;width:600px;height:44px"></div>
+  <svg class="a" id="spot5" width="1080" height="1350"><defs><linearGradient id="spotG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>
+    <polygon points="500,400 580,400 900,1000 200,1000" fill="url(#spotG)"/></svg>
+  <div class="a" id="us5"></div>
+  <div class="a" id="it5"></div>
+  <div class="a" id="enzo5"></div>
+  <svg class="a" id="blob5" width="1080" height="1350" style="overflow:visible"><g id="blobG"><path d="M0 -34 C 26 -34 36 -14 34 4 C 32 24 18 34 0 34 C -20 34 -34 22 -34 2 C -34 -18 -22 -34 0 -34Z" fill="#C8322B"/><ellipse cx="-10" cy="-14" rx="9" ry="6" fill="rgba(255,255,255,.35)"/></g>
+    <g id="drops5"></g><g id="flash5"></g></svg>
+  <div class="klab a" id="usl5" style="left:120px;top:668px;width:320px;text-align:center">AMERICA.</div>
+  <div class="klab cap" id="itl5" style="left:550px;top:1018px">ITALY.</div>
+ </div>
+
+ <!-- S6: 97 years in red, except once -->
+ <div class="scene" id="s6"><div class="a" id="grid6"></div>
+  <svg class="a" id="ring6" width="1080" height="1350" style="overflow:visible;z-index:9"><circle id="ring6c" r="50" fill="none" stroke="#D9772B" stroke-width="5"/></svg></div>
+
+ <!-- S7: 1964, title on the line, Enzo vs officials -->
+ <div class="scene" id="s7">
+  <svg class="a" id="rope7" width="1080" height="1350" style="overflow:visible"><rect x="104" y="560" width="14" height="420" rx="5" fill="#8f8880"/><rect x="962" y="560" width="14" height="420" rx="5" fill="#8f8880"/>
+    <path id="ropeP" fill="none" stroke="#3a332d" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="a" id="troph7"></div>
+  <div class="a" id="enzo7"></div><div class="a" id="off7a"></div><div class="a" id="off7b"></div>
+  <svg class="a" id="bolt7" width="1080" height="1350" style="overflow:visible"><path id="boltP" fill="none" stroke="#D9772B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path id="boltQ" fill="none" stroke="#221d19" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <svg class="a" id="paper7" width="1080" height="1350" style="overflow:visible"><g id="paperG"><rect x="-56" y="-72" width="112" height="144" rx="8" fill="#FBF8F4" style="filter:drop-shadow(0 8px 14px rgba(70,50,30,.2))"/>
+    <rect x="-38" y="-52" width="76" height="6" rx="3" fill="#D8CFC4"/><rect x="-38" y="-38" width="60" height="6" rx="3" fill="#D8CFC4"/><rect x="-38" y="-24" width="70" height="6" rx="3" fill="#D8CFC4"/>
+    <path id="pX1" d="M-30 0 L30 50" stroke="#D9772B" stroke-width="10" stroke-linecap="round"/><path id="pX2" d="M30 0 L-30 50" stroke="#D9772B" stroke-width="10" stroke-linecap="round"/></g></svg>
+  <svg class="a" id="bang7" width="1080" height="1350" style="overflow:visible"><g id="bangG"><circle r="26" fill="#221d19"/><rect x="-4" y="-15" width="8" height="19" rx="3" fill="#fff"/><circle cy="11" r="4" fill="#fff"/></g></svg>
+ </div>
+
+ <!-- S8: repainted white and blue, wins the title -->
+ <div class="scene" id="s8">
+  <div class="shadow" id="sh8" style="left:200px;top:935px;width:690px;height:50px"></div>
+  <div class="a" id="f8"></div>
+  <svg class="a" id="roller8" width="1080" height="1350" style="overflow:visible"><g id="rollG"><rect x="-26" y="-140" width="52" height="280" rx="24" fill="#F3EFE8" stroke="#CFC6BA" stroke-width="3"/>
+    <path d="M26 -100 H70 V-220" fill="none" stroke="#6b645d" stroke-width="8" stroke-linejoin="round"/><rect x="58" y="-330" width="24" height="120" rx="10" fill="#3a332d"/></g></svg>
+  <div class="klab cap" id="nart8" style="left:540px;top:1000px">ENTERED BY NART.</div>
+  <svg class="a" id="cheq8" width="1080" height="1350" style="overflow:visible"><rect x="796" y="412" width="8" height="250" rx="4" fill="#6b645d"/><g id="cheqG"></g></svg>
+  <div class="a" id="troph8"></div>
+  <svg class="a" id="conf8" width="1080" height="1350" style="overflow:visible"></svg>
+ </div>
+
+ <!-- S9: 1968, the colours go to auction -->
+ <div class="scene" id="s9">
+  <svg class="a" id="cal9" width="1080" height="1350" style="overflow:visible"></svg>
+  <div class="shadow" style="left:100px;top:982px;width:880px;height:40px"></div>
+  <div class="a" style="left:110px;top:956px;width:860px;height:30px;border-radius:8px;background:linear-gradient(#FBF8F4,#E8E0D5);box-shadow:0 6px 14px rgba(70,50,30,.14)"></div>
+  <div class="a" id="cans9"></div>
+  <div class="a" id="tags9"></div>
+  <div class="a" id="coins9"></div>
+  <div class="icon" id="cig9" style="left:540px;top:450px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="22" width="32" height="34" rx="3"/><path d="M16 32h32"/><path d="M24 22v-10M31 22v-14M38 22v-9"/></svg></div><div class="t klab">SPONSOR.</div></div>
+  <svg class="a" id="gavel9" width="1080" height="1350" style="overflow:visible"><g id="gavG"><rect x="-8" y="-6" width="16" height="150" rx="7" fill="#7a5638"/>
+    <g transform="translate(0 -6)"><rect x="-60" y="-30" width="120" height="56" rx="12" fill="#6b4a2f"/><rect x="-46" y="-30" width="12" height="56" fill="#C9A24A"/><rect x="34" y="-30" width="12" height="56" fill="#C9A24A"/></g></g></svg>
+  <div class="klab a" id="cl0" style="top:1008px">BRITAIN.</div><div class="klab a" id="cl1" style="top:1008px">GERMANY.</div><div class="klab a" id="cl2" style="top:1008px">FRANCE.</div><div class="klab a" id="cl3" style="top:1008px">USA.</div><div class="klab a" id="cl4" style="top:1008px">ITALY.</div>
+ </div>
+
+ <!-- S10: back to red, never left, refused to give it back -->
+ <div class="scene" id="s10">
+  <svg class="a" id="road10" width="1080" height="1350"></svg>
+  <svg class="a" id="speed10" width="1080" height="1350"></svg>
+  <div class="shadow" style="left:230px;top:968px;width:640px;height:46px"></div>
+  <svg class="a" id="pour10" width="1080" height="1350" style="overflow:visible"><rect id="pourR" x="520" width="40" rx="20" fill="#C8322B"/><g id="spl10"></g></svg>
+  <div class="a" id="car10"></div>
+  <div class="a" id="fan10"></div>
+  <svg class="a" id="arm10" width="1080" height="1350" style="overflow:visible"><g id="armG"><rect x="0" y="-22" width="520" height="44" rx="22" fill="#a39b92"/><rect x="-6" y="-24" width="30" height="48" rx="10" fill="#8f8880"/>
+    <circle cx="-22" cy="0" r="30" fill="#6b645d"/><rect x="-60" y="-30" width="36" height="16" rx="8" fill="#6b645d"/><rect x="-60" y="14" width="36" height="16" rx="8" fill="#6b645d"/></g></svg>
+  <svg class="a" id="glow10" width="1080" height="1350" style="overflow:visible"></svg>
+ </div>
+
+ <div id="tops"></div>
+ <div id="bigs"></div>
+ <div id="bottom"><div id="blabel"></div><div id="bnum"></div></div>
+ <svg id="grain" width="1080" height="1350"><filter id="gf"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gf)"/></svg>
+</div>
+<script src="words.js"></script>
+<script>
+const E = { lin: x => x, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, d, e = 'out') => E[e](clamp((t - s) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+function set(el, o, tf, blur) { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf;
+  el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'; el.style.visibility = o < 0.002 ? 'hidden' : 'visible'; }
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const W = window.WORDS, wt = i => W[i].s;
+const DUR = Math.ceil((W[W.length - 1].e + 1.3) * 10) / 10;
+const RED = '#C8322B', BLUE = '#3E5F93', GREEN = '#2F5B43', WHITE = '#F3EFE8', GREY = '#B9B2A9', GOLD = '#C9A24A', YEL = '#E0B53F', SILV = '#B9B6B2';
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const shade = (h, f) => 'rgb(' + hx(h).map(v => Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))).join(',') + ')';
+const grad = (id, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c, .3)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.28)}"/></linearGradient>`;
+const rot = (id, a, cx, cy) => $(id).setAttribute('transform', `rotate(${a.toFixed(1)} ${cx} ${cy})`);
+
+// ---------- text ----------
+function L(start, i0, i1) { const ws = []; for (let i = i0; i <= i1; i++) if (W[i].w) ws.push([W[i].w, wt(i)]); return [start, ws]; }
+const TOPS = [ L(0, 0, 2), L(wt(4), 4, 5), L(wt(8), 8, 9), L(wt(12), 12, 12), L(wt(14), 14, 15), L(wt(18), 18, 23), L(wt(28), 28, 33),
+  L(wt(35), 35, 36), L(wt(38), 38, 39), L(wt(41), 41, 41), L(wt(43), 43, 46), L(wt(50), 50, 51), L(wt(53), 53, 54), L(wt(56), 56, 56),
+  L(wt(58), 58, 60), L(wt(62), 62, 65), L(wt(69), 69, 72), L(wt(74), 74, 78), L(wt(80), 80, 86), L(wt(89), 89, 89), L(wt(91), 91, 94),
+  L(wt(99), 99, 104), L(wt(106), 106, 109), L(wt(111), 111, 116), L(wt(120), 120, 123), L(wt(125), 125, 126), L(wt(128), 128, 131),
+  L(wt(133), 133, 138), L(wt(141), 141, 146), L(wt(149), 149, 152), L(wt(154), 154, 154), L(wt(157), 157, 159), L(wt(161), 161, 164) ];
+const B = (t, parts, extra = {}) => Object.assign({ t, parts: parts.map(p => [p[0], p[1] || '', p[2] ?? t]) }, extra);
+const BIGS = [
+  B(wt(3), [['red.', 'r']]), B(wt(6), [['assigned.']]), B(wt(10), [['jersey number.']]), B(wt(13), [['marketing.']]), B(wt(16), [['favourite colour.']]),
+  B(wt(24), [['Rosso corsa.', 'r']]), B(wt(26), [['Racing red.', 'r']]), B(wt(34), [['colour?']]), B(wt(37), [['team.']]), B(wt(40), [['driver.']]),
+  B(wt(42), [['country.']]), B(wt(47), [['nation'], [' against', '', wt(48)], [' nation.', '', wt(49)]]), B(wt(52), [['white.']]), B(wt(55), [['blue.', 'b']]),
+  B(wt(57), [['red?', 'r']]), B(wt(61), [['America.']]), B(wt(66), [['white'], [' and', '', wt(67)], [' blue.', 'b', wt(68)]]), B(wt(73), [['red.', 'r']]),
+  B(wt(79), [['famous.']]), B(wt(87), [['100 years.', 'o']]), B(wt(90), [['once.']]), B(wt(96), [['on the line.']]), B(wt(105), [['officials.']]),
+  B(wt(110), [['unthinkable.']]), B(wt(117), [['white'], [' and', '', wt(118)], [' blue.', 'b', wt(119)]]), B(wt(124), [['anyway.']]), B(wt(127), [['later.']]),
+  B(wt(132), [['paint.']]), B(wt(139), [['cigarette'], [' brand.', '', wt(140)]]), B(wt(148), [['sold.']]), B(wt(153), [['red.', 'r']]), B(wt(155), [['never left.']]),
+  B(wt(160), [['red.', 'r']]), B(wt(165), [['give it back.']], { end: 999 }) ];
+BIGS.forEach((b, i) => { if (b.end) return; const nb = BIGS[i + 1] ? BIGS[i + 1].t : 999;
+  const nt = (TOPS.find(l => l[0] > b.t + 0.05) || [999])[0]; b.end = Math.min(nb, nt); });
+TOPS.forEach((l, i) => { const d = document.createElement('div'); d.className = 'topline'; d.id = 'top' + i;
+  l[1].forEach(w => { const s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); }); $('tops').appendChild(d); });
+BIGS.forEach((b, i) => { const d = document.createElement('div'); d.className = 'big'; d.id = 'big' + i;
+  const inner = document.createElement('span'); inner.className = 'inner';
+  b.parts.forEach(p => { const s = document.createElement('span'); s.textContent = p[0]; s.className = p[1]; inner.appendChild(s); });
+  d.appendChild(inner); $('bigs').appendChild(d); });
+function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { const w = n.getBoundingClientRect().width;
+  if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
+
+// ---------- builders ----------
+function wheel(id, cx, cy, r, n = 5) { let s = '';
+  for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; s += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * r * .6).toFixed(1)}" y2="${(cy + Math.sin(a) * r * .6).toFixed(1)}" stroke="#8f8880" stroke-width="${(r * .13).toFixed(1)}" stroke-linecap="round"/>`; }
+  return `<g id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#221d19"/><circle cx="${cx}" cy="${cy}" r="${(r * .66).toFixed(1)}" fill="#d6d1cb"/>${s}<circle cx="${cx}" cy="${cy}" r="${(r * .17).toFixed(1)}" fill="#6b645d"/></g>`; }
+function spoked(id, cx, cy, r) { let s = '';
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * r).toFixed(1)}" y2="${(cy + Math.sin(a) * r).toFixed(1)}" stroke="#6b645d" stroke-width="2.2"/>`; }
+  return `<g id="${id}">${s}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#221d19" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="6" fill="#3a332d"/></g>`; }
+function layers(id, body, base, paint, stripes) {
+  return `<defs>${grad(id + 'gb', base)}${grad(id + 'gp', paint)}<clipPath id="${id}bc"><path d="${body}"/></clipPath>
+    <clipPath id="${id}wc"><rect id="${id}wr" x="0" y="-60" width="0" height="400"/></clipPath><clipPath id="${id}sc"><rect id="${id}sr" x="0" y="-60" width="0" height="400"/></clipPath></defs>
+    <path d="${body}" fill="url(#${id}gb)"/><g clip-path="url(#${id}wc)"><path d="${body}" fill="url(#${id}gp)"/></g>
+    ${stripes ? `<g clip-path="url(#${id}sc)"><g clip-path="url(#${id}bc)">${stripes}</g></g>` : ''}`; }
+const SUPER = 'M30 150 L30 122 Q36 102 92 96 L226 82 Q298 44 378 44 Q432 46 482 90 L598 110 Q630 116 632 140 L630 160 Q628 170 610 170 L44 170 Q30 168 30 150 Z';
+function supercar(id, base, paint) {
+  return `<svg width="660" height="230" style="overflow:visible">${layers(id, SUPER, base, paint)}
+    <g clip-path="url(#${id}bc)"><circle cx="150" cy="172" r="54" fill="#2a2420"/><circle cx="500" cy="172" r="54" fill="#2a2420"/><path d="M40 126 L604 116" stroke="rgba(255,255,255,.28)" stroke-width="3"/></g>
+    <path d="M246 86 Q302 54 376 54 Q420 56 458 90 Z" fill="#2b2622"/><path d="M300 62 Q336 56 370 58 L350 86 L292 86 Z" fill="rgba(255,255,255,.13)"/>
+    <path d="M236 118 L306 110 L296 138 L240 140 Z" fill="rgba(20,15,12,.5)"/><path d="M262 94 L268 158" stroke="rgba(0,0,0,.16)" stroke-width="2" fill="none"/>
+    <path d="M558 112 L604 118 L600 127 L564 122 Z" fill="#F4EFE6"/><rect x="30" y="118" width="12" height="10" rx="3" fill="#5a1d18"/>
+    <g id="${id}rd" style="transform-origin:372px 126px"><circle cx="372" cy="126" r="25" fill="#F7F3EC" stroke="rgba(0,0,0,.12)" stroke-width="2"/><text id="${id}rn" x="372" y="136" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#221d19">1</text></g>
+    ${wheel(id + 'w0', 150, 172, 44)}${wheel(id + 'w1', 500, 172, 44)}</svg>`; }
+const VINT = 'M48 108 L48 84 Q48 70 64 70 L148 70 L158 58 L174 58 L174 76 L260 78 Q276 80 276 94 L276 108 Z';
+function vintage(id, base, paint, stripe) {
+  const st = stripe ? `<rect x="40" y="82" width="240" height="7" fill="${stripe}"/><rect x="40" y="94" width="240" height="7" fill="${stripe}"/>` : '';
+  return `<svg width="320" height="180" style="overflow:visible"><g id="${id}pn"><line x1="58" y1="72" x2="58" y2="4" stroke="#6b645d" stroke-width="3"/><path id="${id}pf" fill="#a39b92"/></g>
+    <rect x="40" y="106" width="238" height="7" rx="3" fill="#3a332d"/>${layers(id, VINT, base, paint, st)}
+    <rect x="273" y="72" width="10" height="38" rx="2" fill="#8f8880"/><rect x="108" y="48" width="30" height="28" rx="10" fill="#3a332d"/><circle cx="122" cy="38" r="13" fill="#221d19"/>
+    <rect x="112" y="34" width="21" height="5" rx="2" fill="#8f8880"/><path d="M134 58 L156 52" stroke="#3a332d" stroke-width="7" stroke-linecap="round"/><ellipse cx="160" cy="50" rx="3" ry="11" fill="none" stroke="#221d19" stroke-width="3"/>
+    <path d="M36 112 A40 40 0 0 1 114 112" fill="none" stroke="#3a332d" stroke-width="4"/><path d="M199 112 A40 40 0 0 1 277 112" fill="none" stroke="#3a332d" stroke-width="4"/>
+    ${spoked(id + 'w0', 75, 128, 34)}${spoked(id + 'w1', 238, 128, 34)}</svg>`; }
+const CIG = 'M40 118 Q42 92 110 88 L262 86 Q300 66 346 84 L480 86 Q560 90 588 112 Q594 124 582 132 Q540 144 470 146 L110 146 Q42 144 40 118 Z';
+function cigar(id, base, paint, stripe) {
+  const st = stripe ? `<rect x="30" y="96" width="580" height="9" fill="${stripe}"/><rect x="30" y="111" width="580" height="9" fill="${stripe}"/>` : '';
+  return `<svg width="620" height="210" style="overflow:visible"><path d="M70 128 L10 122" stroke="#8f8880" stroke-width="7" stroke-linecap="round"/><path d="M72 136 L14 134" stroke="#8f8880" stroke-width="7" stroke-linecap="round"/>
+    ${layers(id, CIG, base, paint, st)}<g clip-path="url(#${id}bc)"><path d="M50 104 L580 106" stroke="rgba(255,255,255,.25)" stroke-width="3"/></g>
+    <path d="M250 88 Q296 70 336 86 Z" fill="#2b2622"/><circle cx="292" cy="66" r="20" fill="#221d19"/><path d="M296 59 h15 a5 5 0 0 1 0 10 h-15 Z" fill="#8f8880"/>
+    <path d="M336 86 L322 64 L330 64 L348 86 Z" fill="rgba(190,210,222,.6)"/><ellipse cx="589" cy="118" rx="5" ry="12" fill="#2b2622"/>
+    <circle cx="430" cy="114" r="21" fill="#F7F3EC" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+    <path d="M130 150 L170 128 M478 152 L450 126" stroke="#3a332d" stroke-width="5"/>${wheel(id + 'w0', 130, 152, 46)}${wheel(id + 'w1', 478, 154, 42)}</svg>`; }
+function mini(c, stripe) {
+  return `<svg width="50" height="22" viewBox="30 50 580 120"><path d="${CIG}" fill="${c}" stroke="${c === WHITE ? '#CFC6BA' : 'none'}" stroke-width="6"/>
+    ${stripe ? `<rect x="40" y="98" width="550" height="11" fill="${stripe}"/><rect x="40" y="116" width="550" height="11" fill="${stripe}"/>` : ''}
+    <circle cx="292" cy="68" r="22" fill="#221d19"/><circle cx="130" cy="150" r="40" fill="#221d19"/><circle cx="478" cy="152" r="38" fill="#221d19"/></svg>`; }
+function figure(id, body, arm, head, extra = '') {
+  return `<svg viewBox="0 0 120 250" width="132" height="275" style="overflow:visible">
+    <g id="${id}lL"><path d="M52 160 L48 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g><g id="${id}lR"><path d="M68 160 L72 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g>
+    <rect x="32" y="70" width="56" height="100" rx="28" fill="${body}"/>
+    <g id="${id}aL"><path d="M38 86 L28 150" stroke="${arm}" stroke-width="13" stroke-linecap="round"/></g><g id="${id}aR"><path d="M82 86 L92 150" stroke="${arm}" stroke-width="13" stroke-linecap="round"/><g id="${id}tool"></g></g>
+    <g id="${id}h"><circle cx="60" cy="40" r="28" fill="${head}"/>${extra}</g></svg>`; }
+function walk(id, t, moving, reachR = 0, reachL = 0) { const sw = moving ? Math.sin(t * 11) * 14 : 0;
+  rot(id + 'lL', sw, 52, 160); rot(id + 'lR', -sw, 68, 160); rot(id + 'aL', -sw * .8 + 70 * reachL, 38, 86); rot(id + 'aR', sw * .8 - 70 * reachR, 82, 86); }
+function trophy(id) { return `<svg width="140" height="160" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#B8862F"/><stop offset=".4" stop-color="#F1CD7A"/><stop offset="1" stop-color="#A8772A"/></linearGradient></defs>
+  <path d="M34 26 Q8 24 10 46 Q12 64 40 68" fill="none" stroke="url(#${id})" stroke-width="8"/><path d="M106 26 Q132 24 130 46 Q128 64 100 68" fill="none" stroke="url(#${id})" stroke-width="8"/>
+  <path d="M30 10 H110 Q110 80 70 92 Q30 80 30 10 Z" fill="url(#${id})"/><rect x="62" y="90" width="16" height="30" fill="url(#${id})"/>
+  <rect x="38" y="118" width="64" height="16" rx="3" fill="#3a332d"/><rect x="30" y="132" width="80" height="18" rx="4" fill="#2a2420"/></svg>`; }
+function can(id, c) { return `<svg width="130" height="170" viewBox="0 0 130 170" style="overflow:visible"><defs><linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#a8a29b"/><stop offset=".35" stop-color="#e6e2dd"/><stop offset=".7" stop-color="#c9c4be"/><stop offset="1" stop-color="#9a948d"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <rect x="8" y="30" width="114" height="132" rx="10" fill="url(#${id}m)"/><rect id="${id}b" x="8" y="64" width="114" height="66" fill="${c}"/><rect id="${id}b2" x="8" y="88" width="114" height="0" fill="${RED}"/>
+    <rect x="8" y="64" width="114" height="66" fill="url(#${id}s)"/><ellipse cx="65" cy="30" rx="57" ry="13" fill="#bdb7b0"/><ellipse id="${id}t" cx="65" cy="31" rx="49" ry="10" fill="${c}"/>
+    <path id="${id}d" d="M90 30 q5 0 5 6 v22 a5 5 0 0 1 -10 0 v-22 q0 -6 5 -6Z" fill="${c}"/><path d="M10 34 Q65 -12 120 34" stroke="#8f8880" stroke-width="3" fill="none"/></svg>`; }
+function fanHTML(p) { const C = [YEL, GREEN, RED, BLUE, SILV]; return C.map((c, k) => `<div class="chip" id="${p}${k}"><div class="sw" style="background:linear-gradient(180deg,${shade(c, .15)},${c} 60%,${shade(c, -.15)})"></div><i style="top:186px;width:62px"></i><i style="top:202px;width:40px"></i></div>`).join(''); }
+
+// --- build scenes ---
+$('car1').innerHTML = supercar('c1', RED, RED); $('car3').innerHTML = supercar('c3', GREY, GREY); $('car10').innerHTML = supercar('c10', GREY, RED);
+$('fan1').innerHTML = fanHTML('fa'); $('fan10').innerHTML = fanHTML('fb');
+{ let r = ''; for (let k = 0; k < 9; k++) r += `<rect id="rd1_${k}" y="1004" width="70" height="7" rx="3.5" fill="#BDB4A8"/>`; $('road1').innerHTML = `<line x1="0" y1="986" x2="1080" y2="986" stroke="#C4BBAF" stroke-width="3"/>` + r;
+  $('road10').innerHTML = $('road1').innerHTML.replace(/rd1_/g, 'rd10_');
+  let s = ''; for (let k = 0; k < 7; k++) s += `<line id="sl1_${k}" y1="0" y2="0" stroke="#a39b92" stroke-width="4" stroke-linecap="round"/>`; $('speed1').innerHTML = s; $('speed10').innerHTML = s.replace(/sl1_/g, 'sl10_'); }
+$('can2').innerHTML = `<g id="can2g">${can('k2', RED).replace('<svg width="130" height="170"', '<svg x="345" y="520" width="390" height="510"')}</g>
+  <g id="lid2"><ellipse cx="0" cy="0" rx="160" ry="36" fill="#a39b92"/><ellipse cx="0" cy="-10" rx="160" ry="36" fill="#d6d1cb"/><ellipse cx="0" cy="-10" rx="110" ry="22" fill="none" stroke="#b9b2a9" stroke-width="5"/></g>
+  <g id="sw2"></g><g id="drips2"></g>`;
+$('team3').innerHTML = figure('tm', '#7a7068', '#6b645d', '#3a332d', '<rect x="30" y="8" width="60" height="16" rx="8" fill="#3a332d"/><rect x="60" y="16" width="38" height="8" rx="4" fill="#3a332d"/>');
+$('drv3').innerHTML = figure('dv', '#8f8880', '#7a7068', '#221d19', '<rect x="40" y="30" width="44" height="14" rx="7" fill="#cfcac4"/>');
+for (let i = 0; i < 3; i++) $('v' + i).innerHTML = vintage('v' + i, GREY, [WHITE, BLUE, RED][i]);
+$('us5').innerHTML = vintage('u5', RED, WHITE, BLUE); $('it5').innerHTML = cigar('i5', GREY, RED);
+$('enzo5').innerHTML = figure('e5', '#3a332d', '#2a2420', '#221d19', '<rect x="36" y="32" width="48" height="10" rx="5" fill="#6b645d"/>');
+$('enzo7').innerHTML = figure('e7', '#3a332d', '#2a2420', '#221d19', '<rect x="36" y="32" width="48" height="10" rx="5" fill="#6b645d"/>');
+$('off7a').innerHTML = figure('oa', '#a39b92', '#8f8880', '#6b645d', '<rect x="28" y="10" width="64" height="12" rx="4" fill="#3a332d"/>');
+$('off7b').innerHTML = figure('ob', '#a39b92', '#8f8880', '#6b645d', '<rect x="28" y="10" width="64" height="12" rx="4" fill="#3a332d"/>');
+$('e7tool').innerHTML = `<g id="e7rl"><path d="M92 150 L92 176" stroke="#3a332d" stroke-width="6"/><path d="M92 176 H128" stroke="#6b645d" stroke-width="5"/><rect x="118" y="160" width="58" height="26" rx="12" fill="${BLUE}"/></g>`;
+$('troph7').innerHTML = trophy('tg7'); $('troph8').innerHTML = trophy('tg8');
+$('f8').innerHTML = cigar('f8c', RED, WHITE, BLUE);
+{ let g = ''; for (let k = 0; k < 120; k++) { const c = k % 10, r = Math.floor(k / 10), x = 214 + c * 66, y = 440 + r * 66; g += k < 97 ? `<div class="cell" id="cl_${k}" style="left:${x}px;top:${y}px"><div id="cm_${k}">${mini(RED)}</div></div>` : k < 100 ? `<div class="cell e" id="cl_${k}" style="left:${x}px;top:${y}px"></div>` : ''; }
+  $('grid6').innerHTML = g; }
+$('cl_35').innerHTML += `<div id="cm_35b" style="position:absolute">${mini(WHITE, BLUE)}</div>`;
+{ let c = ''; const CC = [GREEN, WHITE, BLUE, WHITE, RED]; CC.forEach((col, i) => c += `<div class="a" id="cn${i}">${can('cn' + i, col)}</div>`); $('cans9').innerHTML = c;
+  let tg = ''; for (let i = 0; i < 4; i++) tg += `<div class="tag" id="tg${i}">SOLD.</div>`; $('tags9').innerHTML = tg;
+  let co = ''; for (let i = 0; i < 12; i++) co += `<div class="coin" id="co${i}">$</div>`; $('coins9').innerHTML = co; }
+$('cn3b2').setAttribute('height', 0); // USA can: white with blue stripe
+$('cn3b').insertAdjacentHTML('afterend', `<rect x="8" y="84" width="114" height="9" fill="${BLUE}"/><rect x="8" y="99" width="114" height="9" fill="${BLUE}"/>`);
+{ let c = '<rect x="380" y="430" width="320" height="200" rx="18" fill="#FBF8F4" style="filter:drop-shadow(0 12px 22px rgba(70,50,30,.16))"/>';
+  for (let p = 0; p < 4; p++) { let g = `<g id="pg${p}"><rect x="380" y="430" width="320" height="200" rx="18" fill="#FBF8F4" stroke="#E6DED3" stroke-width="2"/><rect x="380" y="430" width="320" height="44" rx="18" fill="${p % 2 ? '#3a332d' : '#221d19'}"/>`;
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) g += `<rect x="${404 + k * 40}" y="${492 + r * 32}" width="24" height="18" rx="4" fill="${r === 1 && k === 3 ? '#D9772B' : '#E6DED3'}"/>`;
+    c += g + '</g>'; }
+  c += '<circle cx="450" cy="430" r="9" fill="#8f8880"/><circle cx="630" cy="430" r="9" fill="#8f8880"/>'; $('cal9').innerHTML = c; }
+{ let s = ''; for (let i = 0; i < 28; i++) s += `<rect id="cf${i}" width="${10 + rnd(i) * 8}" height="${6 + rnd(i + 3) * 5}" rx="2" fill="${[RED, BLUE, GOLD, WHITE][i % 4]}"/>`; $('conf8').innerHTML = s;
+  let ch = ''; for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) ch += `<path id="cq${r}_${k}" fill="${(r + k) % 2 ? '#221d19' : '#FBF8F4'}"/>`; $('cheqG').innerHTML = ch;
+  let d = ''; for (let i = 0; i < 10; i++) d += `<circle id="dp${i}" r="${5 + rnd(i) * 7}" fill="${RED}"/>`; $('drops5').innerHTML = d;
+  let f = ''; for (let i = 0; i < 3; i++) f += `<g id="fl${i}"><path d="M0 -40 L6 -6 L40 0 L6 6 L0 40 L-6 6 L-40 0 L-6 -6 Z" fill="#fff"/><circle r="12" fill="#fff"/></g>`; $('flash5').innerHTML = f;
+  let u = ''; for (let i = 0; i < 12; i++) u += `<circle id="dz${i}" fill="#d6cfc5"/>`; $('dust4').innerHTML = u;
+  let sp = ''; for (let i = 0; i < 12; i++) sp += `<circle id="sp${i}" r="${5 + rnd(i + 9) * 8}" fill="${RED}"/>`; $('spl10').innerHTML = sp;
+  let gl = ''; for (let i = 0; i < 8; i++) gl += `<line id="gl${i}" stroke="#C8322B" stroke-width="5" stroke-linecap="round"/>`; $('glow10').innerHTML = gl;
+  let dr = ''; for (let i = 0; i < 3; i++) dr += `<path id="d2_${i}" fill="${RED}"/>`; $('drips2').innerHTML = dr;
+  let sw = ''; for (let i = 0; i < 3; i++) sw += `<path id="s2_${i}" fill="none" stroke="${shade(RED, .35)}" stroke-width="7" stroke-linecap="round"/>`; $('sw2').innerHTML = sw; }
+{ let r = ''; [605, 795, 985].forEach((y, k) => { r += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#C4BBAF" stroke-width="3"/>`; for (let j = 0; j < 8; j++) r += `<rect id="r4_${k}_${j}" y="${y + 14}" width="44" height="6" rx="3" fill="#CFC6BA"/>`; }); $('road4').innerHTML = r; }
+
+// ---------- scenes + camera moves ----------
+const TR = [ { t: 7.45, d: .8, type: 'zoom', fx: 592, fy: 896 }, { t: 12.4, d: .6, type: 'panL' }, { t: 18.4, d: .7, type: 'panU' },
+  { t: 27.25, d: .7, type: 'panL' }, { t: 34.15, d: .8, type: 'zoomOut' }, { t: 39.45, d: .8, type: 'zoom', fx: 573, fy: 667 },
+  { t: 46.55, d: .7, type: 'panU' }, { t: 52.05, d: .6, type: 'panR' }, { t: 61.15, d: .8, type: 'zoom', fx: 880, fy: 860 } ];
+const SCN = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'];
+function sceneState(i, t) {
+  const start = i ? TR[i - 1].t : -0.6, end = i < TR.length ? TR[i].t : DUR;
+  if (i && t < TR[i - 1].t) return null; if (i < TR.length && t > TR[i].t + TR[i].d) return null;
+  let s = 1 + .04 * clamp((t - start) / (end - start)), tx = 0, ty = 0, o = 1, blur = 0, ox = 540, oy = 760;
+  if (i) { const T = TR[i - 1], p = prog(t, T.t, T.d, 'io');
+    if (p < 1) { if (T.type === 'zoom') { s *= .7 + .3 * p; o = clamp((p - .35) / .5); blur = (1 - p) * 10; }
+      if (T.type === 'panL') { tx = 1080 * (1 - p); blur = Math.sin(p * Math.PI) * 12; }
+      if (T.type === 'panR') { tx = -1080 * (1 - p); blur = Math.sin(p * Math.PI) * 12; }
+      if (T.type === 'panU') { ty = 1350 * (1 - p); blur = Math.sin(p * Math.PI) * 9; }
+      if (T.type === 'zoomOut') { s *= 1.35 - .35 * p; o = clamp((p - .2) / .6); blur = (1 - p) * 10; } } }
+  if (i < TR.length && t > TR[i].t) { const T = TR[i], p = prog(t, T.t, T.d, 'io');
+    if (T.type === 'zoom') { s *= 1 + 2.6 * p * p; ox = T.fx; oy = T.fy; o = 1 - clamp((p - .3) / .5); blur = p * 14; }
+    if (T.type === 'panL') { tx = -1080 * p; blur = Math.sin(p * Math.PI) * 12; }
+    if (T.type === 'panR') { tx = 1080 * p; blur = Math.sin(p * Math.PI) * 12; }
+    if (T.type === 'panU') { ty = -1350 * p; blur = Math.sin(p * Math.PI) * 9; }
+    if (T.type === 'zoomOut') { s *= 1 - .4 * p; o = 1 - clamp(p / .7); blur = p * 8; } }
+  return { s, tx, ty, o, blur, ox, oy };
+}
+const on = (i, t) => { const a = i ? TR[i - 1].t - .05 : -1, b = i < TR.length ? TR[i].t + TR[i].d + .05 : 999; return t > a && t < b; };
+
+// shared helpers
+function roadDashes(pre, t, speed, y0 = 1004) { for (let k = 0; k < 9; k++) { const x = ((k * 160 - t * speed) % 1440 + 1440) % 1440 - 180; $(pre + k).setAttribute('x', x.toFixed(1)); } }
+function speedLines(pre, t, amt) { for (let k = 0; k < 7; k++) { const ph = (t * 1.6 + rnd(k) ) % 1, y = 830 + k * 22, x = 250 - ph * 300, len = 60 + rnd(k + 3) * 90;
+  const el = $(pre + k); el.setAttribute('x1', x); el.setAttribute('x2', x - len); el.setAttribute('y1', y); el.setAttribute('y2', y); el.setAttribute('opacity', (amt * Math.sin(ph * Math.PI)).toFixed(2)); } }
+function wheels(id, t, sp, cx0, cx1, cy0, cy1) { rot(id + 'w0', t * sp, cx0, cy0); rot(id + 'w1', t * sp, cx1, cy1); }
+function fan(p, open, single, x, y, t) { const A = [-36, -18, 0, 18, 36];
+  for (let k = 0; k < 5; k++) { const el = $(p + k), a = A[k] * open * (k === 2 ? 1 : 1 - single), drop = k === 2 ? 0 : single;
+    el.style.left = x + 'px'; el.style.top = (y - 228) + 'px';
+    set(el, clamp(open * 3) * (1 - drop), `rotate(${(a + Math.sin(t * 1.5 + k) * 1.5 * open).toFixed(2)}deg) translateY(${(drop * 30).toFixed(1)}px)`, 0); } }
+function wipe(id, p, w = 700) { $(id + 'wr').setAttribute('width', (Math.max(0, p) * w).toFixed(1)); }
+function flagPath(x0, y0, w, h, t, amp) { let top = '', bot = ''; for (let k = 0; k <= 12; k++) { const x = x0 + k / 12 * w, a = Math.sin(k / 12 * 5 - t * 6) * amp * (k / 12);
+    top += (k ? 'L' : 'M') + x.toFixed(1) + ',' + (y0 + a).toFixed(1); bot = 'L' + x.toFixed(1) + ',' + (y0 + h + a).toFixed(1) + bot; } return top + bot + 'Z'; }
+
+// ---------- render ----------
+function seek(t) {
+  $('turb').setAttribute('seed', String(1 + Math.floor(t * 24) % 50));
+  SCN.forEach((id, i) => { const el = $(id), st = sceneState(i, t);
+    if (!st || st.o < 0.002) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.style.transformOrigin = `${st.ox}px ${st.oy}px`;
+    set(el, st.o, `translate(${st.tx.toFixed(1)}px, ${st.ty.toFixed(1)}px) scale(${st.s.toFixed(4)})`, st.blur); });
+
+  // text
+  TOPS.forEach((l, i) => { const el = $('top' + i), nxt = TOPS[i + 1] ? TOPS[i + 1][0] : 999;
+    const outP = prog(t, nxt - 0.02, 0.22); const vis = t >= l[0] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 10).toFixed(1)}px)` : 'none'; el.style.transform = `translateY(${(-outP * 12).toFixed(1)}px)`;
+    [...el.children].forEach((s, k) => { const p = prog(t, l[1][k][1] - 0.06, 0.3);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 12).toFixed(1)}px)` : 'none'; s.style.transform = `translateY(${((1 - p) * 10).toFixed(1)}px)`; }); });
+  BIGS.forEach((b, i) => { const el = $('big' + i); const outP = prog(t, b.end - 0.02, 0.2);
+    const vis = t >= b.parts[0][2] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 18).toFixed(1)}px)` : 'none';
+    el.querySelectorAll('.inner > span').forEach((s, k) => { const p = prog(t, b.parts[k][2] - 0.08, 0.34);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 22).toFixed(1)}px)` : 'none';
+      s.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(1.06 - .06 * p).toFixed(3)})`; }); });
+
+  // ===== S1: red car driving; fan, stamp, number, crossed icons =====
+  if (on(0, t)) {
+    const bob = Math.sin(t * 9) * 1.6;
+    roadDashes('rd1_', t, 900); speedLines('sl1_', t, .8);
+    set($('car1'), 1, `translate(220px, ${760 + bob}px)`, 0); wheels('c1', t, 1400, 150, 500, 172, 172);
+    const fo = prog(t, wt(2) - 0.15, 0.5, 'back'), single = prog(t, wt(6) - 0.25, 0.35, 'io'), fIn = prog(t, wt(12) - 0.35, 0.45, 'in');
+    fan('fa', clamp(0.3 + fo), single, 540, 690 + fIn * 200, t); $('fan1').style.opacity = 1 - fIn; $('fan1').style.transform = `scale(${1 - .5 * fIn})`; $('fan1').style.transformOrigin = '540px 700px';
+    const sp = prog(t, wt(6) - 0.05, 0.28, 'in'), spO = 1 - prog(t, wt(12) - 0.35, 0.3);
+    const stamp = $('stamp'); stamp.style.left = '402px'; stamp.style.top = '520px';
+    set(stamp, t < wt(6) - 0.05 ? 0 : clamp(sp * 2) * spO, `rotate(-9deg) scale(${(1.7 - .7 * sp).toFixed(3)})`, (1 - sp) * 4);
+    const rd = prog(t, wt(10) - 0.05, 0.45, 'back'); $('c1rd').style.transform = `scale(${(rd * (1 + .06 * Math.sin(t * 6))).toFixed(3)})`;
+    $('c1rn').textContent = t < wt(10) ? '' : String(1 + Math.floor(clamp((t - wt(10)) / 0.5) * 6));
+    [[0, wt(12) - 0.1, wt(13) + 0.05], [1, wt(14) - 0.05, wt(16) + 0.05]].forEach(([k, s0, xs]) => { const p = prog(t, s0, 0.45, 'back'), el = $('ic' + k);
+      set(el, clamp(p * 2), `translateY(${Math.sin(t * 2 + k) * 4}px) scale(${p})`, 0);
+      const a = prog(t, xs, 0.18), b = prog(t, xs + 0.14, 0.18), ids = k ? ['x1c', 'x1d'] : ['x1a', 'x1b'];
+      $(ids[0]).setAttribute('stroke-dasharray', 110); $(ids[0]).setAttribute('stroke-dashoffset', 110 * (1 - a));
+      $(ids[1]).setAttribute('stroke-dasharray', 110); $(ids[1]).setAttribute('stroke-dashoffset', 110 * (1 - b)); });
+    $('x1').style.transform = `translateY(${Math.sin(t * 2) * 4}px)`;
+  }
+
+  // ===== S2: the paint can =====
+  if (on(1, t)) {
+    const bob = Math.sin(t * 1.6) * 5, lid = prog(t, wt(20) - 0.1, 0.7, 'out');
+    $('can2g').setAttribute('transform', `translate(0 ${bob.toFixed(1)})`);
+    $('lid2').setAttribute('transform', `translate(${540 + lid * 330} ${600 + bob - Math.sin(lid * Math.PI) * 200 + lid * 120}) rotate(${lid * 140})`);
+    $('lid2').style.opacity = 1 - prog(t, wt(20) + 0.45, 0.25);
+    // swirl on the paint surface (can top ellipse: cx 540, cy 613, rx 147, ry 30)
+    for (let i = 0; i < 3; i++) { const a0 = t * 2.2 + i * 2.1, r = 30 + i * 36; let d = '';
+      for (let k = 0; k <= 10; k++) { const a = a0 + k * .18; d += (k ? 'L' : 'M') + (540 + Math.cos(a) * r).toFixed(1) + ',' + (613 + bob + Math.sin(a) * r * .2).toFixed(1); }
+      $('s2_' + i).setAttribute('d', d); $('s2_' + i).setAttribute('opacity', (.6 * lid).toFixed(2)); }
+    // drips run down on "racing red"
+    for (let i = 0; i < 3; i++) { const p = prog(t, wt(26) - 0.1 + i * 0.15, 1.2, 'out'), x = [420, 560, 660][i], len = p * [190, 120, 230][i], w = 13;
+      $('d2_' + i).setAttribute('d', len < 1 ? '' : `M${x - w} ${612 + bob} h${2 * w} v${len.toFixed(1)} a${w} ${w} 0 0 1 ${-2 * w} 0 Z`); }
+    for (let k = 0; k < 2; k++) { const p = prog(t, wt(24 + k) - 0.06, 0.35); set($('def' + k), p, `translateY(${(bob + (1 - p) * 10).toFixed(1)}px)`, (1 - p) * 8); }
+    $('k2b').setAttribute('y', 64); set($('sh2'), 1, `scaleX(${1 - bob * .006})`, 0);
+  }
+
+  // ===== S3: who picks? =====
+  if (on(2, t)) {
+    set($('car3'), 1, `translate(220px, ${760 + Math.sin(t * 1.4) * 3}px)`, 0); wheels('c3', t, 30, 150, 500, 172, 172);
+    const bb = prog(t, wt(29) - 0.05, 0.45, 'back'), bOut = prog(t, wt(41) - 0.3, 0.35, 'in');
+    $('bub3g').style.transformOrigin = '510px 690px'; $('bub3g').style.transform = `scale(${(bb * (1 - bOut)).toFixed(3)})`; $('bub3').style.opacity = clamp(bb * 3) * (1 - bOut);
+    for (let k = 0; k < 3; k++) { const pulse = prog(t, wt(34) + k * 0.1, 0.25) * (1 - prog(t, wt(34) + .35 + k * .1, 0.3));
+      $('dr' + k).setAttribute('transform', `translate(${470 + k * 70} ${566 + Math.sin(t * 3 + k * 2) * 8}) scale(${(1 + .25 * pulse).toFixed(3)})`); }
+    // team (left) and driver (right) step in, then get a "no"
+    const tIn = prog(t, wt(35) - 0.5, 0.6, 'io'), dIn = prog(t, wt(38) - 0.5, 0.6, 'io');
+    set($('team3'), 1, `translate(${lerp(-160, 70, tIn)}px, ${735 + (tIn > 0 && tIn < 1 ? -Math.abs(Math.sin(t * 11)) * 6 : 0)}px)`, 0); walk('tm', t, tIn > 0 && tIn < 1);
+    set($('drv3'), 1, `translate(${lerp(1100, 878, dIn)}px, ${735 + (dIn > 0 && dIn < 1 ? -Math.abs(Math.sin(t * 11)) * 6 : 0)}px)`, 0); walk('dv', t, dIn > 0 && dIn < 1);
+    const n1 = prog(t, wt(37) - 0.05, 0.4, 'back'), n2 = prog(t, wt(40) - 0.05, 0.4, 'back');
+    $('tmh').setAttribute('transform', `rotate(${(Math.sin((t - wt(37)) * 22) * 10 * (n1 > 0 ? Math.exp(-(t - wt(37)) * 3) : 0)).toFixed(1)} 60 60)`);
+    $('dvh').setAttribute('transform', `rotate(${(Math.sin((t - wt(40)) * 22) * 10 * (n2 > 0 ? Math.exp(-(t - wt(40)) * 3) : 0)).toFixed(1)} 60 60)`);
+    $('no3a').setAttribute('transform', `translate(136 ${700 + Math.sin(t * 3) * 3}) scale(${n1})`); $('no3b').setAttribute('transform', `translate(944 ${700 + Math.sin(t * 3 + 1) * 3}) scale(${n2})`);
+    // the flag rises on "country"
+    const fr = prog(t, wt(41) - 0.15, 0.6, 'out');
+    $('flagG3').setAttribute('transform', `translate(0 ${lerp(1000, 430, fr).toFixed(1)})`); $('pole3').style.opacity = fr > 0 ? clamp(fr * 4) : 0;
+    $('flag3').setAttribute('d', flagPath(544, 6, 210, 130, t, 10));
+    const CYC = [[WHITE, BLUE, RED], [GREEN, WHITE, RED], [RED, WHITE, BLUE], [BLUE, YEL, RED]], ci = Math.floor(Math.max(0, t - wt(42)) / 0.3) % 4;
+    CYC[ci].forEach((c, k) => { $('fg' + 2 * k).setAttribute('stop-color', c); $('fg' + (2 * k + 1)).setAttribute('stop-color', c); });
+  }
+
+  // ===== S4: 1900, three nations =====
+  if (on(3, t)) {
+    const go = prog(t, wt(48) - 0.1, 0.8, 'io'), sp = 160 + 700 * go;
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 8; j++) $(`r4_${k}_${j}`).setAttribute('x', (((j * 150 - t * sp) % 1200 + 1200) % 1200 - 120).toFixed(1));
+    const X = [150, 230, 190], Y = [430, 620, 810], PT = [wt(52) - 0.3, wt(55) - 0.3, wt(58) - 0.2];
+    for (let k = 0; k < 3; k++) {
+      const jolt = Math.sin(t * 14 + k) * 1.5 * (0.3 + go), shake = k === 2 ? Math.sin(t * 40) * 4 * prog(t, wt(57) - 0.1, 0.1) * (1 - prog(t, wt(57) + 0.4, 0.2)) : 0;
+      set($('v' + k), 1, `translate(${X[k] + go * 20 * (k + 1) + shake}px, ${Y[k] + jolt}px)`, 0);
+      rot(`v${k}w0`, t * sp * .9, 75, 128); rot(`v${k}w1`, t * sp * .9, 238, 128);
+      wipe('v' + k, prog(t, PT[k], 0.5, 'io'), 300);
+      const pe = prog(t, wt(47) - 0.1 + k * 0.12, 0.4, 'back'); $(`v${k}pn`).setAttribute('transform', `translate(0 ${(1 - pe) * 40}) scale(1 ${pe})`); $(`v${k}pn`).style.transformOrigin = '58px 72px';
+      $(`v${k}pf`).setAttribute('d', flagPath(60, 6, 46, 26, t + k, 4)); $(`v${k}pf`).setAttribute('fill', t > PT[k] + 0.3 ? [WHITE, BLUE, RED][k] : '#a39b92');
+      const lb = prog(t, PT[k] + 0.35, 0.35); set($('vl' + k), lb, `translate(${go * 20 * (k + 1)}px, ${(1 - lb) * 8}px)`, (1 - lb) * 6);
+    }
+    const q = prog(t, wt(57) - 0.1, 0.4, 'back') * (1 - prog(t, wt(58) - 0.1, 0.3)); $('q4g').setAttribute('transform', `translate(${680 + go * 60} ${900 + Math.sin(t * 4) * 5}) scale(${q})`);
+    for (let i = 0; i < 12; i++) { const k = i % 3, per = .7, ph = ((t + rnd(i) * per) % per) / per;
+      const el = $('dz' + i); el.setAttribute('cx', (X[k] + go * 20 * (k + 1) + 40 - ph * 120).toFixed(1)); el.setAttribute('cy', (Y[k] + 150 - ph * 30).toFixed(1));
+      el.setAttribute('r', (6 + ph * 16).toFixed(1)); el.setAttribute('opacity', (go * .6 * (1 - ph)).toFixed(2)); }
+  }
+
+  // ===== S5: America switches, red flies to Italy =====
+  if (on(4, t)) {
+    const ub = Math.sin(t * 1.5) * 4;
+    set($('us5'), 1, `translate(120px, ${470 + ub}px)`, 0); rot('u5w0', t * 160, 75, 128); rot('u5w1', t * 160, 238, 128);
+    $('u5pn').style.display = 'none';
+    const peel = prog(t, wt(63) - 0.1, 0.5, 'back');
+    wipe('u5', prog(t, wt(65) - 0.1, 0.55, 'io'), 300); $('u5sr').setAttribute('width', (prog(t, wt(68) - 0.15, 0.4, 'io') * 300).toFixed(1));
+    const fly = prog(t, wt(69) - 0.2, 0.75, 'io'), bx = lerp(lerp(270, 620, peel), 560, fly), by = lerp(lerp(560, 470, peel), 900, fly) - Math.sin(fly * Math.PI) * 120;
+    const splat = prog(t, wt(69) + 0.5, 0.15);
+    $('blobG').setAttribute('transform', `translate(${bx.toFixed(1)} ${(by + Math.sin(t * 4) * 6 * (1 - fly)).toFixed(1)}) scale(${(peel * (1 + .08 * Math.sin(t * 7)) * (1 - splat)).toFixed(3)}) rotate(${(t * 40).toFixed(0)})`);
+    for (let i = 0; i < 10; i++) { const a = rnd(i) * Math.PI * 2, d = splat * (80 + rnd(i + 3) * 160), g = prog(t, wt(69) + 0.5, 0.8);
+      const el = $('dp' + i); el.setAttribute('cx', (560 + Math.cos(a) * d).toFixed(1)); el.setAttribute('cy', (900 + Math.sin(a) * d * .5 + g * g * 60).toFixed(1)); el.setAttribute('opacity', (splat > 0 ? 1 - g : 0).toFixed(2)); }
+    set($('it5'), 1, `translate(250px, ${780 + Math.sin(t * 1.3) * 3}px)`, 0); rot('i5w0', t * 60, 130, 152); rot('i5w1', t * 60, 478, 154);
+    $('i5wr').setAttribute('x', (310 - prog(t, wt(69) + 0.5, 0.55, 'out') * 320).toFixed(1)); $('i5wr').setAttribute('width', (prog(t, wt(69) + 0.5, 0.55, 'out') * 640).toFixed(1));
+    const ul = prog(t, wt(62) - 0.05, 0.35); set($('usl5'), ul, `translateY(${ub}px)`, (1 - ul) * 6);
+    const il = prog(t, wt(73) - 0.1, 0.35); set($('itl5'), il, undefined, (1 - il) * 6);
+    const ew = prog(t, wt(74) - 0.1, 0.9, 'io'), moving = ew > 0 && ew < 1;
+    set($('enzo5'), 1, `translate(${lerp(1120, 870, ew)}px, ${715 + (moving ? -Math.abs(Math.sin(t * 11)) * 6 : 0)}px)`, 0); walk('e5', t, moving, prog(t, wt(79) - 0.2, 0.4, 'back') * .9);
+    const sp = prog(t, wt(77) - 0.1, 0.35); $('spot5').style.opacity = (sp * (.85 + .15 * Math.sin(t * 9))).toFixed(2);
+    for (let i = 0; i < 3; i++) { const p = prog(t, wt(79) - 0.1 + i * 0.22, 0.35), f = p * (1 - p) * 4; const P = [[330, 760], [720, 740], [520, 700]][i];
+      $('fl' + i).setAttribute('transform', `translate(${P[0]} ${P[1]}) scale(${(f * 1.2).toFixed(3)}) rotate(${i * 20})`); $('fl' + i).setAttribute('opacity', f.toFixed(2)); }
+  }
+
+  // ===== S6: 97 years of red, except once =====
+  if (on(5, t)) {
+    const f0 = wt(82) - 0.1, f1 = wt(88);
+    const dim = prog(t, wt(89) - 0.05, 0.4);
+    for (let k = 0; k < 100; k++) { const el = $('cl_' + k), r = Math.floor(k / 10), c = k % 10;
+      const st = f0 + (k / 97) * (f1 - f0), p = k < 97 ? prog(t, st, 0.3, 'back') : prog(t, f1, 0.4);
+      const wob = Math.sin(t * 2.4 - c * .5 - r * .4) * 3;
+      if (k === 35) continue;
+      set(el, k < 97 ? clamp(p * 2) * (1 - .65 * dim) : clamp(p) * (1 - .65 * dim), `translateY(${wob.toFixed(1)}px) scale(${(.4 + .6 * p).toFixed(3)})`, 0); }
+    const p35 = prog(t, f0 + (35 / 97) * (f1 - f0), 0.3, 'back'), flip = prog(t, wt(90) - 0.1, 0.4, 'io'), sx = Math.cos(flip * Math.PI);
+    const big = prog(t, wt(90) + 0.2, 0.4, 'back');
+    set($('cl_35'), clamp(p35 * 2), `translateY(${(Math.sin(t * 2.4 - 2.5 - 1.2) * 3 * (1 - big)).toFixed(1)}px) scale(${((.4 + .6 * p35) * (1 + .35 * big)).toFixed(3)}) scaleX(${Math.abs(sx).toFixed(3)})`, 0);
+    $('cl_35').style.zIndex = 5; $('cm_35').style.display = sx >= 0 ? 'block' : 'none'; $('cm_35b').style.display = sx < 0 ? 'block' : 'none';
+    const rg = prog(t, wt(90) + 0.1, 0.5); $('ring6c').setAttribute('cx', 573); $('ring6c').setAttribute('cy', 667);
+    $('ring6c').setAttribute('r', (60 + 5 * Math.sin(t * 6)).toFixed(1)); $('ring6').style.opacity = rg;
+  }
+
+  // ===== S7: 1964, title on the line; Enzo vs the officials =====
+  if (on(6, t)) {
+    const drop = prog(t, wt(93) - 0.1, 0.5, 'back'), wob = Math.sin(t * 3.2) * (4 + 6 * prog(t, wt(96) - 0.1, 0.5)), sag = 30 + Math.sin(t * 3.2) * 4;
+    $('ropeP').setAttribute('d', `M111 560 Q540 ${(560 + sag * 2 * drop).toFixed(1)} 969 560`);
+    set($('troph7'), clamp(drop * 2), `translate(470px, ${lerp(300, 440 + sag * drop, drop).toFixed(1)}px) rotate(${(wob * drop).toFixed(2)}deg)`, 0); $('troph7').style.transformOrigin = '70px 150px';
+    const ew = prog(t, wt(99) - 0.6, 0.7, 'io'), moving = ew > 0 && ew < 1;
+    const raise = prog(t, wt(110) - 0.3, 0.45, 'back');
+    set($('enzo7'), 1, `translate(${lerp(-160, 150, ew)}px, ${730 + (moving ? -Math.abs(Math.sin(t * 11)) * 6 : 0)}px)`, 0); walk('e7', t, moving, raise * 1.6);
+    $('e7tool').style.opacity = raise;
+    const oi = prog(t, wt(104) - 0.4, 0.5, 'back');
+    set($('off7a'), 1, `translate(${lerp(1100, 700, prog(t, wt(99) - 0.3, 0.6, 'io'))}px, 730px)`, 0); walk('oa', t, false, .6 * oi);
+    set($('off7b'), 1, `translate(${lerp(1250, 850, prog(t, wt(99) - 0.2, 0.6, 'io'))}px, 730px)`, 0); walk('ob', t, false, 0, 0);
+    const bolt = prog(t, wt(102) - 0.08, 0.2) * (1 - prog(t, wt(106), 0.3)); let d = 'M320 860', q = 'M330 900';
+    for (let k = 1; k <= 8; k++) { const x = 320 + k * 45, j = (rnd(k + Math.floor(t * 14)) - .5) * 50; d += `L${x} ${860 + j}`; q += `L${x + 5} ${900 - j * .7}`; }
+    $('boltP').setAttribute('d', d); $('boltQ').setAttribute('d', q); $('bolt7').style.opacity = bolt * (.7 + .3 * Math.sin(t * 50));
+    const pp = prog(t, wt(105) - 0.15, 0.4, 'back'); $('paperG').setAttribute('transform', `translate(${700 + 80} ${700 + Math.sin(t * 3) * 4}) scale(${pp}) rotate(${-6 + Math.sin(t * 2) * 2})`);
+    ['pX1', 'pX2'].forEach((id, k) => { const p = prog(t, wt(105) + 0.25 + k * 0.12, 0.18); $(id).setAttribute('stroke-dasharray', 80); $(id).setAttribute('stroke-dashoffset', 80 * (1 - p)); });
+    const bg = prog(t, wt(110) - 0.1, 0.35, 'back'); $('bangG').setAttribute('transform', `translate(230 ${660 + Math.sin(t * 5) * 4}) scale(${bg})`);
+  }
+
+  // ===== S8: white and blue, and the title anyway =====
+  if (on(7, t)) {
+    const roll = prog(t, wt(112) - 0.05, wt(117) + 0.1 - wt(112), 'io'), go = prog(t, wt(121) - 0.15, 0.9, 'io');
+    const cx = 180 + go * 60, cy = 700 + Math.sin(t * 1.4) * 3;
+    set($('f8'), 1, `translate(${cx}px, ${cy}px) scale(1.15)`, 0); $('f8').style.transformOrigin = '0 0';
+    rot('f8cw0', t * (40 + 500 * go), 130, 152); rot('f8cw1', t * (40 + 500 * go), 478, 154);
+    $('f8cwr').setAttribute('width', (roll * 640).toFixed(1)); $('f8csr').setAttribute('width', (prog(t, wt(119) - 0.2, 0.45, 'io') * 640).toFixed(1));
+    const rx = cx + roll * 640 * 1.15, rOn = prog(t, wt(112) - 0.3, 0.25) * (1 - prog(t, wt(119) + 0.1, 0.3));
+    $('rollG').setAttribute('transform', `translate(${(rx).toFixed(1)} ${(cy + 130 + Math.sin(t * 9) * 3).toFixed(1)}) rotate(${(-4 + Math.sin(t * 9) * 2).toFixed(1)})`); $('roller8').style.opacity = rOn;
+    set($('sh8'), 1, `translateX(${go * 60}px)`, 0);
+    const nl = prog(t, wt(119) + 0.1, 0.35); set($('nart8'), nl, `translateX(${go * 60}px)`, (1 - nl) * 6);
+    const cq = prog(t, wt(121) - 0.1, 0.4, 'back');
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) { const x0 = 804 + k * 26, y0 = 416 + r * 26, a = n => Math.sin(n / 6 * 4 - t * 8) * 8 * (n / 6);
+      $(`cq${r}_${k}`).setAttribute('d', `M${x0} ${(y0 + a(k)).toFixed(1)} L${x0 + 26} ${(y0 + a(k + 1)).toFixed(1)} L${x0 + 26} ${(y0 + 26 + a(k + 1)).toFixed(1)} L${x0} ${(y0 + 26 + a(k)).toFixed(1)}Z`); }
+    $('cheqG').style.transformOrigin = '800px 420px'; $('cheq8').style.opacity = clamp(cq * 2); $('cheqG').style.transform = `scale(${cq})`;
+    const td = prog(t, wt(123) - 0.15, 0.45, 'back');
+    set($('troph8'), clamp(td * 3), `translate(250px, ${lerp(250, 420, td).toFixed(1)}px) rotate(${(Math.sin(t * 2) * 3).toFixed(1)}deg)`, 0);
+    for (let i = 0; i < 28; i++) { const st = wt(124) - 0.05, g = clamp((t - st) / 1.6), a = -Math.PI / 2 + (rnd(i) - .5) * 2.6, v = 160 + rnd(i + 7) * 160;
+      const x = 320 + Math.cos(a) * v * g, y = 540 + Math.sin(a) * v * g + 520 * g * g;
+      const el = $('cf' + i); el.setAttribute('x', x.toFixed(1)); el.setAttribute('y', y.toFixed(1)); el.setAttribute('opacity', (t < st ? 0 : 1 - g * g).toFixed(2));
+      el.setAttribute('transform', `rotate(${(g * 720 * (rnd(i + 2) - .5)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`); }
+  }
+
+  // ===== S9: 1968, every colour sold =====
+  if (on(8, t)) {
+    for (let p = 0; p < 4; p++) { const st = wt(125) - 0.05 + p * 0.14, q = prog(t, st, 0.45, 'in');
+      $('pg' + (3 - p)).setAttribute('transform', `translate(${(-q * 260).toFixed(1)} ${(-q * 140 + q * q * 300).toFixed(1)}) rotate(${(-q * 40).toFixed(1)} 380 430)`); $('pg' + (3 - p)).style.opacity = 1 - q; }
+    const calOut = prog(t, wt(128) - 0.2, 0.5, 'io'); $('cal9').style.opacity = 1 - calOut; $('cal9').style.transform = `translateY(${(-calOut * 80 + Math.sin(t * 1.5) * 4).toFixed(1)}px)`;
+    const X = [135, 305, 475, 645, 815], SOLD = [wt(134) - 0.05, wt(141) + 0.05, wt(143) + 0.05, wt(145) + 0.05];
+    for (let i = 0; i < 5; i++) { const st = wt(128) - 0.25 + i * 0.12, p = prog(t, st, 0.4, 'back'), hit = i < 4 ? Math.max(0, 1 - (t - SOLD[i]) / 0.25) * (t > SOLD[i] ? 1 : 0) : 0;
+      set($('cn' + i), clamp(p * 3), `translate(${X[i]}px, ${lerp(520, 790, Math.min(p, 1.2)) + Math.sin(t * 2 + i) * 2 + hit * 10}px) scaleY(${(1 - hit * .08).toFixed(3)})`, 0);
+      const lb = prog(t, st + 0.3, 0.3); const cl = $('cl' + i); cl.style.left = (X[i] + 65 - cl.offsetWidth / 2) + 'px'; set(cl, lb, undefined, (1 - lb) * 6); }
+    // Britain's green turns into cigarette gold and red
+    const gold = prog(t, wt(139) - 0.1, 0.5, 'io');
+    $('cn0b').setAttribute('fill', `rgb(${hx(GREEN).map((v, k) => Math.round(v + (hx(GOLD)[k] - v) * gold)).join(',')})`); $('cn0t').setAttribute('fill', $('cn0b').getAttribute('fill')); $('cn0d').setAttribute('fill', $('cn0b').getAttribute('fill'));
+    $('cn0b2').setAttribute('height', (gold * 16).toFixed(1)); $('cn0b2').setAttribute('y', (89 - gold * 8).toFixed(1));
+    const ci = prog(t, wt(139) - 0.2, 0.45, 'back') * (1 - prog(t, wt(141) - 0.2, 0.3)); set($('cig9'), clamp(ci * 2), `translateY(${Math.sin(t * 2) * 4}px) scale(${ci})`, 0);
+    for (let i = 0; i < 4; i++) { const p = prog(t, SOLD[i] + 0.02, 0.4, 'back'), el = $('tg' + i), sw = Math.sin((t - SOLD[i]) * 9) * 14 * Math.exp(-Math.max(0, t - SOLD[i]) * 3);
+      el.style.left = (X[i] + 65) + 'px'; el.style.top = '872px'; set(el, t < SOLD[i] ? 0 : clamp(p * 2), `rotate(${(sw + (i % 2 ? 4 : -4)).toFixed(1)}deg) scale(${p})`, 0); el.style.transformOrigin = '14px 4px'; }
+    for (let i = 0; i < 12; i++) { const k = i % 4, st = (k ? SOLD[k] : wt(130)) + Math.floor(i / 4) * 0.06, g = prog(t, st, 0.8, 'out'), el = $('co' + i);
+      const x = X[k] + 65 + (Math.floor(i / 4) - 1) * 40, y = 760 - g * 120; set(el, t < st ? 0 : Math.sin(clamp(g) * Math.PI), `translate(${x}px, ${y}px) rotate(${g * 200}deg)`, 0); }
+    // gavel: hovers, then slams on each sale; finally hangs over Italy's red can
+    const GX = [200, 370, 540, 710], gIn = prog(t, wt(131) - 0.2, 0.5, 'io');
+    let gx = 880, slam = 0; for (let i = 0; i < 4; i++) { const tt = SOLD[i]; if (t > tt - 0.5) gx = lerp(i ? GX[i - 1] : 880, GX[i], prog(t, tt - 0.5, 0.35, 'io'));
+      const d = t - tt; if (d > -0.15 && d < 0.35) slam = d < 0 ? 1 + d / 0.15 : Math.max(0, 1 - d / 0.35); }
+    if (t > wt(147)) gx = lerp(GX[3], 880, prog(t, wt(147), 0.4, 'io'));
+    const lift = prog(t, wt(148) - 0.1, 0.4, 'back');
+    $('gavG').setAttribute('transform', `translate(${(gx + 60).toFixed(1)} ${(lerp(380, 690, gIn) - lift * 50 + Math.sin(t * 2) * 4).toFixed(1)}) rotate(${(-45 + 45 * slam - lift * 25).toFixed(1)} 0 140)`); $('gavel9').style.opacity = gIn;
+  }
+
+  // ===== S10: back to red; never left; refused to give it back =====
+  if (on(9, t)) {
+    roadDashes('rd10_', t, 900 * prog(t, wt(155) - 0.3, 0.6, 'io') + 60); speedLines('sl10_', t, prog(t, wt(155) - 0.3, 0.6));
+    const bob = Math.sin(t * 9) * 1.2;
+    set($('car10'), 1, `translate(220px, ${760 + bob}px)`, 0); wheels('c10', t, 60 + 1300 * prog(t, wt(155) - 0.3, 0.6, 'in'), 150, 500, 172, 172);
+    const pour = prog(t, 61.3, 0.5), stop = prog(t, wt(153) + 0.1, 0.4, 'in'), paint = prog(t, 61.6, wt(153) + 0.25 - 61.6, 'io');
+    const pr = $('pourR'); pr.setAttribute('y', (380 + stop * 420).toFixed(1)); pr.setAttribute('height', Math.max(0, (420 * pour - stop * 420)).toFixed(1)); pr.setAttribute('x', 560);
+    $('c10wr').setAttribute('width', 700); $('c10wr').setAttribute('y', -60); $('c10wr').setAttribute('height', (paint * 290).toFixed(1));
+    for (let i = 0; i < 12; i++) { const per = .5, ph = ((t + rnd(i) * per) % per) / per, live = t > 61.6 && t < wt(153) + 0.3, a = -Math.PI / 2 + (rnd(i + 1) - .5) * 2.6;
+      const el = $('sp' + i); el.setAttribute('cx', (580 + Math.cos(a) * 110 * ph).toFixed(1)); el.setAttribute('cy', (806 + Math.sin(a) * 90 * ph + 150 * ph * ph).toFixed(1)); el.setAttribute('opacity', live ? (1 - ph).toFixed(2) : 0); }
+    // the fan returns on "didn't choose", red chip stays; an official's hand tries to take it
+    const fo = prog(t, wt(158) - 0.1, 0.5, 'back'), single = prog(t, wt(163) - 0.1, 0.4, 'io');
+    const grab = prog(t, wt(162) - 0.05, 0.4, 'io'), tug = prog(t, wt(163) - 0.05, 0.25, 'io') * (1 - prog(t, wt(165) - 0.1, 0.2, 'io'));
+    const back = prog(t, wt(165) - 0.1, 0.25, 'io'), sink = prog(t, wt(167) - 0.05, 0.6, 'io');
+    fan('fb', fo, single, 540 + tug * 50, 690 + sink * 250, t);
+    $('fb2').style.transform += ` scale(${(1 - .55 * sink).toFixed(3)})`;
+    $('fb2').style.opacity = 1 - prog(t, wt(167) + 0.35, 0.25);
+    $('armG').setAttribute('transform', `translate(${lerp(1180, 640, grab) + tug * 50 + back * 600} ${(540 + Math.sin(t * 3) * 3).toFixed(1)})`); $('arm10').style.opacity = t > wt(162) - 0.1 ? 1 : 0;
+    const gw = prog(t, wt(167) + 0.25, 0.4, 'back'); $('c10rd').style.transform = `scale(${gw})`; $('c10rn').textContent = gw > 0 ? '1' : '';
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r0 = 40 + gw * 10, r1 = r0 + 26 * prog(t, wt(167) + 0.3, 0.4) * (1 - prog(t, wt(167) + 0.9, 0.5));
+      const el = $('gl' + i); el.setAttribute('x1', (592 + Math.cos(a) * r0).toFixed(1)); el.setAttribute('y1', (886 + Math.sin(a) * r0).toFixed(1)); el.setAttribute('x2', (592 + Math.cos(a) * r1).toFixed(1)); el.setAttribute('y2', (886 + Math.sin(a) * r1).toFixed(1)); }
+  }
+
+  // ===== bottom counter =====
+  const CNT = [ { s: wt(44) - 0.1, e: 27.2, label: 'THE YEAR', from: 1850, to: 1900, t0: wt(44) - 0.05, t1: wt(44) + 0.8 },
+    { s: wt(82) - 0.2, e: 39.4, label: 'YEARS IN RED · SINCE 1929', from: 0, to: 97, t0: wt(82) - 0.1, t1: wt(88) },
+    { s: wt(91) - 0.1, e: 52.0, label: 'THE YEAR', from: 1929, to: 1964, t0: wt(91) - 0.05, t1: wt(91) + 0.7 },
+    { s: 52.1, e: 61.1, label: 'THE YEAR', from: 1964, to: 1968, t0: wt(125) - 0.05, t1: wt(127) + 0.2 },
+    { s: wt(155) - 0.3, e: 99, label: 'THE YEAR', from: 1968, to: 2026, t0: wt(155) - 0.2, t1: wt(156) + 0.4 } ];
+  let shown = false;
+  for (const c of CNT) { if (t < c.s || t > c.e + 0.3) continue;
+    const o = prog(t, c.s, 0.3) * (1 - prog(t, c.e, 0.25)); const p = prog(t, c.t0, c.t1 - c.t0, 'io'), v = lerp(c.from, c.to, p), spd = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
+    $('blabel').textContent = c.label; $('bnum').textContent = String(Math.round(v)); $('bnum').style.filter = spd > .05 ? `blur(${(spd * 3).toFixed(1)}px)` : 'none';
+    set($('bottom'), o, undefined, (1 - o) * 8); shown = true; break; }
+  if (!shown) $('bottom').style.visibility = 'hidden';
+}
+(async () => { await document.fonts.ready; fitBigs(); seek(0); window.ready = true; })();
+window.seek = seek; window.DUR = DUR;
+</script>
+</body>
+</html>
