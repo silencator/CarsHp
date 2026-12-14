@@ -45,6 +45,10 @@ html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; 
 </head>
 <body>
 <div id="stage">
+ <svg width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="tyreG"><stop offset=".62" stop-color="#1a1613"/><stop offset=".8" stop-color="#2f2925"/><stop offset=".95" stop-color="#1a1613"/><stop offset="1" stop-color="#0f0c0a"/></radialGradient>
+  <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2efeb"/><stop offset=".5" stop-color="#c2bcb5"/><stop offset="1" stop-color="#8f8880"/></linearGradient>
+  <radialGradient id="discG"><stop offset=".3" stop-color="#5a534c"/><stop offset=".35" stop-color="#9f988f"/><stop offset="1" stop-color="#7d766e"/></radialGradient></defs></svg>
 
  <!-- S1: the red car on the road, swatch fan, stamp, roundel, crossed icons -->
  <div class="scene" id="s1">
@@ -216,9 +220,17 @@ function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { con
   if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
 
 // ---------- builders ----------
-function wheel(id, cx, cy, r, n = 5) { let s = '';
-  for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; s += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * r * .6).toFixed(1)}" y2="${(cy + Math.sin(a) * r * .6).toFixed(1)}" stroke="#8f8880" stroke-width="${(r * .13).toFixed(1)}" stroke-linecap="round"/>`; }
-  return `<g id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#221d19"/><circle cx="${cx}" cy="${cy}" r="${(r * .66).toFixed(1)}" fill="#d6d1cb"/>${s}<circle cx="${cx}" cy="${cy}" r="${(r * .17).toFixed(1)}" fill="#6b645d"/></g>`; }
+function wheel(id, cx, cy, r, n = 10) { let s = '', R = r * .64;
+  for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, a2 = a + .12;
+    s += `<path d="M${(cx + Math.cos(a) * R * .24).toFixed(1)} ${(cy + Math.sin(a) * R * .24).toFixed(1)} L${(cx + Math.cos(a - .05) * R * .95).toFixed(1)} ${(cy + Math.sin(a - .05) * R * .95).toFixed(1)} L${(cx + Math.cos(a2) * R * .95).toFixed(1)} ${(cy + Math.sin(a2) * R * .95).toFixed(1)} Z" fill="url(#rimG)"/>`; }
+  let n5 = ''; for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; n5 += `<circle cx="${(cx + Math.cos(a) * R * .15).toFixed(1)}" cy="${(cy + Math.sin(a) * R * .15).toFixed(1)}" r="${(r * .03).toFixed(1)}" fill="#3a332d"/>`; }
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#tyreG)"/><circle cx="${cx}" cy="${cy}" r="${(r * .9).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="${(r * .05).toFixed(1)}"/>
+    <circle cx="${cx}" cy="${cy}" r="${(R * 1.02).toFixed(1)}" fill="#8f8880"/><circle cx="${cx}" cy="${cy}" r="${(R * .96).toFixed(1)}" fill="#2a2522"/>
+    <circle cx="${cx}" cy="${cy}" r="${(R * .78).toFixed(1)}" fill="url(#discG)"/>
+    <path d="M${(cx - R * .55).toFixed(1)} ${(cy - R * .55).toFixed(1)} A${(R * .78).toFixed(1)} ${(R * .78).toFixed(1)} 0 0 1 ${(cx + R * .15).toFixed(1)} ${(cy - R * .77).toFixed(1)}" stroke="#D9772B" stroke-width="${(r * .2).toFixed(1)}" fill="none" stroke-linecap="round"/>
+    <g id="${id}">${s}<circle cx="${cx}" cy="${cy}" r="${(R * .26).toFixed(1)}" fill="url(#rimG)"/>${n5}<circle cx="${cx}" cy="${cy}" r="${(R * .07).toFixed(1)}" fill="#6b645d"/></g>
+    <circle cx="${cx}" cy="${cy}" r="${(R * .98).toFixed(1)}" fill="none" stroke="#d9d4ce" stroke-width="${(r * .04).toFixed(1)}"/>
+    <path d="M${(cx - r * .7).toFixed(1)} ${(cy - r * .7).toFixed(1)} A${r * .99} ${r * .99} 0 0 1 ${(cx + r * .2).toFixed(1)} ${(cy - r * .98).toFixed(1)}" stroke="rgba(255,255,255,.18)" stroke-width="${(r * .05).toFixed(1)}" fill="none"/>`; }
 function spoked(id, cx, cy, r) { let s = '';
   for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * r).toFixed(1)}" y2="${(cy + Math.sin(a) * r).toFixed(1)}" stroke="#6b645d" stroke-width="2.2"/>`; }
   return `<g id="${id}">${s}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#221d19" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="6" fill="#3a332d"/></g>`; }

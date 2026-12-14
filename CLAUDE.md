@@ -69,8 +69,11 @@ The person wants scripts that make people watch to the end, save, share, comment
   blur out when replaced.
 - **Bottom counter:** spaced-caps label (17px, letter-spacing .32em, muted) plus a big Inter ExtraBold number
   that **rolls** to its value with slight motion blur.
-- **Hero object:** a clean, minimal, softly shaded drawing (a car, an engine, a part) with a soft shadow.
-  No photos, no real footage.
+- **Hero object:** a softly shaded drawing (a car, an engine, a part) with a soft shadow. No photos, no real footage.
+  **Cars, engines and parts must look as good and as real as possible** (the person asked for this): true
+  proportions, real components in the right places (pistons, crank, turbo housing, intercooler pipes, brake discs and
+  calipers, multi-spoke rims, tyre sidewalls), layered shading, reflections and highlights. Minimal is fine for
+  backgrounds and characters, never for the machine the video is about.
 - **Labels on parts:** thin black leader line + dot + spaced-caps label ending in a period ("TURBO.").
 - **Icons:** thin line icons in white circles with a soft shadow, spaced-caps caption underneath.
 - **Pacing:** a new visual beat every 1–2 seconds, always landing on the spoken word.
@@ -130,6 +133,7 @@ crash-test slow motion; a showroom configurator with cursor clicks (options addi
 
 | Video | Folder | Hero object | Devices used |
 |---|---|---|---|
+| Ferrari Didn't Choose Red | `ferrari-red/` | red generic supercar; 1900 vintage racers; 1960s cigar racer | swatch fan + ASSIGNED stamp; door number roundel rolling; crossed icons; paint can (lid pops, label translation, drips); thought bubble with paint drops; figures get ✕ badges; flag rising and cycling colours; three-lane race with paint-roller wipes; paint blob peeled off one car and splashed onto another; spotlight + camera flashes; 10×10 grid of cars filling with a counter, one cell flips; trophy wobbling on a tightrope; lightning between figures; giant paint roller + stripes; chequered flag + confetti; tearing calendar pages; paint-can auction with gavel slams and SOLD tags; paint pour over a grey car; rolling YEAR counter across scenes; hand trying to grab the red swatch, which snaps back (callback to the opening) |
 
 Add a row after every finished video.
 
@@ -169,7 +173,7 @@ Add a row after every finished video.
 
 ## Render settings (the person's choice)
 
-**1080×1350 (4:5), 60 fps, 20 Mbps** (H.264 `-b:v 20M -maxrate 24M -bufsize 40M`), AAC 256k, −14 LUFS (set in `tools/mix.sh`).
+**Always 1080×1350 (4:5), 60 fps, 20 Mbps unless the person says otherwise** (H.264 `-b:v 20M -maxrate 24M -bufsize 40M`), AAC 256k, −14 LUFS (set in `tools/mix.sh`).
 
 ### 4:5 layout (positions on the 1080×1350 stage)
 - Top line at top 92px; big word box at top 148px, height 220px, font 178px (auto-fit to 950px).
