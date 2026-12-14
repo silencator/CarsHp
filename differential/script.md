@@ -1,6 +1,6 @@
 # Why your car should tear itself apart (the differential)
 
-Every time you turn, your two wheels disagree.
+Every time you turn, your wheels disagree.
 Your car should tear itself apart.
 
 In a U-turn, the outside wheel travels about five metres further.
@@ -11,7 +11,6 @@ It's not the tyres. Not the steering.
 It's one small box of gears.
 The differential.
 
-Driving straight, both wheels spin the same.
 In a turn, small gears inside start to turn.
 The outer wheel speeds up. The inner one slows down.
 Exactly as much as the corner needs.
