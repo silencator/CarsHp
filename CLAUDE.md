@@ -80,6 +80,14 @@ The person wants scripts that make people watch to the end, save, share, comment
   race footage. Draw generic cars that suggest the shape (a low wedge supercar, a boxy SUV) without
   copying a trademarked design detail. Saying the car's name in the script is fine.
 
+## Channel mascot: the horse (CarsHP = horsepower)
+
+The person's own character, `assets/character/horse.png`: a simple brown horse (body `#B5734A`-ish,
+darker mane, thick black outlines, dot eyes, flat mouth, deadpan face). Use it when it fits the story, for
+example as the driver, a passenger, a reaction cutaway or the ending, but not forced into every video.
+Redraw it as SVG in the same style (thick round black strokes, flat fills, dot eyes) so it can move: blink,
+turn its head, react. It's the person's own design, so it's the one exception to the "faceless figures" rule.
+
 ## Motion and storytelling
 
 1. **Show what the voice says.** Every line gets a visible **action**, not just text over an object
