@@ -100,7 +100,7 @@ The person wants scripts that make people watch to the end, save, share, comment
 "Why MacBooks Cost So Much" (finance channel, copied here as `example-motion-video/`) set the bar. The person
 compared it with the earlier videos and wanted this much motion from now on:
 
-1. **An action on almost every line**, landing on the spoken word: a tag flips on "paying", parts explode on
+1. **An action on every single line** (no exceptions), landing on the spoken word: a tag flips on "paying", parts explode on
    "apart", flaps flip on "$100", a cursor clicks on "click", a character walks in, a thought bubble pops on "want".
 2. **Nothing ever sits still.** Constant micro-motion under every beat: objects float/bob, lights flicker,
    pulses run along wires, particles fly (metal flakes, sparks, dust), tags swing, the camera slowly pushes in.
