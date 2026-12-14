@@ -107,6 +107,7 @@ turn its head, react. It's the person's own design, so it's the one exception to
 
 | Video | Folder | Hero object | Devices used |
 |---|---|---|---|
+| Why your car should tear itself apart (differential, 57 s) | `differential/` | Top-down convertible with the horse; rear-axle diagram; differential cutaway; rear view of the car in snow; horse close-up | Endless top-down turn with orange/grey tyre tracks; car cracking in half on its clip-paths; U-turn tracks + rolling "5.0 m" counter; padlock chip on a locked axle with skid smoke; crossed-out icon chips; zoom *through* the gearbox into a cutaway; spinning spider gears with speed bars; camera *tilts down* into a snow scene; ice slides under a wheel, spray, horse turns to look; see-through body revealing the glowing diff; power dots switching sides; brake caliper clamp; horse close-up looks at a "DIFF." chip and blinks. SFX: synthesised engine, crack, screech, click, gear whir, spin whine. |
 
 Add a row after every finished video.
 
