@@ -3,8 +3,8 @@
 # (whoosh, pop, ching, thud, tick, click) are reusable; the CUE LIST below (the add(...) lines) is
 # from the TikTok example video: rewrite it for each new video, using its word indices from words.json.
 # For cars, consider adding new generators (engine rumble = low saw wave + noise, tyre screech, gear click).
-# Mix: ffmpeg -i assets/voice.mp3 -af loudnorm=I=-14:TP=-2 -ar 48000 v.wav ; ffmpeg -i sfx/sfx.wav -af volume=-21dB -ar 48000 s.wav ;
-#      ffmpeg -i v.wav -i s.wav -filter_complex amix=inputs=2:normalize=0:duration=longest -ar 48000 assets/mix.wav
+# Mix afterwards with:  bash ../tools/mix.sh   (fixed gains; never ffmpeg loudnorm, it cut off the end of the voice)
+# More generators (drill, riser, hum, scribble) are in example-motion-video/sfx/make_sfx.py.
 import json, numpy as np, soundfile as sf
 SR = 48000; W = json.load(open('words.json')); wt = lambda i: W[i]['s']
 dur = W[-1]['e'] + 2.0; out = np.zeros(int(SR * dur))

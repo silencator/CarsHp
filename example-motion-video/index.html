@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Why MacBooks Cost So Much</title>
+<style>
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+:root { --ink:#221d19; --soft:#3a332d; --muted:#7a7068; --orange:#D9772B; --grey:#a39b92; --paper:#FBF8F4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse 72% 62% at 50% 50%, #EEE9E2 0%, #E8E2DA 45%, #DAD2C8 80%, #CFC6BA 100%); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; pointer-events: none; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 52%, rgba(0,0,0,0) 40%, rgba(30,20,12,.55) 100%); opacity: 0; }
+.scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 540px 760px; }
+.a { position: absolute; left: 0; top: 0; }
+
+.topline { position: absolute; left: 40px; right: 40px; top: 92px; text-align: center; font-size: 46px; font-weight: 500; letter-spacing: -0.015em; color: var(--soft); white-space: nowrap; }
+.topline span { display: inline-block; margin: 0 .12em; }
+.big { position: absolute; left: 0; right: 0; top: 148px; height: 220px; display: flex; align-items: center; justify-content: center;
+  font-family: "Playfair"; font-style: italic; font-weight: 500; font-size: 178px; letter-spacing: -0.02em; white-space: pre; line-height: 1; }
+.big span { display: inline-block; }
+.big .o { color: var(--orange); }
+
+.klab { font-size: 17px; font-weight: 700; letter-spacing: .32em; color: var(--muted); white-space: nowrap; }
+.cap { position: absolute; width: 400px; margin-left: -200px; text-align: center; }
+.card { position: absolute; background: var(--paper); border-radius: 22px; box-shadow: 0 18px 40px rgba(70,50,30,.14), 0 2px 4px rgba(70,50,30,.06); }
+.shadow { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(60,40,25,.28), rgba(60,40,25,0) 70%); }
+
+/* laptop */
+.lap { position: absolute; width: 640px; height: 472px; }
+.lid, .deck { position: absolute; left: 0; width: 640px; }
+.lid { top: 0; height: 362px; } .deck { top: 362px; height: 110px; }
+.disp { position: absolute; left: 16px; top: 16px; width: 608px; height: 330px; border-radius: 8px; overflow: hidden; }
+.wall { position: absolute; inset: -40px; background:
+  radial-gradient(circle at 25% 110%, #E58A3C 0%, rgba(217,119,43,0) 55%),
+  radial-gradient(circle at 95% 0%, #F2C38F 0%, rgba(242,195,143,0) 50%),
+  linear-gradient(160deg, #4a3527, #1a1310); inset: -80px; }
+
+/* price tag */
+#tag { position: absolute; left: 798px; top: 538px; width: 0; height: 0; }
+#tagCard { position: absolute; left: -75px; top: 78px; width: 150px; height: 88px; }
+.tface { position: absolute; inset: 0; border-radius: 12px 12px 12px 12px; background: var(--paper); box-shadow: 0 10px 22px rgba(70,50,30,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tface .hole { position: absolute; top: 9px; left: 69px; width: 12px; height: 12px; border-radius: 50%; background: #CFC6BA; }
+
+.coin { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #EDBE7E, #D59A55 50%, #B97B3C);
+  color: #5A3612; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(90,55,20,.25); }
+.part { position: absolute; }
+.bill { position: absolute; width: 230px; height: 24px; margin-left: -115px; border-radius: 5px; background: linear-gradient(180deg, #F6EEE0, #E8DCC6);
+  box-shadow: inset 0 0 0 2px #D9C9AE, 0 3px 6px rgba(70,50,30,.12); }
+.bill::after { content: ""; position: absolute; left: 50%; top: 4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid #CDB894; }
+.bill.o { background: linear-gradient(180deg, #F0A766, #D9772B); box-shadow: inset 0 0 0 2px #C4661F, 0 3px 6px rgba(120,60,20,.2); }
+.bill.o::after { border-color: #F7D0A8; }
+.icon { position: absolute; width: 200px; margin-left: -100px; text-align: center; }
+.icon .c { width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(70,50,30,.14), 0 2px 4px rgba(70,50,30,.08); }
+.icon svg { width: 54px; height: 54px; }
+.icon .t { margin-top: 14px; }
+
+/* split-flap */
+#board { position: absolute; left: 180px; top: 700px; width: 720px; height: 160px; display: flex; gap: 12px; }
+.flap { position: relative; width: 110px; height: 160px; border-radius: 14px; background: linear-gradient(180deg, #2f2925 0%, #2f2925 49.6%, #1b1715 50%, #241f1c 100%);
+  color: #F6EBDD; font-size: 112px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px rgba(40,25,15,.25); overflow: hidden; }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 79px; height: 2px; background: rgba(0,0,0,.55); }
+
+/* configurator (inside the laptop screen) */
+.cfg { position: absolute; inset: 0; background: var(--paper); padding: 22px 28px; }
+.cfg .row { position: absolute; left: 28px; right: 28px; display: flex; align-items: center; }
+.cfg .lab { width: 122px; font-size: 13px; font-weight: 700; letter-spacing: .26em; color: var(--muted); }
+.pill { height: 50px; padding: 0 22px; margin-right: 14px; border-radius: 25px; border: 2px solid #D8CFC4; display: flex; align-items: center; font-size: 20px; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.pill small { margin-left: 10px; font-size: 17px; font-weight: 800; color: var(--orange); }
+.pill.sel { border: 3px solid var(--ink); color: var(--ink); }
+#cfgTotal { position: absolute; right: 28px; top: 238px; font-size: 52px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#cursor { position: absolute; left: 0; top: 0; width: 34px; height: 46px; }
+#ripple { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 4px solid var(--orange); }
+.utag { position: absolute; padding: 12px 22px; border-radius: 30px; background: var(--orange); color: #fff; font-size: 30px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: 0 12px 26px rgba(150,80,20,.3); transform-origin: 50% 50%; }
+
+/* bottom counter */
+#bottom { position: absolute; left: 0; right: 0; top: 1142px; text-align: center; }
+#blabel { font-size: 17px; font-weight: 600; letter-spacing: .32em; color: var(--muted); }
+#bnum { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--orange); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+ <!-- ============ S1: the laptop + price tag + teardown ============ -->
+ <div class="scene" id="s1">
+  <div class="shadow" id="lapShadow" style="left:200px;top:1000px;width:580px;height:60px"></div>
+  <div id="coins"></div>
+  <div class="lap" id="lap1" style="left:170px;top:524px"></div>
+  <svg class="a" id="ghost" width="1080" height="1350" style="overflow:visible">
+    <rect x="172" y="526" width="636" height="358" rx="22" fill="none" stroke="#221d19" stroke-width="3" stroke-dasharray="16 12"/>
+    <path d="M210 888 L770 888 L810 988 L170 988 Z" fill="none" stroke="#221d19" stroke-width="3" stroke-dasharray="16 12" stroke-linejoin="round"/>
+  </svg>
+  <div id="tag"><svg class="a" style="overflow:visible" width="1" height="1"><line x1="0" y1="0" x2="0" y2="84" stroke="#3a332d" stroke-width="2.5"/><circle cx="0" cy="0" r="6" fill="#3a332d"/></svg>
+    <div id="tagCard">
+      <div class="tface" id="tagFront"><div class="hole"></div><div class="klab" style="font-size:13px;margin-top:10px">PRICE</div>
+        <svg width="96" height="26" style="margin-top:6px"><g fill="#3a332d"><rect x="0" width="3" height="26"/><rect x="6" width="2" height="26"/><rect x="11" width="4" height="26"/><rect x="18" width="2" height="26"/><rect x="23" width="3" height="26"/><rect x="29" width="5" height="26"/><rect x="37" width="2" height="26"/><rect x="42" width="3" height="26"/><rect x="48" width="2" height="26"/><rect x="53" width="4" height="26"/><rect x="60" width="2" height="26"/><rect x="65" width="3" height="26"/><rect x="71" width="5" height="26"/><rect x="79" width="2" height="26"/><rect x="84" width="3" height="26"/><rect x="90" width="2" height="26"/><rect x="94" width="2" height="26"/></g></svg></div>
+      <div class="tface" id="tagBack"><div class="hole"></div><div style="font-family:Playfair;font-style:italic;font-size:64px;color:var(--orange);margin-top:8px;line-height:1">?</div></div>
+    </div></div>
+  <div class="part" id="pChip" style="left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px"></div>
+  <div class="part" id="pBatt" style="left:0;top:0;width:220px;height:110px;margin:-55px 0 0 -110px"><svg width="220" height="110"><rect x="2" y="4" width="104" height="102" rx="16" fill="#3a332d"/><rect x="114" y="4" width="104" height="102" rx="16" fill="#3a332d"/>
+    <rect x="16" y="18" width="76" height="8" rx="4" fill="#D9772B"/><rect x="128" y="18" width="76" height="8" rx="4" fill="#D9772B"/><path d="M58 44 L46 66 H56 L50 86 L66 60 H56 L62 44 Z" fill="#EDE5DA"/><path d="M170 44 L158 66 H168 L162 86 L178 60 H168 L174 44 Z" fill="#EDE5DA"/></svg></div>
+  <div class="part" id="pCase" style="left:0;top:0;width:260px;height:140px;margin:-70px 0 0 -130px"><svg width="260" height="140"><defs><linearGradient id="alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E1DD"/><stop offset="1" stop-color="#B3ADA6"/></linearGradient></defs>
+    <rect x="2" y="2" width="256" height="136" rx="22" fill="url(#alu)"/><rect x="18" y="16" width="224" height="108" rx="14" fill="#C9C4BE" stroke="#ADA79F" stroke-width="2"/><circle cx="40" cy="36" r="4" fill="#9C958D"/><circle cx="220" cy="36" r="4" fill="#9C958D"/><circle cx="40" cy="104" r="4" fill="#9C958D"/><circle cx="220" cy="104" r="4" fill="#9C958D"/></svg></div>
+  <div class="cap klab" id="lb0">DISPLAY.</div><div class="cap klab" id="lb1">KEYBOARD.</div><div class="cap klab" id="lb2">CHIP.</div><div class="cap klab" id="lb3">BATTERY.</div><div class="cap klab" id="lb4">CASE.</div>
+ </div>
+
+ <!-- ============ S2: the chip ============ -->
+ <div class="scene" id="s2">
+  <svg class="a" id="bp" width="1080" height="1350"></svg>
+  <svg class="a" id="traces" width="1080" height="1350"></svg>
+  <svg class="a" id="pen" width="1080" height="1350" style="overflow:visible"><path id="penPath" d="M340 540 L740 540 L740 940 L340 940 Z" fill="none" stroke="#D9772B" stroke-width="4" stroke-linejoin="round"/>
+    <g id="penTip"><path d="M0 0 L-10 -28 L10 -28 Z" fill="#3a332d"/><rect x="-10" y="-120" width="20" height="92" rx="4" fill="#D9772B"/><rect x="-10" y="-132" width="20" height="14" rx="4" fill="#3a332d"/></g></svg>
+  <div class="part" id="bigChip" style="left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px"></div>
+  <svg class="a" id="chipLead" width="1080" height="1350"><circle cx="712" cy="572" r="6" fill="#221d19"/><line x1="712" y1="572" x2="830" y2="476" stroke="#221d19" stroke-width="2.5"/></svg>
+  <div class="klab a" id="chipLab" style="left:842px;top:455px">CHIP.</div>
+  <div class="klab cap" id="inhouse" style="left:540px;top:985px">DESIGNED IN-HOUSE.</div>
+  <div id="bills"></div>
+  <div class="klab cap" id="rdLab" style="left:770px;top:992px">R&amp;D · FISCAL 2026.</div>
+  <div class="icon" id="flask" style="left:300px;top:440px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8h14M28 8v16L14 50a5 5 0 0 0 4.5 7h27a5 5 0 0 0 4.5-7L36 24V8"/><path d="M20 42h24"/></svg></div><div class="t klab">RESEARCH.</div></div>
+  <svg class="a" id="dial" width="1080" height="1350"><defs><clipPath id="dialClip"><circle cx="770" cy="740" r="160"/></clipPath></defs>
+    <circle cx="770" cy="740" r="176" fill="#FBF8F4" style="filter:drop-shadow(0 14px 26px rgba(70,50,30,.18))"/>
+    <circle id="sky" cx="770" cy="740" r="160" fill="#F6D9B4"/>
+    <g clip-path="url(#dialClip)"><circle id="sun" r="30" fill="#D9772B"/><circle id="moon" r="24" fill="#F3EBDD"/></g>
+    <g id="ticks"></g>
+    <line id="hand" x1="770" y1="740" x2="770" y2="600" stroke="#221d19" stroke-width="6" stroke-linecap="round"/><circle cx="770" cy="740" r="11" fill="#221d19"/></svg>
+  <div class="klab cap" id="dayLab" style="left:770px;top:950px">EVERY 24 HOURS.</div>
+  <div id="dcoins"></div>
+ </div>
+
+ <!-- ============ S3: the aluminium block ============ -->
+ <div class="scene" id="s3">
+  <div class="shadow" id="blkShadow" style="left:250px;top:850px;width:640px;height:70px"></div>
+  <svg class="a" width="1080" height="1350" id="block" style="overflow:visible"><defs>
+    <linearGradient id="topG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E3DF"/><stop offset="1" stop-color="#C6C1BB"/></linearGradient>
+    <linearGradient id="cavG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9F988F"/><stop offset="1" stop-color="#C9C3BC"/></linearGradient>
+    <clipPath id="cavClip"><rect id="cavRect" x="300" y="600" width="0" height="200"/></clipPath>
+    <clipPath id="topClip"><polygon points="300,760 780,760 840,660 360,660"/></clipPath>
+    <linearGradient id="glintG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <g id="blk">
+    <polygon points="300,760 780,760 780,860 300,860" fill="#B8B2AB"/>
+    <polygon points="780,760 840,660 840,760 780,860" fill="#A0998F"/>
+    <polygon points="300,760 780,760 840,660 360,660" fill="url(#topG)"/>
+    <g clip-path="url(#cavClip)"><polygon points="335,745 752,745 800,675 383,675" fill="url(#cavG)"/><polygon points="335,745 752,745 800,675 383,675" fill="none" stroke="#8E877F" stroke-width="2"/></g>
+    <g clip-path="url(#topClip)"><rect id="glint" x="0" y="640" width="120" height="140" fill="url(#glintG)" transform="skewX(-30)"/></g></g>
+    <g id="flakes"></g>
+    <clipPath id="spClip"><rect x="0" y="420" width="1080" height="900"/></clipPath><g clip-path="url(#spClip)"><g id="spindle"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f8880"/><stop offset=".45" stop-color="#cfcac4"/><stop offset="1" stop-color="#7d766e"/></linearGradient>
+      <linearGradient id="spFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="spMask"><rect x="-60" y="-400" width="120" height="420" fill="url(#spFade)"/></mask></defs>
+      <g mask="url(#spMask)"><rect x="-26" y="-400" width="52" height="300" rx="6" fill="url(#spG)"/><rect x="-18" y="-104" width="36" height="22" rx="4" fill="#5a534c"/><rect x="-7" y="-84" width="14" height="74" fill="#6b645d"/><path d="M-7 -10 L0 4 L7 -10 Z" fill="#6b645d"/></g></g></g>
+  </svg>
+  <svg class="a" id="aluLead" width="1080" height="1350"><circle cx="540" cy="842" r="6" fill="#221d19"/><line x1="540" y1="842" x2="540" y2="892" stroke="#221d19" stroke-width="2.5"/></svg>
+  <div class="klab cap" id="aluLab" style="left:540px;top:902px">ALUMINIUM.</div>
+  <svg class="a" id="shell" width="240" height="180" style="overflow:visible"><rect x="20" y="30" width="200" height="120" rx="24" fill="rgba(255,255,255,.45)" stroke="#B6ADA2" stroke-width="3" stroke-dasharray="10 8"/>
+    <rect x="44" y="52" width="152" height="76" rx="14" fill="none" stroke="#CFC6BA" stroke-width="2"/>
+    <path id="x1a" d="M50 40 L190 140" stroke="#D9772B" stroke-width="9" stroke-linecap="round" fill="none"/><path id="x1b" d="M190 40 L50 140" stroke="#D9772B" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
+  <svg class="a" id="cheap" width="200" height="180" style="overflow:visible"><g fill="#a39b92"><circle cx="50" cy="60" r="16"/><rect x="45" y="70" width="10" height="44" rx="3"/><circle cx="110" cy="48" r="16"/><rect x="105" y="58" width="10" height="44" rx="3"/>
+    <rect x="140" y="80" width="44" height="26" rx="6"/><path d="M146 80 v-14 h8 v14 M170 80 v-14 h8 v14"/></g>
+    <path id="x2a" d="M30 30 L180 140" stroke="#D9772B" stroke-width="9" stroke-linecap="round" fill="none"/><path id="x2b" d="M180 30 L30 140" stroke="#D9772B" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
+ </div>
+
+ <!-- ============ S4: memory ============ -->
+ <div class="scene" id="s4">
+  <div class="card" id="memCard" style="left:140px;top:440px;width:800px;height:380px;padding:28px 32px">
+    <div class="klab">MEMORY CHIP PRICES · 2026</div>
+    <svg width="736" height="270" style="margin-top:18px;overflow:visible"><line x1="0" y1="262" x2="736" y2="262" stroke="#E6DED3" stroke-width="2"/>
+      <path id="memLine" fill="none" stroke="#D9772B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="ram"><rect x="-38" y="-62" width="76" height="46" rx="6" fill="#2a2522"/><g fill="#C9A46A"><rect x="-30" y="-16" width="6" height="8"/><rect x="-18" y="-16" width="6" height="8"/><rect x="-6" y="-16" width="6" height="8"/><rect x="6" y="-16" width="6" height="8"/><rect x="18" y="-16" width="6" height="8"/></g><rect x="-26" y="-52" width="52" height="4" rx="2" fill="#4a423c"/></g></svg>
+  </div>
+  <div class="klab cap" id="flapLab" style="left:540px;top:648px;width:700px;margin-left:-350px">BASE MACBOOK AIR · STARTING PRICE</div>
+  <div id="board"></div>
+  <div class="shadow" id="boardShadow" style="left:200px;top:870px;width:680px;height:50px"></div>
+ </div>
+
+ <!-- ============ S5: Apple's cut ============ -->
+ <div class="scene" id="s5">
+  <svg class="a" id="coinSvg" width="1080" height="1350" style="overflow:visible"><defs><radialGradient id="goldG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#F0C68A"/><stop offset=".55" stop-color="#D59A55"/><stop offset="1" stop-color="#B07236"/></radialGradient>
+     <linearGradient id="wedgeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0A766"/><stop offset="1" stop-color="#C8661E"/></linearGradient></defs>
+    <g id="coinG"><circle id="coinBase" r="200" fill="url(#goldG)" style="filter:drop-shadow(0 18px 30px rgba(90,55,20,.28))"/><circle r="172" fill="none" stroke="#B9813F" stroke-width="4" id="coinRing"/>
+      <text id="coinTxt" x="0" y="52" text-anchor="middle" font-family="Inter" font-weight="800" font-size="150" fill="#6A4418">$1</text>
+      <g id="pie" style="filter:drop-shadow(0 18px 30px rgba(90,55,20,.22))"><path id="pieRest" fill="#bdb5ab"/><path id="pieWedge" fill="url(#wedgeG)"/></g>
+      <path id="cut" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+  </svg>
+  <svg class="a" id="keepLead" width="1080" height="1350"><circle cx="762" cy="664" r="6" fill="#221d19"/><line x1="762" y1="664" x2="822" y2="606" stroke="#221d19" stroke-width="2.5"/></svg>
+  <div class="klab a" id="keepLab" style="left:832px;top:586px">APPLE KEEPS.</div>
+  <svg class="a" id="makeLead" width="1080" height="1350"><circle cx="352" cy="842" r="6" fill="#221d19"/><line x1="352" y1="842" x2="292" y2="900" stroke="#221d19" stroke-width="2.5"/></svg>
+  <div class="klab a" id="makeLab" style="left:0;top:892px;width:282px;text-align:right">COST TO MAKE IT.</div>
+  <div class="klab cap" id="devLab" style="left:540px;top:1010px;width:700px;margin-left:-350px">ALL APPLE DEVICES · FISCAL Q4 2026</div>
+  <div id="stack"></div>
+  <div class="klab cap" id="youLab" style="left:400px;top:1030px">YOUR $1,099.</div>
+  <div class="klab cap" id="buildLab" style="left:400px;top:1030px">TO BUILD IT.</div>
+  <div class="klab cap" id="estLab" style="left:760px;top:1030px">APPLE KEEPS · EST.</div>
+ </div>
+
+ <!-- ============ S6: upgrade screen + character ============ -->
+ <div class="scene" id="s6">
+  <div class="shadow" id="lap6Shadow" style="left:240px;top:990px;width:600px;height:60px"></div>
+  <div id="s6lap" class="a" style="width:1080px;height:1350px;transform-origin:540px 706px">
+    <div class="lap" id="lap6" style="left:220px;top:524px"></div>
+  </div>
+  <div id="rcoins"></div>
+  <div class="utag" id="ut0">+$200</div><div class="utag" id="ut1">+$200</div><div class="utag" id="ut2">+$100</div>
+  <svg class="a" id="bubble" width="1080" height="1350" style="overflow:visible"><g id="bubG">
+    <ellipse cx="250" cy="555" rx="128" ry="82" fill="#FBF8F4" style="filter:drop-shadow(0 10px 20px rgba(70,50,30,.16))"/>
+    <circle cx="236" cy="660" r="14" fill="#FBF8F4"/><circle cx="226" cy="692" r="8" fill="#FBF8F4"/>
+    <g transform="translate(250 552)"><circle r="58" fill="rgba(217,119,43,.22)" id="bubGlow"/><rect x="-46" y="-34" width="92" height="56" rx="6" fill="#2b2622"/><rect x="-40" y="-28" width="80" height="44" rx="3" fill="#D9772B"/><path d="M-54 24 H54 L48 34 H-48 Z" fill="#C6C1BB"/></g></g></svg>
+  <div id="guy" class="a"><svg viewBox="0 0 120 250" width="132" height="275" style="overflow:visible">
+      <g id="legL"><path d="M52 160 L48 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g>
+      <g id="legR"><path d="M68 160 L72 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g>
+      <rect x="32" y="70" width="56" height="100" rx="28" fill="#D9772B"/>
+      <g id="armL"><path d="M38 86 L28 150" stroke="#C86A22" stroke-width="13" stroke-linecap="round"/></g>
+      <g id="armR"><path d="M82 86 L92 150" stroke="#C86A22" stroke-width="13" stroke-linecap="round"/></g>
+      <circle cx="60" cy="40" r="28" fill="#3a332d"/></svg></div>
+ </div>
+
+ <div id="vig"></div>
+ <div id="tops"></div>
+ <div id="bigs"></div>
+ <div id="bottom"><div id="blabel"></div><div id="bnum"></div></div>
+ <svg id="grain" width="1080" height="1350"><filter id="gf"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gf)"/></svg>
+</div>
+<script src="words.js"></script>
+<script>
+const E = { lin: x => x, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, d, e = 'out') => E[e](clamp((t - s) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+function set(el, o, tf, blur) { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf;
+  el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'; el.style.visibility = o < 0.002 ? 'hidden' : 'visible'; }
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const W = window.WORDS, wt = i => W[i].s;
+const DUR = Math.ceil((W[W.length - 1].e + 1.3) * 10) / 10;
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+
+// ---------- text ----------
+function L(start, i0, i1, fix = {}) { const ws = []; for (let i = i0; i <= i1; i++) { const w = i in fix ? fix[i] : W[i].w; if (w) ws.push([w, wt(i)]); } return [start, ws]; }
+const TOPS = [
+  L(0, 0, 3, { 0: '$1,099', 1: '' }), L(wt(5), 5, 10), L(wt(13), 13, 17), L(wt(19), 19, 21),
+  L(wt(23), 23, 24), L(wt(26), 26, 28), L(wt(30), 30, 33), L(wt(37), 37, 37), L(wt(39), 39, 39),
+  L(wt(44), 44, 45), L(wt(47), 47, 52), L(wt(54), 54, 54), L(wt(57), 57, 57, { 57: 'No' }),
+  L(wt(60), 60, 60), L(wt(62), 62, 65), L(wt(69), 69, 73, { 71: 'Air' }),
+  L(wt(75), 75, 76), L(wt(78), 78, 82), L(wt(85), 85, 86), L(wt(88), 88, 92, { 89: '$1,099,', 90: '' }),
+  L(wt(94), 94, 98), L(wt(102), 102, 103), L(wt(106), 106, 107), L(wt(110), 110, 111),
+  L(wt(114), 114, 120), L(wt(124), 124, 129), L(wt(132), 132, 133),
+];
+const B = (t, parts, extra = {}) => Object.assign({ t, parts: parts.map(p => [p[0], p[1] || '', p[2] ?? t]) }, extra);
+const BIGS = [
+  B(wt(4), [['laptop.']]), B(wt(11), [['paying for.']]), B(wt(18), [['go?']]), B(wt(22), [['apart.']]),
+  B(wt(25), [['chip.']]), B(wt(29), [['own.']]), B(wt(34), [['$45.77 billion', 'o']]), B(wt(38), [['research.']]),
+  B(wt(40), [['$125 million', 'o']]), B(wt(42), [['a day.']]),
+  B(wt(46), [['body.']]), B(wt(53), [['aluminium.']]), B(wt(55), [['plastic shell.']]), B(wt(58), [['cheap parts.']]),
+  B(wt(61), [['memory.']]), B(wt(66), [['expensive']]), B(wt(67), [['this year.']]), B(wt(74), [['$100.', 'o']]),
+  B(wt(77), [['cut.']]), B(wt(83), [['37 cents', 'o']]), B(wt(87), [['dollar.']]), B(wt(93), [['$400.', 'o']]),
+  B(wt(99), [['real money', 'o'], [' is.', '', wt(101)]]), B(wt(104), [['upgrade'], [' screen.', '', wt(105)]]),
+  B(wt(108), [['+$200.', 'o']]), B(wt(112), [['one click.']]), B(wt(121), [['more expensive laptop.']]),
+  B(wt(130), [['want one.']]), B(wt(134), [['real'], [' business.', 'o', wt(135)]], { end: 999 }),
+];
+BIGS.forEach((b, i) => { if (b.end) return; const nb = BIGS[i + 1] ? BIGS[i + 1].t : 999;
+  const nt = (TOPS.find(l => l[0] > b.t + 0.05) || [999])[0]; b.end = Math.min(nb, nt); });
+TOPS.forEach((l, i) => { const d = document.createElement('div'); d.className = 'topline'; d.id = 'top' + i;
+  l[1].forEach(w => { const s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); }); $('tops').appendChild(d); });
+BIGS.forEach((b, i) => { const d = document.createElement('div'); d.className = 'big'; d.id = 'big' + i;
+  const inner = document.createElement('span'); inner.className = 'inner';
+  b.parts.forEach(p => { const s = document.createElement('span'); s.textContent = p[0]; s.className = p[1]; inner.appendChild(s); });
+  d.appendChild(inner); $('bigs').appendChild(d); });
+function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { const w = n.getBoundingClientRect().width;
+  if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
+
+// ---------- builders ----------
+function laptopHTML(id, screen) {
+  let keys = '';
+  for (let r = 0; r < 4; r++) { const y = 12 + r * 15, f = y / 100, l = 40 - 40 * f + 22, rr = 600 + 40 * f - 22, n = 14, g = 5, kw = (rr - l - (n - 1) * g) / n;
+    for (let k = 0; k < n; k++) keys += `<rect x="${(l + k * (kw + g)).toFixed(1)}" y="${y}" width="${kw.toFixed(1)}" height="11" rx="2.5" fill="#2f2a26"/>`; }
+  return `<div class="lid" id="${id}Lid"><svg width="640" height="362"><rect x="0" y="0" width="640" height="362" rx="22" fill="#2b2622"/><rect x="2" y="2" width="636" height="358" rx="20" fill="none" stroke="#4a423c" stroke-width="2"/></svg>
+    <div class="disp" id="${id}Disp">${screen}</div></div>
+    <div class="deck" id="${id}Deck"><svg width="640" height="110"><defs><linearGradient id="${id}dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E0DC"/><stop offset="1" stop-color="#BDB7B0"/></linearGradient></defs>
+    <path d="M40 0 L600 0 L640 100 Q640 110 630 110 L10 110 Q0 110 0 100 Z" fill="url(#${id}dg)"/><rect x="40" y="0" width="560" height="5" fill="#9f988f"/>${keys}
+    <path d="M232 76 L408 76 L414 100 L226 100 Z" fill="rgba(0,0,0,.05)" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/></svg></div>`;
+}
+function chipSVG(id) {
+  let pins = '';
+  for (let k = 0; k < 9; k++) { const p = -152 + k * 38;
+    pins += `<rect x="${p - 7}" y="-206" width="14" height="28" rx="3"/><rect x="${p - 7}" y="178" width="14" height="28" rx="3"/><rect x="-206" y="${p - 7}" width="28" height="14" rx="3"/><rect x="178" y="${p - 7}" width="28" height="14" rx="3"/>`; }
+  let cores = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = -112 + c * 58, y = -112 + r * 58;
+    cores += `<rect x="${x}" y="${y}" width="50" height="50" rx="7" fill="#8f8880"/><rect class="core" id="${id}c${r * 4 + c}" x="${x}" y="${y}" width="50" height="50" rx="7" fill="#D9772B" opacity="0"/>`; }
+  return `<svg viewBox="-210 -210 420 420" width="100%" height="100%" style="overflow:visible"><defs><linearGradient id="${id}die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DAD6D1"/><stop offset="1" stop-color="#A8A29B"/></linearGradient></defs>
+    <g fill="#B8B2AB">${pins}</g><rect x="-180" y="-180" width="360" height="360" rx="28" fill="#2a2522" style="filter:drop-shadow(0 16px 26px rgba(40,25,15,.3))"/>
+    <rect x="-130" y="-130" width="260" height="260" rx="16" fill="url(#${id}die)"/>${cores}</svg>`;
+}
+$('lap1').innerHTML = laptopHTML('l1', '<div class="wall" id="wall1"></div>');
+$('lap6').innerHTML = laptopHTML('l6', `<div style="position:absolute;inset:0;background:#15110f"></div><div class="cfg" id="cfg">
+    <div class="klab" style="font-size:13px;letter-spacing:.28em">CONFIGURE YOUR LAPTOP</div>
+    <svg id="cfgLap" width="64" height="44" style="position:absolute;right:28px;top:14px"><rect x="8" y="2" width="48" height="32" rx="4" fill="#2b2622"/><rect x="12" y="6" width="40" height="24" rx="2" fill="#E58A3C"/><path d="M2 36 H62 L58 42 H6 Z" fill="#C6C1BB"/></svg>
+    <div class="row" style="top:80px"><div class="lab">MEMORY</div><div class="pill sel">16GB</div></div>
+    <div class="row" style="top:150px"><div class="lab">STORAGE</div><div class="pill" id="p512">512GB</div><div class="pill" id="p1tb">1TB<small>+$200</small></div></div>
+    <div style="position:absolute;left:28px;right:28px;top:226px;height:2px;background:#EEE7DE"></div>
+    <div class="klab" style="position:absolute;left:28px;top:262px;font-size:13px">TOTAL</div>
+    <div id="cfgTotal">$1,099</div>
+    <div id="ripple"></div>
+    <svg id="cursor" viewBox="0 0 34 46"><path d="M3 3 L3 37 L12 29 L18 43 L25 40 L19 26 L31 26 Z" fill="#221d19" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>`);
+$('pChip').innerHTML = chipSVG('sc');
+$('bigChip').innerHTML = chipSVG('bc');
+for (let i = 0; i < 5; i++) { const c = document.createElement('div'); c.className = 'coin'; c.id = 'coin' + i; c.textContent = '$'; $('coins').appendChild(c); }
+// blueprint grid + traces
+{ let g = ''; for (let x = 0; x <= 1080; x += 60) g += `<line x1="${x}" y1="400" x2="${x}" y2="1120" stroke="#3a5a7a" stroke-opacity=".12" stroke-width="1.5"/>`;
+  for (let y = 420; y <= 1120; y += 60) g += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#3a5a7a" stroke-opacity=".12" stroke-width="1.5"/>`; $('bp').innerHTML = g;
+  let tr = ''; [650, 740, 830].forEach((y, k) => { tr += `<path d="M330 ${y} H70" stroke="#a39b92" stroke-width="3" fill="none"/><path d="M750 ${y} H1010" stroke="#a39b92" stroke-width="3" fill="none"/>`;
+    for (let j = 0; j < 2; j++) tr += `<circle id="pl${k}${j}" r="7" fill="#D9772B"/><circle id="pr${k}${j}" r="7" fill="#D9772B"/>`; }); $('traces').innerHTML = tr;
+  let tk = ''; for (let h = 0; h < 24; h++) { const a = h / 24 * Math.PI * 2, r0 = h % 6 ? 150 : 140; tk += `<line x1="${770 + Math.sin(a) * r0}" y1="${740 - Math.cos(a) * r0}" x2="${770 + Math.sin(a) * 160}" y2="${740 - Math.cos(a) * 160}" stroke="#3a332d" stroke-opacity=".5" stroke-width="${h % 6 ? 2 : 4}"/>`; } $('ticks').innerHTML = tk; }
+for (let i = 0; i < 14; i++) { const b = document.createElement('div'); b.className = 'bill'; b.id = 'rb' + i; $('bills').appendChild(b); }
+for (let i = 0; i < 7; i++) { const c = document.createElement('div'); c.className = 'coin'; c.id = 'dc' + i; c.textContent = '$'; c.style.width = c.style.height = '44px'; c.style.margin = '-22px 0 0 -22px'; c.style.fontSize = '22px'; $('dcoins').appendChild(c); }
+{ let f = ''; for (let i = 0; i < 16; i++) f += `<rect id="fk${i}" width="${6 + rnd(i) * 6}" height="${3 + rnd(i + 4) * 3}" rx="1.5" fill="${i % 3 ? '#cfcac4' : '#9f988f'}"/>`; $('flakes').innerHTML = f; }
+{ const OLD = ' $999'.padStart(6, ' ').split(''), NEW = '$1,099'.split(''); window.FLAP = { OLD, NEW };
+  NEW.forEach((c, i) => { const d = document.createElement('div'); d.className = 'flap'; d.id = 'fl' + i; d.innerHTML = '<span></span>'; $('board').appendChild(d); }); }
+for (let i = 0; i < 11; i++) { const b = document.createElement('div'); b.className = 'bill'; b.id = 'sb' + i; $('stack').appendChild(b); }
+for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'coin'; c.id = 'rc' + i; c.textContent = '$'; $('rcoins').appendChild(c); }
+
+// memory price line (shape only: flat, then a steep climb)
+const MEM = Array.from({ length: 30 }, (_, i) => i < 15 ? .12 + .03 * Math.sin(i * 1.7) : .12 + Math.pow((i - 14) / 15, 1.6) * .8);
+function pathFrom(arr, w, h, upto) { let d = ''; const n = arr.length - 1, k = Math.max(1, Math.floor(upto * n)); let x = 0, y = 0;
+  for (let i = 0; i <= Math.min(k, n); i++) { x = i / n * w; y = h - arr[i] * h; d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
+  const fr = upto * n - k; if (k < n && fr > 0) { x = (k + fr) / n * w; y = h - (arr[k] + (arr[k + 1] - arr[k]) * fr) * h; d += 'L' + x.toFixed(1) + ',' + y.toFixed(1); } return { d, x, y }; }
+function arc(a0, a1, r) { const p = a => [Math.cos(a) * r, Math.sin(a) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M0,0 L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z`; }
+
+// ---------- scenes + camera moves ----------
+const TR = [ { t: 9.42, d: .8, type: 'zoom', fx: 540, fy: 800 }, { t: 21.4, d: .7, type: 'panL' }, { t: 28.6, d: .7, type: 'panU' },
+  { t: 34.8, d: .7, type: 'panL' }, { t: 44.3, d: .8, type: 'zoomOut' } ];
+const SCN = ['s1', 's2', 's3', 's4', 's5', 's6'];
+function sceneState(i, t) {
+  const start = i ? TR[i - 1].t : -0.6, end = i < TR.length ? TR[i].t : DUR;
+  if (i && t < TR[i - 1].t) return null; if (i < TR.length && t > TR[i].t + TR[i].d) return null;
+  let s = 1 + .035 * clamp((t - start) / (end - start)), tx = 0, ty = 0, o = 1, blur = 0, ox = 540, oy = 760;
+  if (i) { const T = TR[i - 1], p = prog(t, T.t, T.d, 'io');
+    if (p < 1) { if (T.type === 'zoom') { s *= .7 + .3 * p; o = clamp((p - .35) / .5); blur = (1 - p) * 10; }
+      if (T.type === 'panL') { tx = 1080 * (1 - p); blur = Math.sin(p * Math.PI) * 9; }
+      if (T.type === 'panU') { ty = 1350 * (1 - p); blur = Math.sin(p * Math.PI) * 9; }
+      if (T.type === 'zoomOut') { s *= 1.35 - .35 * p; o = clamp((p - .2) / .6); blur = (1 - p) * 10; } } }
+  if (i < TR.length && t > TR[i].t) { const T = TR[i], p = prog(t, T.t, T.d, 'io');
+    if (T.type === 'zoom') { s *= 1 + 2.6 * p * p; ox = T.fx; oy = T.fy; o = 1 - clamp((p - .3) / .5); blur = p * 14; }
+    if (T.type === 'panL') { tx = -1080 * p; blur = Math.sin(p * Math.PI) * 9; }
+    if (T.type === 'panU') { ty = -1350 * p; blur = Math.sin(p * Math.PI) * 9; }
+    if (T.type === 'zoomOut') { s *= 1 - .4 * p; o = 1 - clamp(p / .7); blur = p * 8; } }
+  return { s, tx, ty, o, blur, ox, oy };
+}
+
+// ---------- render ----------
+function seek(t) {
+  $('turb').setAttribute('seed', String(1 + Math.floor(t * 24) % 50));
+  SCN.forEach((id, i) => { const el = $(id), st = sceneState(i, t);
+    if (!st) { el.style.display = 'none'; return; }
+    el.style.display = st.o < 0.002 ? 'none' : 'block';
+    el.style.transformOrigin = `${st.ox}px ${st.oy}px`;
+    set(el, st.o, `translate(${st.tx.toFixed(1)}px, ${st.ty.toFixed(1)}px) scale(${st.s.toFixed(4)})`, st.blur); });
+
+  // text
+  TOPS.forEach((l, i) => { const el = $('top' + i), nxt = TOPS[i + 1] ? TOPS[i + 1][0] : 999;
+    const outP = prog(t, nxt - 0.02, 0.22); const vis = t >= l[0] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 10).toFixed(1)}px)` : 'none'; el.style.transform = `translateY(${(-outP * 12).toFixed(1)}px)`;
+    [...el.children].forEach((s, k) => { const p = prog(t, l[1][k][1] - 0.06, 0.3);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 12).toFixed(1)}px)` : 'none'; s.style.transform = `translateY(${((1 - p) * 10).toFixed(1)}px)`; }); });
+  BIGS.forEach((b, i) => { const el = $('big' + i); const outP = prog(t, b.end - 0.02, 0.2);
+    const vis = t >= b.parts[0][2] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 18).toFixed(1)}px)` : 'none';
+    el.querySelectorAll('.inner > span').forEach((s, k) => { const p = prog(t, b.parts[k][2] - 0.08, 0.34);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 22).toFixed(1)}px)` : 'none';
+      s.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(1.06 - .06 * p).toFixed(3)})`; }); });
+
+  // ===== S1: laptop, tag, coins, teardown =====
+  if (t < 10.4) {
+    const bob = Math.sin(t * 1.4) * 6, ex = prog(t, wt(22) - 0.05, 0.6, 'io');
+    const ghost = prog(t, wt(5), 0.5) * (1 - prog(t, wt(19), 0.35));
+    $('l1Disp').style.filter = `brightness(${(.25 + .75 * prog(t, 0, 0.9)).toFixed(3)})`;
+    $('wall1').style.transform = `translate(${(Math.sin(t * .5) * 30).toFixed(1)}px, ${(Math.cos(t * .4) * 20).toFixed(1)}px)`;
+    set($('lap1'), 1 - .82 * ghost, `translateY(${bob.toFixed(1)}px)`, 0);
+    set($('l1Lid'), 1, `translate(${-190 * ex}px, ${-145 * ex}px) scale(${1 - .58 * ex}) rotate(${-4 * Math.sin(ex * Math.PI)}deg)`, 0);
+    set($('l1Deck'), 1, `translate(${290 * ex}px, ${-381 * ex}px) scale(${1 - .58 * ex}) rotate(${5 * Math.sin(ex * Math.PI)}deg)`, 0);
+    $('l1Lid').style.transformOrigin = '320px 181px'; $('l1Deck').style.transformOrigin = '320px 55px';
+    set($('lapShadow'), 1 - ex, `scaleX(${1 + bob * .005})`, 0);
+    $('ghost').style.opacity = ghost; $('ghost').style.strokeDashoffset = 0;
+    $('ghost').querySelectorAll('rect,path').forEach(e => e.setAttribute('stroke-dashoffset', (-t * 40).toFixed(1)));
+    // price tag: swings from frame 1, flips to "?" on "paying", leaves before the teardown
+    const sw = -38 + Math.sin(t * 2.2) * 9 * (1 - .5 * prog(t, 2, 3)), flip = prog(t, wt(11) - 0.1, 0.45, 'io');
+    const tagOut = prog(t, wt(19) - 0.2, 0.4, 'in');
+    set($('tag'), 1 - tagOut, `translateY(${bob + tagOut * 60}px) rotate(${sw + tagOut * 30}deg)`, tagOut * 6);
+    const sx = Math.cos(flip * Math.PI);
+    $('tagCard').style.transform = `scaleX(${Math.abs(sx).toFixed(3)})`;
+    $('tagFront').style.visibility = sx >= 0 ? 'visible' : 'hidden'; $('tagBack').style.visibility = sx < 0 ? 'visible' : 'hidden';
+    // coins: burst out of the tag to the five spots where the parts will land
+    const SL = [[300, 560], [780, 560], [540, 800], [300, 990], [780, 990]];
+    for (let i = 0; i < 5; i++) { const st = wt(14) + i * 0.12, p = prog(t, st, 0.8, 'io'), fade = prog(t, wt(22) + 0.15, 0.3);
+      const x0 = 870, y0 = 640, [x1, y1] = SL[i], x = lerp(x0, x1, p), y = lerp(y0, y1, p) - Math.sin(p * Math.PI) * 160;
+      set($('coin' + i), t < st ? 0 : clamp(p * 4) * (1 - fade), `translate(${x}px, ${y + Math.sin(t * 3 + i) * 5 * p}px) scale(${.6 + .4 * p - .5 * fade}) rotate(${p * 360}deg)`, 0); }
+    // parts fly out of the base
+    [['pChip', 2, 1], ['pBatt', 3, 1], ['pCase', 4, 1]].forEach(([id, k]) => { const [x1, y1] = SL[k], p = prog(t, wt(22) + 0.05 + (k - 2) * .06, 0.6, 'io');
+      set($(id), clamp(p * 3), `translate(${lerp(490, x1, p)}px, ${lerp(900, y1, p)}px) scale(${.3 + .7 * p}) rotate(${(1 - p) * 40}deg)`, 0); });
+    const LBY = [652, 612, 885, 1068, 1078];
+    for (let k = 0; k < 5; k++) { const p = prog(t, wt(22) + 0.4 + k * 0.08, 0.3); const el = $('lb' + k);
+      el.style.left = SL[k][0] + 'px'; el.style.top = LBY[k] + 'px'; set(el, p, `translateY(${(1 - p) * 8}px)`, (1 - p) * 6); }
+  }
+
+  // ===== S2: chip, blueprint, R&D bills, 24h dial =====
+  if (t > 9.3 && t < 22.3) {
+    const mv = prog(t, wt(30) - 0.2, 0.7, 'io');
+    const cx = lerp(540, 300, mv), cs = lerp(1, .6, mv);
+    set($('bigChip'), 1, `translate(${cx}px, ${740 + Math.sin(t * 1.3) * 5}px) scale(${cs})`, 0);
+    for (let k = 0; k < 16; k++) { const ph = (t * 2.2 + rnd(k) * 6) % 6, on = ph < 1 ? Math.sin(ph * Math.PI) : 0;
+      $('bcc' + k).setAttribute('opacity', (on * .95 + (t > wt(25) ? .08 : 0)).toFixed(2)); }
+    const trO = prog(t, wt(25), 0.4) * (1 - prog(t, wt(30) - 0.2, 0.4));
+    $('traces').style.opacity = trO;
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 2; j++) { const p = ((t * .7 + j * .5 + k * .17) % 1);
+      $('pl' + k + j).setAttribute('cx', 330 - p * 260); $('pl' + k + j).setAttribute('cy', [650, 740, 830][k]);
+      $('pr' + k + j).setAttribute('cx', 750 + p * 260); $('pr' + k + j).setAttribute('cy', [650, 740, 830][k]);
+      $('pl' + k + j).setAttribute('opacity', Math.sin(p * Math.PI)); $('pr' + k + j).setAttribute('opacity', Math.sin(p * Math.PI)); }
+    const lb = prog(t, wt(25) + 0.1, 0.35) * (1 - prog(t, wt(26) - 0.3, 0.3));
+    $('chipLead').style.opacity = lb; set($('chipLab'), lb, undefined, (1 - lb) * 6);
+    // blueprint: grid fades in, pen traces the chip outline
+    const bpO = prog(t, wt(26) - 0.2, 0.4) * (1 - prog(t, wt(30) - 0.3, 0.4));
+    $('bp').style.opacity = bpO;
+    const dr = prog(t, wt(26), 1.35, 'io'), plen = 1600;
+    $('penPath').setAttribute('stroke-dasharray', plen); $('penPath').setAttribute('stroke-dashoffset', (plen * (1 - dr)).toFixed(1));
+    const d = dr * plen, seg = Math.floor(d / 400), f = (d % 400);
+    const pts = [[340, 540], [740, 540], [740, 940], [340, 940], [340, 540]]; const a = pts[Math.min(seg, 3)], b2 = pts[Math.min(seg, 3) + 1], ff = seg > 3 ? 1 : f / 400;
+    $('penTip').setAttribute('transform', `translate(${lerp(a[0], b2[0], ff)} ${lerp(a[1], b2[1], ff)}) rotate(28)`);
+    $('pen').style.opacity = bpO; $('penTip').style.opacity = 1 - prog(t, wt(26) + 1.35, 0.3);
+    const ih = prog(t, wt(28), 0.35) * (1 - prog(t, wt(30) - 0.3, 0.3)); set($('inhouse'), ih, undefined, (1 - ih) * 6);
+    // R&D: bills drop onto a stack
+    const stOut = prog(t, wt(39) - 0.15, 0.45, 'io');
+    for (let i = 0; i < 14; i++) { const st = wt(33) + i * 0.16, p = prog(t, st, 0.32, 'in'), yr = 960 - (i + 1) * 28;
+      set($('rb' + i), t < st ? 0 : 1 - stOut, `translate(${770 + stOut * 260}px, ${lerp(420, yr, p) + (p >= 1 ? -Math.max(0, Math.sin((t - st - .32) * 18) * 6 * Math.exp(-(t - st - .32) * 8)) : 0)}px) rotate(${(1 - p) * (rnd(i) - .5) * 30}deg)`, 0); }
+    const rl = prog(t, wt(34), 0.35) * (1 - stOut); set($('rdLab'), rl, `translateX(${stOut * 260}px)`, (1 - rl) * 6);
+    const fl = prog(t, wt(38) - 0.1, 0.45, 'back') * (1 - prog(t, wt(39) - 0.1, 0.35));
+    set($('flask'), clamp(fl * 2), `scale(${fl})`, 0);
+    // 24h dial: one full sweep, day to night to day; coins stream into the chip
+    const dIn = prog(t, wt(39) - 0.05, 0.5, 'back'), sweep = prog(t, wt(40), wt(43) - wt(40) + 0.4, 'io') * Math.PI * 2;
+    set($('dial'), clamp(dIn * 2), undefined, 0); $('dial').style.transformOrigin = '770px 740px'; $('dial').style.transform = `scale(${.85 + .15 * dIn})`;
+    $('hand').setAttribute('x2', (770 + Math.sin(sweep) * 132).toFixed(1)); $('hand').setAttribute('y2', (740 - Math.cos(sweep) * 132).toFixed(1));
+    const night = (1 - Math.cos(sweep)) / 2, mix = (c1, c2) => c1.map((v, k) => Math.round(v + (c2[k] - v) * night));
+    $('sky').setAttribute('fill', `rgb(${mix([246, 217, 180], [58, 51, 45]).join(',')})`);
+    $('sun').setAttribute('cx', 770 + Math.sin(sweep) * 95); $('sun').setAttribute('cy', 740 - Math.cos(sweep) * 95);
+    $('moon').setAttribute('cx', 770 - Math.sin(sweep) * 95); $('moon').setAttribute('cy', 740 + Math.cos(sweep) * 95);
+    const dl = prog(t, wt(42), 0.35); set($('dayLab'), dl, undefined, (1 - dl) * 6);
+    for (let i = 0; i < 7; i++) { const per = 1.1, st = wt(40) + i * per / 7, ph = t < st ? -1 : ((t - st) % per) / per, on = t < wt(44) - 0.2;
+      const x = lerp(700, 400, ph), y = lerp(690, 700, ph) - Math.sin(ph * Math.PI) * 150;
+      set($('dc' + i), ph < 0 || !on ? 0 : Math.sin(ph * Math.PI) * 1.6 > 1 ? 1 : Math.sin(ph * Math.PI) * 1.6, `translate(${x}px, ${y}px) rotate(${ph * 300}deg)`, 0); }
+  }
+
+  // ===== S3: carving the aluminium block =====
+  if (t > 21.3 && t < 29.4) {
+    const spIn = prog(t, wt(46) - 0.2, 0.5, 'io'), spOut = prog(t, 27.95, 0.5, 'in');
+    const cp = prog(t, wt(47) - 0.1, 27.9 - wt(47), 'lin'), bx = 345 + cp * 440, by = 712 + 28 * Math.sin(cp * Math.PI * 14);
+    const tipY = cp > 0 && cp < 1 ? by : 680;
+    $('cavRect').setAttribute('width', (Math.max(0, bx - 300)).toFixed(1));
+    const vib = cp > 0 && cp < 1 ? Math.sin(t * 90) * 1.2 : 0;
+    $('spindle').setAttribute('transform', `translate(${(cp > 0 ? bx : 560) + vib} ${tipY - (1 - spIn) * 420 - spOut * 420})`);
+    for (let i = 0; i < 16; i++) { const per = .55, ph = ((t + rnd(i) * per) % per) / per, on = cp > 0 && cp < 1 && spOut < .1;
+      const ang = -Math.PI / 2 + (rnd(i + 20) - .5) * 2.4, sp = 120 + rnd(i + 40) * 90;
+      const x = bx + Math.cos(ang) * sp * ph, y = tipY + Math.sin(ang) * sp * ph + 260 * ph * ph;
+      const el = $('fk' + i); el.setAttribute('x', x.toFixed(1)); el.setAttribute('y', y.toFixed(1)); el.setAttribute('opacity', on ? (1 - ph).toFixed(2) : 0);
+      el.setAttribute('transform', `rotate(${(ph * 400 + i * 40).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`); }
+    const fin = prog(t, 28.0, 0.5, 'io');
+    $('blk').setAttribute('transform', `translate(0 ${(-12 * fin + Math.sin(t * 1.2) * 3).toFixed(1)})`);
+    $('glint').setAttribute('x', (lerp(500, 1250, prog(t, 28.0, 0.55, 'io'))).toFixed(0));
+    const al = prog(t, wt(53), 0.35) * (1 - prog(t, wt(54) - 0.1, 0.3)) + prog(t, 28.05, 0.3);
+    $('aluLead').style.opacity = clamp(al); set($('aluLab'), clamp(al), undefined, (1 - clamp(al)) * 6);
+    // plastic shell + cheap parts: drop in, get crossed out, fall away
+    const sh = prog(t, wt(55) - 0.15, 0.45, 'back'), shx = prog(t, wt(56), 0.35, 'io'), shF = prog(t, wt(57) - 0.25, 0.7, 'in');
+    set($('shell'), clamp(sh * 2) * (1 - shF), `translate(${40}px, ${540 + (1 - clamp(sh)) * -60 + shF * 420}px) rotate(${shF * -25}deg)`, 0);
+    ['x1a', 'x1b'].forEach((id, k) => { const p = prog(t, wt(56) + k * .12, 0.22); $(id).setAttribute('stroke-dasharray', 180); $(id).setAttribute('stroke-dashoffset', 180 * (1 - p)); });
+    const ch = prog(t, wt(58) - 0.15, 0.45, 'back'), chF = prog(t, wt(59) + 0.45, 0.6, 'in');
+    set($('cheap'), clamp(ch * 2) * (1 - chF), `translate(${850}px, ${540 + (1 - clamp(ch)) * -60 + chF * 420}px) rotate(${chF * 25}deg)`, 0);
+    ['x2a', 'x2b'].forEach((id, k) => { const p = prog(t, wt(59) + k * .12, 0.22); $(id).setAttribute('stroke-dasharray', 190); $(id).setAttribute('stroke-dashoffset', 190 * (1 - p)); });
+    set($('blkShadow'), 1, `scaleX(${1 + fin * -.06})`, 0);
+  }
+
+  // ===== S4: memory prices + split-flap price board =====
+  if (t > 28.4 && t < 35.7) {
+    const mOut = prog(t, wt(69) - 0.3, 0.45, 'io');
+    set($('memCard'), 1 - mOut, `translateY(${-mOut * 80 + Math.sin(t * 1.3) * 4}px)`, mOut * 10);
+    const lp = prog(t, wt(61) - 0.2, wt(68) - wt(61) + 0.4, 'io'), P = pathFrom(MEM, 736, 250, Math.max(0.001, lp));
+    $('memLine').setAttribute('d', P.d); $('ram').setAttribute('transform', `translate(${P.x.toFixed(1)} ${(P.y + 12).toFixed(1)}) rotate(${(-20 * prog(t, wt(64), 1.5)).toFixed(1)})`);
+    $('ram').style.opacity = prog(t, wt(61) - 0.2, 0.3);
+    const bIn = prog(t, wt(69) - 0.15, 0.5, 'io');
+    set($('flapLab'), bIn, `translateY(${(1 - bIn) * 20}px)`, (1 - bIn) * 6);
+    set($('board'), bIn, `translateY(${(1 - bIn) * 50 + Math.sin(t * 1.4) * 4}px) scale(${.94 + .06 * bIn})`, (1 - bIn) * 8);
+    set($('boardShadow'), bIn, undefined, 0);
+    const { OLD, NEW } = window.FLAP;
+    for (let i = 0; i < 6; i++) { const st = wt(74) - 0.25 + i * 0.08, p = clamp((t - st) / 0.2);
+      // a few random characters flicker by before the new one lands
+      const ch = p <= 0 ? OLD[i] : p >= 1 ? NEW[i] : '0123456789'[Math.floor(rnd(i * 7 + Math.floor(p * 4)) * 10)];
+      const el = $('fl' + i); el.firstChild.textContent = ch === ' ' ? '' : ch;
+      el.style.transform = `scaleY(${p > 0 && p < 1 ? (.55 + .45 * Math.abs(Math.cos(p * Math.PI * 2))).toFixed(3) : 1})`;
+      el.style.color = p >= 1 ? '#F2A45E' : '#F6EBDD'; }
+  }
+
+  // ===== S5: the $1 coin sliced 37/63, then a bill stack splits =====
+  if (t > 34.6 && t < 45.3) {
+    const cIn = prog(t, 34.85, 1.0, 'out'), spin = Math.cos((1 - cIn) * Math.PI * 4), cOut = prog(t, wt(88) - 0.2, 0.5, 'io');
+    $('coinG').setAttribute('transform', `translate(${540 - cOut * 180} ${760 + Math.sin(t * 1.3) * 5 - cOut * 160}) scale(${(Math.abs(spin) * .999 + .001) * (1 - .7 * cOut)} ${1 - .7 * cOut})`);
+    $('coinSvg').style.opacity = 1 - prog(t, wt(88), 0.4);
+    const cutP = prog(t, wt(77) - 0.05, 0.3), pieP = prog(t, wt(78) - 0.1, 0.4);
+    const a0 = -Math.PI / 2, a1 = a0 + .37 * Math.PI * 2;
+    $('cut').setAttribute('d', `M${(Math.cos(a0) * 205).toFixed(1)},${(Math.sin(a0) * 205).toFixed(1)} L0,0 L${(Math.cos(a1) * 205).toFixed(1)},${(Math.sin(a1) * 205).toFixed(1)}`);
+    $('cut').setAttribute('stroke-dasharray', 410); $('cut').setAttribute('stroke-dashoffset', 410 * (1 - cutP)); $('cut').style.opacity = 1 - pieP;
+    const txtOut = prog(t, wt(77) - 0.2, 0.2); $('coinTxt').style.opacity = 1 - txtOut; $('coinRing').style.opacity = 1 - txtOut; $('coinBase').style.opacity = 1 - pieP;
+    const pull = prog(t, wt(83) - 0.1, 0.45, 'back'), mid = (a0 + a1) / 2;
+    $('pieWedge').setAttribute('d', arc(a0, a1, 200)); $('pieRest').setAttribute('d', arc(a1, a0 + Math.PI * 2, 200));
+    $('pieWedge').setAttribute('transform', `translate(${(Math.cos(mid) * 34 * pull).toFixed(1)} ${(Math.sin(mid) * 34 * pull).toFixed(1)})`);
+    $('pie').style.opacity = pieP;
+    const k1 = prog(t, wt(83) + 0.15, 0.3) * (1 - cOut), k2 = prog(t, wt(84) + 0.1, 0.3) * (1 - cOut), k3 = prog(t, wt(79), 0.35) * (1 - cOut);
+    $('keepLead').style.opacity = k1; set($('keepLab'), k1, undefined, (1 - k1) * 6);
+    $('makeLead').style.opacity = k2; set($('makeLab'), k2, undefined, (1 - k2) * 6);
+    set($('devLab'), k3, undefined, (1 - k3) * 6);
+    // stack of 11 bills = $1,099; the top 4 (~$400) slide off to Apple's side
+    const split = prog(t, wt(93) - 0.25, 0.6, 'io');
+    for (let i = 0; i < 11; i++) { const st = wt(89) + i * 0.07, p = prog(t, st, 0.28, 'out'), top = i >= 7, el = $('sb' + i);
+      const yr = 1000 - (i + 1) * 28, yS = 1000 - (i - 7 + 1) * 28;
+      el.className = 'bill' + (top && split > .3 ? ' o' : '');
+      const x = top ? lerp(400, 760, split) : 400, y = top ? lerp(yr, yS, split) - Math.sin(split * Math.PI) * 60 : yr;
+      set(el, t < st ? 0 : p, `translate(${x}px, ${y - (1 - p) * 60 + Math.sin(t * 1.4 + i * .2) * 2}px)`, 0); }
+    const yl = prog(t, wt(90), 0.3) * (1 - prog(t, wt(93) - 0.2, 0.3)); set($('youLab'), yl, undefined, (1 - yl) * 6);
+    const bl = prog(t, wt(93) + 0.2, 0.3); set($('buildLab'), bl, undefined, (1 - bl) * 6); set($('estLab'), bl, undefined, (1 - bl) * 6);
+  }
+
+  // ===== S6: upgrade screen, then the character who wants it =====
+  if (t > 44.2) {
+    const push = prog(t, wt(102) - 0.15, 0.8, 'io'), back = prog(t, wt(113) + 0.35, 0.9, 'io');
+    const s = lerp(lerp(1, 1.55, push), .7, back), dx = 180 * back, dy = 56.2 * back;
+    $('s6lap').style.transform = `translate(${dx}px, ${dy + Math.sin(t * 1.3) * 4}px) scale(${s.toFixed(4)})`;
+    set($('lap6Shadow'), 1 - push + back, `translate(${dx * 1.0}px, ${back * 10}px) scaleX(${lerp(1, .72, back)})`, 0);
+    const on = prog(t, wt(100), 0.5); $('cfg').style.opacity = on; $('cfg').style.transform = `scale(${.97 + .03 * on})`;
+    $('vig').style.opacity = (prog(t, wt(94), 0.6) * (1 - prog(t, wt(102), 0.6)) * .9).toFixed(3);
+    // cursor path (display coords): wander → 1TB (click) → 512 (click) → 1TB (click)
+    const K = [[0, 520, 300], [wt(106), 520, 300], [wt(108) - 0.05, 430, 186], [wt(110) + 0.1, 430, 186], [wt(111) - 0.05, 245, 186], [wt(112), 245, 186], [wt(113) - 0.05, 430, 186]];
+    let cx = 520, cy = 300; for (let k = 1; k < K.length; k++) { const p = prog(t, K[k - 1][0], Math.max(.05, K[k][0] - (K[k - 1][0])), 'io'); if (t >= (K[k - 1][0])) { cx = lerp(K[k - 1][1], K[k][1], p); cy = lerp(K[k - 1][2], K[k][2], p); } }
+    const clicks = [wt(109) - 0.05, wt(111) + 0.05, wt(113)]; let press = 1, rip = -1, ripT = 0;
+    clicks.forEach(c => { const d = t - c; if (d > -0.08 && d < 0.12) press = .82; if (d >= 0 && d < 0.6) { rip = d / 0.6; } });
+    $('cursor').style.transform = `translate(${cx}px, ${cy}px) scale(${press})`; $('cursor').style.opacity = prog(t, wt(104), 0.4) * (1 - back);
+    const rp = $('ripple'); rp.style.left = (cx + 4) + 'px'; rp.style.top = (cy + 4) + 'px'; rp.style.opacity = rip >= 0 ? (1 - rip) : 0; rp.style.transform = `scale(${.3 + rip * 1.1})`;
+    const sel1tb = (t >= clicks[0] && t < clicks[1]) || t >= clicks[2];
+    $('p1tb').className = 'pill' + (sel1tb ? ' sel' : ''); $('p512').className = 'pill' + (sel1tb ? '' : ' sel');
+    $('p1tb').style.background = sel1tb ? 'rgba(217,119,43,.12)' : 'transparent'; $('p1tb').style.borderColor = sel1tb ? 'var(--orange)' : '#D8CFC4';
+    let tot = 1099; clicks.forEach((c, k) => { const p = prog(t, c, 0.45, 'io'); if (t >= c) tot = k === 1 ? lerp(1299, 1099, p) : lerp(1099, 1299, p); });
+    $('cfgTotal').textContent = money(tot); $('cfgTotal').style.color = tot > 1100 ? 'var(--orange)' : 'var(--ink)';
+    const lapPulse = prog(t, wt(110), 0.25) * (1 - prog(t, wt(111) + 0.2, 0.3)); $('cfgLap').style.transform = `scale(${1 + .18 * lapPulse})`;
+    // character walks in
+    const walk = prog(t, wt(113) + 0.6, 1.3, 'io'), moving = walk > 0 && walk < 1, sw = moving ? Math.sin(t * 11) * 14 : 0;
+    const reach = prog(t, wt(130) - 0.1, 0.5, 'back');
+    $('legL').setAttribute('transform', `rotate(${sw} 52 160)`); $('legR').setAttribute('transform', `rotate(${-sw} 68 160)`);
+    $('armL').setAttribute('transform', `rotate(${-sw * .8} 38 86)`); $('armR').setAttribute('transform', `rotate(${sw * .8 - 70 * reach} 82 86)`);
+    set($('guy'), walk > 0 ? 1 : 0, `translate(${lerp(-160, 168, walk)}px, ${775 + (moving ? -Math.abs(Math.sin(t * 11)) * 6 : Math.sin(t * 1.6) * 2)}px)`, 0);
+    // upgrade tags around the laptop
+    const TP = [[600, 500], [945, 545], [965, 1040]], fly = prog(t, wt(135) - 0.1, 0.7, 'in');
+    for (let i = 0; i < 3; i++) { const p = prog(t, wt(121) + i * 0.18, 0.45, 'back'), el = $('ut' + i);
+      const [x, y] = TP[i], tx = lerp(x, 720, fly), ty = lerp(y + Math.sin(t * 2 + i * 2) * 8, 745, fly);
+      const glow = prog(t, wt(130), 0.4); el.style.boxShadow = `0 12px 26px rgba(150,80,20,.3), 0 0 ${(30 * glow).toFixed(0)}px rgba(217,119,43,${(.6 * glow).toFixed(2)})`;
+      set(el, clamp(p * 2) * (1 - fly), `translate(-50%, -50%) translate(${tx}px, ${ty}px) scale(${(.6 + .4 * p) * (1 - .6 * fly)}) rotate(${Math.sin(t * 1.7 + i) * 4}deg)`, 0);
+      el.style.left = '0px'; el.style.top = '0px'; }
+    const bb = prog(t, wt(129), 0.5, 'back'); $('bubG').style.transformOrigin = '236px 660px'; set($('bubble'), clamp(bb * 2), undefined, 0); $('bubG').style.transform = `scale(${bb})`;
+    $('bubGlow').setAttribute('r', (52 + Math.sin(t * 5) * 8).toFixed(1));
+    // the payoff: screen flashes, coins rise out of the laptop
+    const flash = prog(t, wt(135) + 0.3, 0.3) * (1 - .6 * prog(t, wt(135) + 0.6, 0.8));
+    $('l6Disp').style.boxShadow = `inset 0 0 0 999px rgba(217,119,43,${(.55 * flash).toFixed(3)})`;
+    for (let i = 0; i < 6; i++) { const per = 1.3, st = wt(135) + 0.3 + i * per / 6, ph = t < st ? -1 : ((t - st) % per) / per;
+      set($('rc' + i), ph < 0 ? 0 : Math.sin(ph * Math.PI), `translate(${720 + (rnd(i) - .5) * 300}px, ${700 - ph * 280}px) rotate(${(rnd(i + 5) - .5) * 60}deg) scale(${.8 + .3 * rnd(i + 2)})`, 0); }
+  }
+
+  // ===== bottom counter =====
+  const CNT = [ { s: -1, e: wt(13) - 0.1, label: 'PRICE · BASE MACBOOK AIR', t0: 0, t1: 1.2, to: 1099, fmt: v => money(v) } ];
+  let shown = false;
+  for (const c of CNT) { if (t < c.s || t > c.e + 0.3) continue;
+    const o = c.s < 0 ? 1 - prog(t, c.e, 0.25) : prog(t, c.s, 0.3) * (1 - prog(t, c.e, 0.25)); const p = prog(t, c.t0, c.t1 - c.t0, 'io'), v = c.to * p, spd = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
+    $('blabel').textContent = c.label; $('bnum').textContent = c.fmt(v); $('bnum').style.filter = spd > .05 ? `blur(${(spd * 3).toFixed(1)}px)` : 'none';
+    set($('bottom'), o, undefined, (1 - o) * 8); shown = true; break; }
+  if (!shown) $('bottom').style.visibility = 'hidden';
+}
+(async () => { await document.fonts.ready; fitBigs(); seek(0); window.ready = true; })();
+window.seek = seek; window.DUR = DUR;
+</script>
+</body>
+</html>

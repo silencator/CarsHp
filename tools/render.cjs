@@ -23,7 +23,7 @@ if (mode === 'stills') {
 } else {
   const T0 = Date.now(); const fps = Number(rest[0] || 30), dur = await page.evaluate(() => window.DUR), n = Math.round(dur * fps);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-i', AUDIO,
-    '-c:v', 'libx264', '-preset', 'medium', '-b:v', '20M', '-maxrate', '24M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'loudnorm=I=-14:TP=-1.5,apad', '-t', String(dur), '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'medium', '-b:v', '20M', '-maxrate', '24M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'apad', '-t', String(dur), '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < n; f++) {
     await page.evaluate(t => window.seek(t), f / fps);
     const buf = await page.screenshot({ type: 'jpeg', quality: 95 });

@@ -95,6 +95,32 @@ The person wants scripts that make people watch to the end, save, share, comment
 6. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
    repeating the last video's tricks.
 
+### Motion density: the level the person approved ("way more graphic motion", "you cooked")
+
+"Why MacBooks Cost So Much" (finance channel, copied here as `example-motion-video/`) set the bar. The person
+compared it with the earlier videos and wanted this much motion from now on:
+
+1. **An action on almost every line**, landing on the spoken word: a tag flips on "paying", parts explode on
+   "apart", flaps flip on "$100", a cursor clicks on "click", a character walks in, a thought bubble pops on "want".
+2. **Nothing ever sits still.** Constant micro-motion under every beat: objects float/bob, lights flicker,
+   pulses run along wires, particles fly (metal flakes, sparks, dust), tags swing, the camera slowly pushes in.
+3. **5–7 mini-scenes in about 60 s, none longer than about 10 s.**
+4. **Vary the camera moves** and don't use the same one twice in a row: zoom through an object into the next
+   scene, whip pan with motion blur, pan up/down, push into a screen/gauge/window, pull back to reveal.
+   (The TikTok example only used sideways pans; that is the minimum, not the goal.)
+5. **Things react to the voice:** counters roll on the number word, split-flap digits flip, totals tick up,
+   needles sweep on "fast".
+6. **Objects turn into the next idea** instead of just fading: coins fly to where the parts will land, tags fly
+   into a screen, a block is carved into the case, a coin is sliced into a pie.
+7. **Simple characters and props** for the human beats (a faceless figure walking in, reaching, a thought bubble).
+
+Car-ready devices in the same spirit (use when they fit, invent new ones too): a car drives in already moving at
+t=0 with wheels spinning; door/bonnet opens and the engine slides out; exploded engine flat-lay with labels;
+cutaway turbo spinning up; tachometer needle sweeping to the redline; gear lever clicking through gears; speed
+lines + road dashes rushing past; a dyno graph drawing hp/torque; a lap timer split-flapping; a fuel pump with
+litres and price rolling; a depreciation price tag dropping year by year; a factory line assembling the car;
+crash-test slow motion; a showroom configurator with cursor clicks (options adding to the price).
+
 ## Video log (devices used, so they aren't repeated by default)
 
 | Video | Folder | Hero object | Devices used |
@@ -108,14 +134,27 @@ Add a row after every finished video.
   `seek(t)` function driven by `words.js`, exposing `window.seek`, `window.DUR` and `window.ready`),
   `words.js`/`words.json`, `assets/voice.mp3`, `assets/fonts/` (copy from the repo's `assets/fonts/`:
   Playfair Display Italic woff2; Inter is installed system-wide) and, once made, `assets/mix.wav` (voice + SFX).
-- **`example-video/` is a working reference** ("How TikTok Paid Me" from the finance channel): copy its structure
+- **`example-motion-video/` is the main reference** ("Why MacBooks Cost So Much"): start from this one. It has
+  each scene as its own full-frame layer (`.scene`) and a transition list `TR` (`zoom` through a point, `panL`,
+  `panU`, `zoomOut`) that moves the outgoing and incoming layers with blur; a push into a screen and pull back
+  inside the last scene; a laptop/chip builder, a split-flap board, a pie slicer, a configurator with a cursor.
+  Its `sfx/make_sfx.py` has extra generators (drill, riser, hum, scribble). Audio isn't included.
+  **Gotcha:** hide inactive scene layers with `display: none`, never `visibility: hidden`: a child with
+  `visibility: visible` (set by `set()`) shows through a hidden parent.
+- **`example-video/` is the older reference** ("How TikTok Paid Me" from the finance channel): copy its structure
   and helpers (easing `E`, `prog`, `set`, the `TOPS`/`BIGS` text system, the camera that slides between scenes),
   not its visuals. Its audio isn't included.
 - Render from inside the video folder:
   `node ../tools/render.cjs stills <dir> t1 t2 …` for stills, and
   `node ../tools/render.cjs video out/<name>_4x5_1080p60.mp4 60` for the MP4 (Playwright screenshots piped into
-  FFmpeg; uses `assets/mix.wav` if present, otherwise `assets/voice.mp3`; loudness −14 LUFS). About 13–20 frames
+  FFmpeg; uses `assets/mix.wav` if present, otherwise `assets/voice.mp3`). About 13–20 frames
   per second, so a 75 s video takes about 6 minutes.
+- **Audio:** make SFX with `sfx/make_sfx.py`, then run `bash ../tools/mix.sh` from the video folder: voice to
+  −14 LUFS, SFX about 22 dB under it (`SFX_DB=-20 … -26` to change), fixed `volume=` gains plus a limiter.
+  **Never use FFmpeg `loudnorm`**: in the finance channel it silently dropped the last ~3 s of the voice and the
+  person heard nothing at the end. The render adds no loudness filter (`-af apad` only).
+- **After every render, check the ending:** transcribe the last 5 s of the MP4 with faster-whisper and confirm the
+  final spoken line is there before sending the video.
 - 20 Mbps renders are about 150 MB per minute, over GitHub's 100 MB file limit. `out/` and `*.mp4` are in
   `.gitignore`: send the MP4 to the person directly and commit only the project files.
 - Python tools (faster-whisper, numpy, soundfile, PIL) go in a venv in the scratchpad; PyTorch's own download
@@ -125,7 +164,7 @@ Add a row after every finished video.
 
 ## Render settings (the person's choice)
 
-**1080×1350 (4:5), 60 fps, 20 Mbps** (H.264 `-b:v 20M -maxrate 24M -bufsize 40M`), AAC 256k, −14 LUFS.
+**1080×1350 (4:5), 60 fps, 20 Mbps** (H.264 `-b:v 20M -maxrate 24M -bufsize 40M`), AAC 256k, −14 LUFS (set in `tools/mix.sh`).
 
 ### 4:5 layout (positions on the 1080×1350 stage)
 - Top line at top 92px; big word box at top 148px, height 220px, font 178px (auto-fit to 950px).
