@@ -100,7 +100,14 @@ The person wants scripts that make people watch to the end, save, share, comment
    door, a soft engine rumble or rev on launches), mixed well under the voice (SFX about −20 to −26 dB below it).
    Make them with `tools/make_sfx.py` (synthesised, no licences needed) or use CC0 sources and note the licences
    in the video folder. No music unless asked.
-6. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
+6. **Think like the story is real: show the right car for the moment.** When the story moves through time, the car on
+   screen moves with it: period-correct shapes for each era (a 1900 racer, a 1950s/60s cigar-shaped racer, a 1980s
+   wedge, a modern hypercar), and when the story ends "today", show the evolution: for example a classic model first,
+   then the new model at the end (as the person suggested for the Ferrari video). Before building, list for each
+   scene which real car, era, place and people it is about, and draw generic versions that suggest those (shape,
+   proportions, period details), never a random modern car standing in for everything. Keep the brand rule: no real
+   logos, badges or trademarked design details.
+7. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
    repeating the last video's tricks.
 
 ### Motion density: the level the person approved ("way more graphic motion", "you cooked")
