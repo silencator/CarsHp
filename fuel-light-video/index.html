@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Empty Isn't Empty</title>
+<style>
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+:root { --ink:#221d19; --soft:#3a332d; --muted:#7a7068; --orange:#D9772B; --paper:#FBF8F4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse 72% 62% at 50% 50%, #EEE9E2 0%, #E8E2DA 45%, #DAD2C8 80%, #CFC6BA 100%); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; pointer-events: none; }
+.scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 540px 760px; }
+.a { position: absolute; left: 0; top: 0; }
+.topline { position: absolute; left: 40px; right: 40px; top: 92px; text-align: center; font-size: 46px; font-weight: 500; letter-spacing: -0.015em; color: var(--soft); white-space: nowrap; }
+.topline span { display: inline-block; margin: 0 .12em; }
+.big { position: absolute; left: 0; right: 0; top: 148px; height: 220px; display: flex; align-items: center; justify-content: center;
+  font-family: "Playfair"; font-style: italic; font-weight: 500; font-size: 178px; letter-spacing: -0.02em; white-space: pre; line-height: 1; }
+.big span { display: inline-block; }
+.big .o { color: var(--orange); }
+.klab { font-size: 17px; font-weight: 700; letter-spacing: .32em; color: var(--muted); white-space: nowrap; }
+.cap { position: absolute; width: 420px; margin-left: -210px; text-align: center; }
+.icon { position: absolute; width: 200px; margin-left: -100px; text-align: center; }
+.icon .c { width: 100px; height: 100px; margin: 0 auto; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(70,50,30,.14), 0 2px 4px rgba(70,50,30,.08); }
+.icon svg { width: 54px; height: 54px; overflow: visible; }
+.icon .t { margin-top: 14px; }
+#bottom { position: absolute; left: 0; right: 0; top: 1142px; text-align: center; }
+#blabel { font-size: 17px; font-weight: 600; letter-spacing: .32em; color: var(--muted); }
+#bnum { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--orange); }
+.paper { position: absolute; background: var(--paper); border-radius: 18px; box-shadow: 0 18px 40px rgba(70,50,30,.14), 0 2px 4px rgba(70,50,30,.06); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+ <!-- S1: dashboard, fuel light -->
+ <div class="scene" id="s1">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs>
+    <clipPath id="panelClip"><rect x="110" y="520" width="860" height="460" rx="64"/></clipPath>
+    <clipPath id="dispClip"><rect x="600" y="610" width="320" height="290" rx="26"/></clipPath>
+    <radialGradient id="lampGlow"><stop offset="0" stop-color="#F2A45E" stop-opacity=".85"/><stop offset="1" stop-color="#D9772B" stop-opacity="0"/></radialGradient>
+    <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+   <ellipse cx="540" cy="1015" rx="420" ry="26" fill="rgba(60,40,25,.18)"/>
+   <g id="panel">
+    <rect x="110" y="520" width="860" height="460" rx="64" fill="#2b2622" style="filter:drop-shadow(0 22px 34px rgba(40,25,15,.3))"/>
+    <rect x="124" y="534" width="832" height="432" rx="54" fill="none" stroke="#4a423c" stroke-width="2"/>
+    <circle cx="340" cy="790" r="200" fill="#1d1916"/><circle cx="340" cy="790" r="200" fill="none" stroke="#5a524b" stroke-width="3"/>
+    <g id="g1ticks"></g>
+    <path id="redZone" fill="none" stroke="#D9772B" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <path id="lowArc" fill="none" stroke="#F2A45E" stroke-width="10" stroke-linecap="round"/>
+    <text x="0" y="0" id="gE" font-family="Inter" font-weight="800" font-size="34" fill="#EDE5DA" text-anchor="middle">E</text>
+    <text x="0" y="0" id="gF" font-family="Inter" font-weight="800" font-size="34" fill="#EDE5DA" text-anchor="middle">F</text>
+    <circle cx="340" cy="895" r="62" fill="url(#lampGlow)" id="lampHalo"/>
+    <g id="lamp1" transform="translate(340 895) scale(1.5)"></g>
+    <g id="needle"><path d="M-5 0 L-2 -165 L2 -165 L5 0 Z" fill="#E58A3C"/></g>
+    <circle cx="340" cy="790" r="20" fill="#3a332d" stroke="#5a524b" stroke-width="3"/>
+    <rect x="600" y="610" width="320" height="290" rx="26" fill="#14110f"/>
+    <g clip-path="url(#dispClip)">
+      <g id="dRoad"><path d="M700 900 L748 676 L772 676 L820 900 Z" fill="#2a2522"/><g id="dDash"></g>
+        <path d="M600 676 H920" stroke="#3a332d" stroke-width="2"/></g>
+      <g id="dTank" opacity="0"><rect x="660" y="680" width="200" height="140" rx="30" fill="none" stroke="#EDE5DA" stroke-width="5"/>
+        <clipPath id="dTankClip"><rect x="663" y="683" width="194" height="134" rx="27"/></clipPath>
+        <g clip-path="url(#dTankClip)"><path id="dFuel" fill="#F2A45E"/></g>
+        <text x="760" y="870" font-family="Inter" font-weight="700" font-size="17" letter-spacing="5" fill="#a39b92" text-anchor="middle">TANK</text></g>
+    </g>
+    <rect x="600" y="610" width="320" height="290" rx="26" fill="none" stroke="#4a423c" stroke-width="3"/>
+    <g clip-path="url(#panelClip)"><rect id="reflBand" x="0" y="480" width="220" height="560" fill="url(#refl)" transform="skewX(-22)"/></g>
+   </g>
+  </svg>
+ </div>
+
+ <!-- S2: road, Prius-shaped car -->
+ <div class="scene" id="s2">
+  <svg class="a" width="1080" height="1350" style="overflow:visible">
+   <g id="hills"></g><g id="trees"></g><g id="posts"></g>
+   <rect x="-20" y="1000" width="1120" height="92" fill="#5a524b"/><rect x="-20" y="1000" width="1120" height="6" fill="#4a433d"/>
+   <g id="rdash"></g>
+   <g id="speedl"></g>
+   <ellipse cx="540" cy="1016" rx="330" ry="16" fill="rgba(30,20,12,.35)"/>
+   <g id="car2" transform="translate(220 1014)"></g>
+   <svg class="a" id="priusLead" width="1080" height="1350" style="overflow:visible"><circle cx="500" cy="812" r="6" fill="#221d19"/><line x1="500" y1="812" x2="500" y2="676" stroke="#221d19" stroke-width="2.5"/></svg>
+  </svg>
+  <div class="klab cap" id="priusLab" style="left:500px;top:644px">PRIUS.</div>
+  <div class="icon" id="ukIcon" style="left:860px;top:440px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12"/><path d="M23 32h20M23 41h20M23 50h12"/></svg></div><div class="t klab">UK STUDY.</div></div>
+ </div>
+
+ <!-- S3: polygraph -->
+ <div class="scene" id="s3">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs><clipPath id="polyClip"><rect x="150" y="810" width="650" height="260"/></clipPath></defs>
+   <g id="wires"><path id="wire0" d="M500 640 C500 720 300 720 300 812" fill="none" stroke="#3a332d" stroke-width="3"/><path id="wire1" d="M540 645 C540 720 540 740 540 812" fill="none" stroke="#3a332d" stroke-width="3"/><path id="wire2" d="M580 640 C580 720 780 720 780 812" fill="none" stroke="#3a332d" stroke-width="3"/>
+     <circle id="wp0" r="6" fill="#D9772B"/><circle id="wp1" r="6" fill="#D9772B"/><circle id="wp2" r="6" fill="#D9772B"/></g>
+   <rect x="140" y="800" width="800" height="280" rx="18" fill="#FBF8F4" style="filter:drop-shadow(0 18px 30px rgba(70,50,30,.16))"/>
+   <g clip-path="url(#polyClip)"><g id="pgrid"></g><path id="trc0" fill="none" stroke="#221d19" stroke-width="3.5" stroke-linejoin="round"/><path id="trc1" fill="none" stroke="#221d19" stroke-width="3.5" stroke-linejoin="round"/><path id="trc2" fill="none" stroke="#D9772B" stroke-width="3.5" stroke-linejoin="round"/></g>
+   <rect x="800" y="812" width="128" height="256" rx="12" fill="#2b2622"/>
+   <g id="pens"></g>
+   <g id="suspect"><circle r="108" fill="#FBF8F4" style="filter:drop-shadow(0 14px 26px rgba(70,50,30,.18))"/><circle id="susGlow" r="86" fill="rgba(217,119,43,.18)"/><g id="lamp3" transform="scale(2.5)"></g></g>
+   <line id="dotLink" x1="0" y1="0" x2="0" y2="0" stroke="#3a332d" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+   <g id="mystery"><rect x="-110" y="-100" width="220" height="200" rx="22" fill="rgba(255,255,255,.4)" stroke="#3a332d" stroke-width="3" stroke-dasharray="14 10" id="myRect"/>
+     <text x="0" y="44" text-anchor="middle" font-family="Playfair" font-style="italic" font-size="130" fill="#221d19">?</text></g>
+  </svg>
+ </div>
+
+ <!-- S4: x-ray car -->
+ <div class="scene" id="s4">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs>
+    <clipPath id="solidClip" clipPathUnits="userSpaceOnUse"><rect id="solidRect" x="-100" y="-300" width="900" height="400"/></clipPath>
+    <clipPath id="xrayClip" clipPathUnits="userSpaceOnUse"><rect id="xrayRect" x="-100" y="-300" width="0" height="400"/></clipPath></defs>
+   <line x1="40" y1="1012" x2="1040" y2="1012" stroke="#bdb3a7" stroke-width="3"/>
+   <ellipse cx="540" cy="1014" rx="430" ry="18" fill="rgba(60,40,25,.22)"/>
+   <g transform="translate(124 1010) scale(1.3)"><g clip-path="url(#solidClip)" id="car4s"></g><g clip-path="url(#xrayClip)" id="car4x"></g></g>
+   <rect id="scanBar" x="0" y="700" width="14" height="330" rx="7" fill="#D9772B"/>
+   <g id="xx1" stroke="#221d19" stroke-width="8" stroke-linecap="round"><path id="xx1a" d="M790 860 L888 950"/><path id="xx1b" d="M888 860 L790 950"/></g>
+   <g id="xx2" stroke="#221d19" stroke-width="8" stroke-linecap="round"><path id="xx2a" d="M660 805 L732 875"/><path id="xx2b" d="M732 805 L660 875"/></g>
+   <svg class="a" id="engLead" width="1080" height="1350"><circle cx="839" cy="868" r="6" fill="#221d19"/><line x1="839" y1="868" x2="839" y2="680" stroke="#221d19" stroke-width="2.5"/></svg>
+   <svg class="a" id="gauLead" width="1080" height="1350"><circle cx="696" cy="836" r="6" fill="#221d19"/><line x1="696" y1="836" x2="696" y2="640" stroke="#221d19" stroke-width="2.5"/></svg>
+   <svg class="a" id="tnkLead" width="1080" height="1350"><circle cx="436" cy="936" r="6" fill="#221d19"/><line x1="436" y1="936" x2="436" y2="640" stroke="#221d19" stroke-width="2.5"/></svg>
+  </svg>
+  <div class="klab cap" id="engLab" style="left:839px;top:648px">ENGINE.</div>
+  <div class="klab cap" id="gauLab" style="left:696px;top:608px">GAUGE.</div>
+  <div class="klab cap" id="tnkLab" style="left:436px;top:608px">TANK.</div>
+ </div>
+
+ <!-- S5: tank cutaway -->
+ <div class="scene" id="s5">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs>
+    <clipPath id="t5Clip"><rect x="174" y="564" width="732" height="362" rx="66"/></clipPath>
+    <linearGradient id="fuelG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CF9C" stop-opacity=".85"/><stop offset="1" stop-color="#D9A866" stop-opacity=".95"/></linearGradient></defs>
+   <ellipse cx="540" cy="960" rx="390" ry="20" fill="rgba(60,40,25,.2)"/>
+   <path d="M836 566 L930 480" stroke="#a39b92" stroke-width="30" stroke-linecap="round"/><rect x="908" y="452" width="56" height="30" rx="8" fill="#3a332d" transform="rotate(-42 936 467)"/>
+   <rect x="170" y="560" width="740" height="370" rx="70" fill="#F6F1EA" style="filter:drop-shadow(0 18px 30px rgba(70,50,30,.16))"/>
+   <g clip-path="url(#t5Clip)"><path id="fuel5" fill="url(#fuelG)"/><g id="bub5"></g><g id="cool5"></g></g>
+   <path id="hose5" fill="none" stroke="#3a332d" stroke-width="10" stroke-linecap="round"/>
+   <path d="M540 560 L540 430" stroke="#3a332d" stroke-width="10" stroke-linecap="round"/><rect x="500" y="548" width="80" height="22" rx="6" fill="#3a332d"/>
+   <g id="float5"><line id="farm5" stroke="#7a7068" stroke-width="5" stroke-linecap="round"/><rect id="fbob5" width="56" height="26" rx="13" fill="#3a332d"/></g>
+   <g id="pump5"></g>
+   <rect x="170" y="560" width="740" height="370" rx="70" fill="none" stroke="#3a332d" stroke-width="6"/>
+   <svg class="a" id="pumpLead5" width="1080" height="1350"><circle cx="580" cy="830" r="6" fill="#221d19"/><line x1="580" y1="830" x2="740" y2="1000" stroke="#221d19" stroke-width="2.5"/></svg>
+  </svg>
+  <div class="klab a" id="pumpLab5" style="left:752px;top:990px">FUEL PUMP.</div>
+  <div class="icon" id="coolIcon" style="left:250px;top:410px"><div class="c" style="width:88px;height:88px"><svg viewBox="0 0 64 64" fill="none" stroke="#4f7391" stroke-width="3.4" stroke-linecap="round"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M26 10l6 6 6-6M26 54l6-6 6 6"/></svg></div><div class="t klab" style="margin-top:10px">COOL.</div></div>
+ </div>
+
+ <!-- S6: inside the pump -->
+ <div class="scene" id="s6">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs><clipPath id="p6Clip"><rect x="410" y="470" width="260" height="560" rx="34"/></clipPath></defs>
+   <ellipse cx="540" cy="1080" rx="220" ry="16" fill="rgba(60,40,25,.2)"/>
+   <rect x="520" y="400" width="40" height="80" fill="#3a332d"/>
+   <rect x="396" y="456" width="288" height="588" rx="44" fill="#CFC9C2" style="filter:drop-shadow(0 18px 30px rgba(70,50,30,.2))"/>
+   <rect x="410" y="470" width="260" height="560" rx="34" fill="#F3EDE5"/>
+   <g clip-path="url(#p6Clip)">
+     <rect x="420" y="560" width="30" height="340" rx="10" fill="#4a433d"/><rect x="630" y="560" width="30" height="340" rx="10" fill="#4a433d"/>
+     <g id="arm6"></g>
+     <rect x="535" y="500" width="10" height="440" fill="#7a7068"/>
+     <g id="imp6"></g>
+     <g id="flow6"></g><g id="heat6"></g>
+   </g>
+   <rect x="410" y="470" width="260" height="560" rx="34" fill="none" stroke="#3a332d" stroke-width="5"/>
+   <svg class="a" id="motLead" width="1080" height="1350"><circle cx="490" cy="730" r="6" fill="#221d19"/><line x1="490" y1="730" x2="330" y2="730" stroke="#221d19" stroke-width="2.5"/></svg>
+   <svg class="a" id="inLead" width="1080" height="1350"><circle cx="470" cy="1010" r="6" fill="#221d19"/><line x1="470" y1="1010" x2="330" y2="1010" stroke="#221d19" stroke-width="2.5"/></svg>
+   <svg class="a" id="heatLead" width="1080" height="1350"><circle cx="600" cy="640" r="6" fill="#221d19"/><line x1="600" y1="640" x2="750" y2="640" stroke="#221d19" stroke-width="2.5"/></svg>
+   <svg class="a" id="outLead" width="1080" height="1350"><circle cx="560" cy="430" r="6" fill="#221d19"/><line x1="560" y1="430" x2="700" y2="430" stroke="#221d19" stroke-width="2.5"/></svg>
+  </svg>
+  <div class="klab a" id="motLab" style="left:0;top:719px;width:318px;text-align:right">MOTOR.</div>
+  <div class="klab a" id="inLab" style="left:0;top:999px;width:318px;text-align:right">FUEL IN.</div>
+  <div class="klab a" id="heatLab" style="left:762px;top:629px">HEAT.</div>
+  <div class="klab a" id="outLab" style="left:712px;top:419px">TO ENGINE.</div>
+ </div>
+
+ <!-- S7: level vs temperature -->
+ <div class="scene" id="s7">
+  <svg class="a" width="1080" height="1350" style="overflow:visible"><defs>
+    <clipPath id="t7Clip"><rect x="114" y="604" width="532" height="292" rx="56"/></clipPath>
+    <linearGradient id="fuelG7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CF9C" stop-opacity=".85"/><stop offset="1" stop-color="#D9A866" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="hotG"><stop offset="0" stop-color="#F2A45E" stop-opacity=".9"/><stop offset="1" stop-color="#D9772B" stop-opacity="0"/></radialGradient></defs>
+   <g id="push7">
+   <ellipse cx="380" cy="930" rx="290" ry="16" fill="rgba(60,40,25,.2)"/>
+   <rect x="110" y="600" width="540" height="300" rx="60" fill="#F6F1EA" style="filter:drop-shadow(0 18px 30px rgba(70,50,30,.16))"/>
+   <circle id="hot7" cx="380" cy="820" r="150" fill="url(#hotG)"/>
+   <g clip-path="url(#t7Clip)"><path id="fuel7" fill="url(#fuelG7)"/><g id="air7"></g></g>
+   <path d="M380 760 L380 520" stroke="#3a332d" stroke-width="9" stroke-linecap="round"/><rect x="344" y="590" width="72" height="20" rx="6" fill="#3a332d"/>
+   <g id="pump7"></g>
+   <g id="smoke7"></g><g id="shim7"></g>
+   <rect x="110" y="600" width="540" height="300" rx="60" fill="none" stroke="#3a332d" stroke-width="6"/>
+   <g id="thermo"><rect x="808" y="520" width="64" height="430" rx="32" fill="#FBF8F4" style="filter:drop-shadow(0 12px 22px rgba(70,50,30,.16))"/>
+     <circle cx="840" cy="975" r="54" fill="#FBF8F4" style="filter:drop-shadow(0 12px 22px rgba(70,50,30,.16))"/>
+     <rect x="808" y="520" width="64" height="430" rx="32" fill="#FBF8F4"/>
+     <circle id="bulb" cx="840" cy="975" r="38"/><rect id="col" x="826" width="28" rx="14"/>
+     <g stroke="#a39b92" stroke-width="3">
+       <line x1="872" y1="600" x2="890" y2="600"/><line x1="872" y1="680" x2="890" y2="680"/><line x1="872" y1="760" x2="890" y2="760"/><line x1="872" y1="840" x2="890" y2="840"/><line x1="872" y1="920" x2="890" y2="920"/></g></g>
+   </g>
+  </svg>
+  <div class="klab cap" id="tempLab" style="left:840px;top:1052px">PUMP HEAT.</div>
+  <div class="icon" id="lowIcon" style="left:190px;top:440px"><div class="c" style="width:88px;height:88px"><svg viewBox="-22 -26 44 52" id="lowSvg"></svg></div><div class="t klab" style="margin-top:10px">LOW FUEL.</div></div>
+ </div>
+
+ <!-- S8: repair shop -->
+ <div class="scene" id="s8">
+  <svg class="a" width="1080" height="1350" style="overflow:visible">
+   <line x1="20" y1="1042" x2="1060" y2="1042" stroke="#bdb3a7" stroke-width="3"/>
+   <rect x="46" y="560" width="34" height="482" rx="8" fill="#3a332d"/><rect x="632" y="560" width="34" height="482" rx="8" fill="#3a332d"/>
+   <rect x="34" y="1030" width="58" height="14" rx="4" fill="#2b2622"/><rect x="620" y="1030" width="58" height="14" rx="4" fill="#2b2622"/>
+   <ellipse id="sh8" cx="356" cy="1044" rx="270" ry="14" fill="rgba(60,40,25,.2)"/>
+   <g id="jack8"><rect x="236" y="1024" width="112" height="18" rx="6" fill="#2b2622"/><rect id="jcol" x="282" width="20" fill="#7a7068"/><rect id="jtop" x="246" width="92" height="10" rx="4" fill="#3a332d"/></g>
+   <g id="tank8"><rect x="-58" y="-16" width="116" height="32" rx="12" fill="#a39b92" stroke="#3a332d" stroke-width="3"/></g>
+   <g id="bolts8"></g>
+   <g id="car8"></g>
+   <g id="arms8" stroke="#2b2622" stroke-width="10" stroke-linecap="round"><line id="armL8"/><line id="armR8"/></g>
+   <rect x="704" y="430" width="276" height="38" rx="12" fill="#2b2622"/>
+   <g id="rcpt"><clipPath id="rClip"><rect id="rClipR" x="716" y="460" width="252" height="0"/></clipPath>
+     <g clip-path="url(#rClip)"><path id="rPaper" fill="#FBF8F4" style="filter:drop-shadow(0 8px 14px rgba(70,50,30,.14))"/>
+       <text x="842" y="508" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" letter-spacing="4.5" fill="#7a7068">REPAIR ORDER</text>
+       <line x1="740" y1="526" x2="944" y2="526" stroke="#E6DED3" stroke-width="2"/>
+       <g id="rl0" opacity="0"><text x="742" y="570" font-family="Inter" font-weight="700" font-size="16" letter-spacing="3.5" fill="#3a332d">FUEL PUMP.</text><path d="M910 560 l8 8 l16 -18" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <g id="rl1" opacity="0"><text x="742" y="620" font-family="Inter" font-weight="700" font-size="16" letter-spacing="3.5" fill="#3a332d">LABOUR.</text><path d="M910 610 l8 8 l16 -18" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <g id="rl2" opacity="0"><text x="742" y="670" font-family="Inter" font-weight="700" font-size="16" letter-spacing="3.5" fill="#3a332d">TANK OUT.</text><path d="M910 660 l8 8 l16 -18" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+     </g></g>
+  </svg>
+  <div class="klab cap" id="tankLab8" style="left:292px;top:1068px">TANK.</div>
+ </div>
+
+ <!-- S9: gas station -->
+ <div class="scene" id="s9">
+  <svg class="a" width="1080" height="1350" style="overflow:visible">
+   <rect x="80" y="430" width="920" height="40" rx="10" fill="#2b2622"/><rect x="80" y="470" width="920" height="10" fill="#D9772B"/>
+   <rect x="930" y="480" width="22" height="562" fill="#3a332d"/>
+   <line x1="20" y1="1042" x2="1060" y2="1042" stroke="#bdb3a7" stroke-width="3"/>
+   <g id="gpump"><rect x="790" y="760" width="110" height="282" rx="14" fill="#FBF8F4" stroke="#3a332d" stroke-width="4"/><rect x="808" y="782" width="74" height="54" rx="6" fill="#2b2622"/>
+     <g id="gpScr"></g><rect x="800" y="1020" width="90" height="22" fill="#3a332d"/>
+     <path d="M790 870 C740 880 744 960 770 990" fill="none" stroke="#2b2622" stroke-width="8" stroke-linecap="round"/><rect x="762" y="852" width="30" height="46" rx="6" fill="#3a332d"/></g>
+   <ellipse id="sh9" cx="400" cy="1044" rx="260" ry="14" fill="rgba(60,40,25,.22)"/>
+   <g id="car9"></g>
+  </svg>
+  <div class="icon" id="endIcon" style="left:300px;top:540px"><div class="c" style="width:92px;height:92px"><svg viewBox="-22 -26 44 52" id="endSvg"></svg></div><div class="t klab" id="endCap" style="margin-top:10px">LOW FUEL.</div></div>
+ </div>
+
+ <div id="tops"></div>
+ <div id="bigs"></div>
+ <div id="bottom"><div id="blabel"></div><div id="bnum"></div></div>
+ <svg id="grain" width="1080" height="1350"><filter id="gf"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gf)"/></svg>
+</div>
+<script src="words.js"></script>
+<script>
+const E = { lin: x => x, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, d, e = 'out') => E[e](clamp((t - s) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+function set(el, o, tf, blur) { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf;
+  el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'; el.style.visibility = o < 0.002 ? 'hidden' : 'visible'; }
+const sa = (el, k, v) => (typeof el === 'string' ? $(el) : el).setAttribute(k, v);
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const W = window.WORDS, wt = i => W[i].s, we = i => W[i].e;
+const DUR = Math.ceil((W[W.length - 1].e + 1.3) * 10) / 10;
+const mixC = (c1, c2, p) => `rgb(${c1.map((v, k) => Math.round(v + (c2[k] - v) * p)).join(',')})`;
+const COOL = [111, 143, 168], HOT = [217, 119, 43], RED = [200, 70, 40];
+
+// ---------- text ----------
+function L(start, i0, i1, fix = {}) { const ws = []; for (let i = i0; i <= i1; i++) { const w = i in fix ? fix[i] : W[i].w; if (w) ws.push([w, wt(i)]); } return [start, ws]; }
+const TOPS = [
+  L(0, 0, 4), L(wt(6), 6, 9), L(wt(11), 11, 19, { 15: '', 16: '', 17: '' }), L(wt(20), 20, 27),
+  L(wt(29), 29, 32), L(wt(36), 36, 41), L(wt(43), 43, 49), L(wt(52), 52, 53), L(wt(55), 55, 56), L(wt(58), 58, 61),
+  L(wt(63), 63, 64), L(wt(66), 66, 69), L(wt(71), 71, 72), L(wt(74), 74, 80), L(wt(82), 82, 87),
+  L(wt(90), 90, 94), L(wt(97), 97, 99), L(wt(101), 101, 102), L(wt(104), 104, 110), L(wt(112), 112, 117),
+  L(wt(119), 119, 121), L(wt(124), 124, 129), L(wt(131), 131, 136), L(wt(140), 140, 146),
+];
+const B = (t, parts, extra = {}) => Object.assign({ t, parts: parts.map(p => [p[0], p[1] || '', p[2] ?? t]) }, extra);
+const BIGS = [
+  B(wt(5), [['on.']]), B(wt(10), [['empty.']]), B(wt(15), [['30', 'o'], [' to 50', 'o', wt(16)]]), B(wt(28), [['99.', 'o']]),
+  B(wt(33), [['lying'], [' to you?', '', wt(34)]]), B(wt(42), [['miles.']]), B(wt(50), [['never seen.']]),
+  B(wt(54), [['engine.']]), B(wt(57), [['gauge.']]), B(wt(62), [['tank.']]), B(wt(65), [['pump.']]),
+  B(wt(70), [['bottom.']]), B(wt(73), [['gasoline.']]), B(wt(81), [['cool.']]), B(wt(88), [['heat away.']]),
+  B(wt(95), [['buried.']]), B(wt(96), [['cool.']]), B(wt(100), [['covered.']]), B(wt(103), [['hotter.']]),
+  B(wt(111), [['air.']]), B(wt(118), [['cooks.']]), B(wt(122), [['expensive part.']]), B(wt(130), [['$1,300.', 'o']]),
+  B(wt(137), [['comes out first.']]), B(wt(147), [['gas station.']], { end: 999 }),
+];
+BIGS.forEach((b, i) => { if (b.end) return; const nb = BIGS[i + 1] ? BIGS[i + 1].t : 999;
+  const nt = (TOPS.find(l => l[0] > b.t + 0.05) || [999])[0]; b.end = Math.min(nb, nt); });
+TOPS.forEach((l, i) => { const d = document.createElement('div'); d.className = 'topline'; d.id = 'top' + i;
+  l[1].forEach(w => { const s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); }); $('tops').appendChild(d); });
+BIGS.forEach((b, i) => { const d = document.createElement('div'); d.className = 'big'; d.id = 'big' + i;
+  const inner = document.createElement('span'); inner.className = 'inner';
+  b.parts.forEach(p => { const s = document.createElement('span'); s.textContent = p[0]; s.className = p[1]; inner.appendChild(s); });
+  d.appendChild(inner); $('bigs').appendChild(d); });
+function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { const w = n.getBoundingClientRect().width;
+  if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
+
+// ---------- builders ----------
+// fuel-pump pictogram (the real dashboard symbol is generic), centred at 0,0, ~44x52
+const lampSVG = fill => `<g fill="${fill}"><rect x="-18" y="-24" width="24" height="46" rx="3"/><rect x="-22" y="18" width="32" height="6" rx="2"/></g>
+  <rect x="-14" y="-19" width="16" height="12" rx="2" fill="#FBF8F4" opacity=".9"/>
+  <path d="M6 -14 L13 -14 L16 -8 L16 12 Q16 17 12 17 Q8 17 8 12 L8 2" fill="none" stroke="${fill}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// Prius-shaped hatchback (generic: one long arched roofline, cut-off tail, slim lights; no badge). Local coords: x 0..640, ground y=0.
+const BODY = 'M600 -28 Q642 -32 640 -60 Q638 -82 612 -90 L488 -118 Q414 -170 304 -206 Q270 -213 240 -206 L84 -158 L52 -151 L47 -141 Q35 -116 31 -92 L29 -52 Q28 -30 50 -28 Z';
+function carSVG(p, mode = 'solid') {
+  const wheel = (cx, i) => mode === 'xray'
+    ? `<g transform="translate(${cx} -50)"><circle r="50" fill="none" stroke="#3a332d" stroke-width="3" opacity=".5"/><circle r="31" fill="none" stroke="#3a332d" stroke-width="2" opacity=".4"/></g>`
+    : `<g transform="translate(${cx} -50)"><circle r="50" fill="#2a2420"/><circle r="45" fill="none" stroke="#3d3530" stroke-width="3"/>
+      <g id="${p}w${i}"><circle r="31" fill="#cfc9c2"/>${[0, 72, 144, 216, 288].map(a => `<path d="M-6 -9 L-9 -27 L9 -27 L6 -9 Z" fill="#6d665f" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#8f8880"/></g></g>`;
+  if (mode === 'xray') return `<g>
+    <path d="${BODY}" fill="rgba(255,255,255,.28)" stroke="#3a332d" stroke-width="3" stroke-opacity=".55" stroke-linejoin="round"/>
+    <path d="M470 -122 Q404 -164 306 -196 L246 -196 L114 -152 Q102 -144 106 -134 Z" fill="none" stroke="#3a332d" stroke-width="2" stroke-opacity=".35"/>
+    <path d="M110 -122 Q108 -60 130 -56 L200 -56 M330 -116 Q328 -62 350 -58 L410 -58" fill="none" stroke="#3a332d" stroke-width="3" stroke-opacity=".3" stroke-linecap="round"/>
+    <path id="${p}line" d="M300 -46 L520 -46 L540 -70" fill="none" stroke="#a39b92" stroke-width="3" stroke-dasharray="6 8"/>
+    <g id="${p}eng"><rect x="498" y="-112" width="108" height="72" rx="10" fill="#cfc9c2" stroke="#3a332d" stroke-width="3"/>
+      <rect x="510" y="-124" width="84" height="14" rx="4" fill="#a39b92"/><g fill="#7a7068"><rect x="512" y="-100" width="16" height="40" rx="5"/><rect x="536" y="-100" width="16" height="40" rx="5"/><rect x="560" y="-100" width="16" height="40" rx="5"/><rect x="584" y="-100" width="12" height="40" rx="5"/></g></g>
+    <g id="${p}gau"><rect x="420" y="-136" width="44" height="18" rx="6" fill="#3a332d"/><circle cx="442" cy="-127" r="6" fill="#F2A45E"/></g>
+    <g id="${p}tnk"><rect x="170" y="-64" width="140" height="32" rx="12" fill="#E9C48E" stroke="#3a332d" stroke-width="3"/><rect x="232" y="-58" width="14" height="22" rx="4" fill="#3a332d"/></g>
+    ${wheel(140)}${wheel(508)}</g>`;
+  return `<g id="${p}body"><defs><linearGradient id="${p}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7E3DE"/><stop offset=".55" stop-color="#CBC5BE"/><stop offset="1" stop-color="#A9A29A"/></linearGradient></defs>
+    <path d="${BODY}" fill="url(#${p}g)" stroke="#8f8880" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M60 -100 Q300 -110 612 -86" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+    <path d="M44 -28 L600 -28 L604 -40 L40 -40 Z" fill="#8f8880" opacity=".55"/>
+    <path d="M78 -28 A64 64 0 0 1 202 -28 Z M446 -28 A64 64 0 0 1 570 -28 Z" fill="#2c2622"/>
+    <path d="M470 -122 Q404 -164 306 -196 L246 -196 L114 -152 Q102 -144 106 -134 Z" fill="#3a332d"/>
+    <path d="M322 -192 L314 -126 M188 -178 L160 -138" stroke="url(#${p}g)" stroke-width="12"/>
+    <path d="M456 -126 Q404 -158 352 -176" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M318 -120 L318 -36 M452 -118 L454 -40" stroke="#8f8880" stroke-width="2"/>
+    <rect x="276" y="-112" width="26" height="6" rx="3" fill="#8f8880"/><rect x="410" y="-114" width="26" height="6" rx="3" fill="#8f8880"/>
+    <path d="M612 -90 Q590 -96 566 -98" stroke="#FFF3E0" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M32 -100 L52 -102" stroke="#B5573A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M50 -151 L86 -159" stroke="#3a332d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M46 -141 Q37 -124 34 -110 L50 -112 Q54 -128 58 -142 Z" fill="#3a332d"/>
+    <path d="M392 -122 L414 -134 L420 -122 Z" fill="#8f8880"/></g>
+    ${wheel(140, 0)}${wheel(508, 1)}`;
+}
+$('car2').innerHTML = carSVG('c2'); $('car4s').innerHTML = carSVG('c4'); $('car4x').innerHTML = carSVG('x4', 'xray');
+$('car8').innerHTML = carSVG('c8'); $('car9').innerHTML = carSVG('c9');
+$('lamp1').innerHTML = `<g id="lamp1i">${lampSVG('#4a423c')}</g>`; $('lamp3').innerHTML = lampSVG('#D9772B');
+$('lowSvg').innerHTML = lampSVG('#D9772B'); $('endSvg').innerHTML = `<g id="endLamp">${lampSVG('#D9772B')}</g>`;
+
+// S1 gauge geometry: needle angle from vertical, E=-55deg, F=+55deg, pivot 340,790
+const GX = 340, GY = 790, ang = d => (d - 90) * Math.PI / 180, pt = (d, r) => [GX + Math.cos(ang(d)) * r, GY + Math.sin(ang(d)) * r];
+const arcD = (d0, d1, r) => { const [x0, y0] = pt(d0, r), [x1, y1] = pt(d1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+{ let g = ''; for (let k = 0; k <= 8; k++) { const d = -55 + k * 110 / 8, [x0, y0] = pt(d, k % 4 ? 158 : 146), [x1, y1] = pt(d, 176);
+    g += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#EDE5DA" stroke-width="${k % 4 ? 3 : 6}" stroke-linecap="round"/>`; }
+  $('g1ticks').innerHTML = g; sa('redZone', 'd', arcD(-55, -41, 186));
+  const [ex, ey] = pt(-55, 118), [fx, fy] = pt(55, 118); sa('gE', 'x', ex); sa('gE', 'y', ey + 12); sa('gF', 'x', fx); sa('gF', 'y', fy + 12);
+  let dd = ''; for (let i = 0; i < 6; i++) dd += `<rect id="dd${i}" x="757" width="6" height="20" rx="3" fill="#EDE5DA"/>`; $('dDash').innerHTML = dd; }
+
+// S2 scenery
+{ let h = ''; for (let i = 0; i < 4; i++) h += `<path id="hl${i}" d="M0 1000 Q150 ${880 - rnd(i) * 60} 300 ${940 - rnd(i + 3) * 40} Q420 ${900 - rnd(i + 6) * 50} 560 1000 Z" fill="${i % 2 ? '#DDD5CA' : '#D5CCC0'}"/>`; $('hills').innerHTML = h;
+  let tr = ''; for (let i = 0; i < 6; i++) tr += `<g id="tr${i}"><rect x="-5" y="-60" width="10" height="60" fill="#8f8880"/><circle cx="0" cy="-${70 + rnd(i) * 20}" r="${26 + rnd(i + 2) * 14}" fill="#B9B0A3"/></g>`; $('trees').innerHTML = tr;
+  let ps = ''; for (let i = 0; i < 5; i++) ps += `<g id="ps${i}"><rect x="-4" y="-70" width="8" height="70" fill="#7a7068"/><rect x="-22" y="-96" width="44" height="30" rx="5" fill="#FBF8F4" stroke="#7a7068" stroke-width="2"/></g>`; $('posts').innerHTML = ps;
+  let rd = ''; for (let i = 0; i < 8; i++) rd += `<rect id="rd${i}" y="1042" width="90" height="10" rx="5" fill="#EDE5DA"/>`; $('rdash').innerHTML = rd;
+  let sl = ''; for (let i = 0; i < 7; i++) sl += `<rect id="sl${i}" height="4" rx="2" fill="#7a7068"/>`; $('speedl').innerHTML = sl; }
+// S3 polygraph
+{ let g = ''; for (let i = 0; i < 16; i++) g += `<line id="pg${i}" y1="810" y2="1070" stroke="#E6DED3" stroke-width="2"/>`; $('pgrid').innerHTML = g;
+  let p = ''; for (let k = 0; k < 3; k++) p += `<line id="pa${k}" x1="800" x2="778" stroke="#7a7068" stroke-width="4" stroke-linecap="round"/><circle id="pt${k}" r="7" fill="#221d19"/>`; $('pens').innerHTML = p; }
+// S5 / S7 pump bodies
+const pumpSVG = (p) => `<g id="${p}glow"></g><rect x="-35" y="0" width="70" height="128" rx="14" fill="#7a7068" stroke="#3a332d" stroke-width="3"/>
+  <rect id="${p}heat" x="-35" y="0" width="70" height="128" rx="14" fill="#D9772B" opacity="0"/>
+  <rect x="-35" y="20" width="70" height="8" fill="#3a332d" opacity=".5"/><rect x="-35" y="96" width="70" height="8" fill="#3a332d" opacity=".5"/>
+  <rect x="-70" y="128" width="140" height="22" rx="9" fill="#CFC6BA" stroke="#3a332d" stroke-width="3"/>
+  <path d="M-58 134 v10 M-40 134 v10 M-22 134 v10 M-4 134 v10 M14 134 v10 M32 134 v10 M50 134 v10" stroke="#a39b92" stroke-width="2"/>`;
+$('pump5').innerHTML = pumpSVG('p5'); $('pump7').innerHTML = pumpSVG('p7');
+{ let b = ''; for (let i = 0; i < 14; i++) b += `<circle id="b5${i}" r="${3 + rnd(i) * 6}" fill="#fff" opacity="0"/>`; $('bub5').innerHTML = b;
+  let c = ''; for (let i = 0; i < 10; i++) c += `<path id="c5${i}" d="M-9 -6 L0 4 L9 -6" fill="none" stroke="#6F8FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; $('cool5').innerHTML = c;
+  let a = ''; for (let i = 0; i < 16; i++) a += `<circle id="a7${i}" r="${5 + rnd(i + 9) * 7}" fill="#fff" stroke="#bdb3a7" stroke-width="2" opacity="0"/>`; $('air7').innerHTML = a;
+  let s = ''; for (let i = 0; i < 8; i++) s += `<circle id="sm${i}" fill="#7a7068" opacity="0"/>`; $('smoke7').innerHTML = s;
+  let h = ''; for (let i = 0; i < 4; i++) h += `<path id="sh${i}" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" opacity="0"/>`; $('shim7').innerHTML = h; }
+// S6 pump interior
+{ let a = ''; for (let i = 0; i < 9; i++) a += `<rect id="co${i}" x="470" width="140" height="18" rx="6" fill="#B9874F"/>`;
+  $('arm6').innerHTML = `<rect x="466" y="576" width="148" height="308" rx="16" fill="#8f8880"/>` + a;
+  let im = '<ellipse cx="540" cy="955" rx="80" ry="22" fill="#CFC6BA" stroke="#3a332d" stroke-width="3"/>'; for (let i = 0; i < 6; i++) im += `<line id="bl${i}" y1="937" y2="973" stroke="#3a332d" stroke-width="5" stroke-linecap="round"/>`; $('imp6').innerHTML = im;
+  let f = ''; for (let i = 0; i < 34; i++) f += `<circle id="fp${i}" r="${5 + rnd(i) * 4}" fill="#D9A866"/>`; $('flow6').innerHTML = f;
+  let h = ''; for (let i = 0; i < 14; i++) h += `<circle id="hp${i}" r="${5 + rnd(i + 3) * 3}" fill="#D9772B"/>`; $('heat6').innerHTML = h; }
+// S8 bolts, S9 pump screen
+{ let b = ''; for (let i = 0; i < 4; i++) b += `<circle id="bo${i}" r="6" fill="#3a332d"/>`; $('bolts8').innerHTML = b;
+  let g = ''; for (let i = 0; i < 3; i++) g += `<rect id="gs${i}" x="816" y="${792 + i * 14}" height="8" rx="3" fill="#F2A45E"/>`; $('gpScr').innerHTML = g; }
+
+const wave = (x0, x1, y, amp, ph, tilt = 0, bottom = 1100) => { let d = `M${x0} ${bottom} L${x0} ${y}`;
+  for (let x = x0; x <= x1; x += 20) d += ` L${x} ${(y + Math.sin(x * .025 + ph) * amp + Math.sin(x * .061 - ph * 1.3) * amp * .5 + (x - (x0 + x1) / 2) * tilt).toFixed(1)}`;
+  return d + ` L${x1} ${bottom} Z`; };
+function spin(p, deg) { for (let i = 0; i < 2; i++) { const e = $(p + 'w' + i); if (e) e.setAttribute('transform', `rotate(${deg.toFixed(1)})`); } }
+
+// ---------- scenes + camera moves ----------
+const TR = [ { t: 6.1, d: .75, type: 'zoomOut' }, { t: 9.45, d: .7, type: 'panL' }, { t: 17.55, d: .7, type: 'panU' },
+  { t: 22.15, d: .8, type: 'zoom', fx: 436, fy: 948 }, { t: 29.3, d: .65, type: 'iris', fx: 540, fy: 835 }, { t: 32.0, d: .7, type: 'panL' },
+  { t: 43.2, d: .65, type: 'panU' }, { t: 51.95, d: .8, type: 'zoomOut' } ];
+const SCN = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
+function sceneState(i, t) {
+  const start = i ? TR[i - 1].t : -0.6, end = i < TR.length ? TR[i].t : DUR;
+  if (i && t < TR[i - 1].t) return null; if (i < TR.length && t > TR[i].t + TR[i].d) return null;
+  let s = 1 + .04 * clamp((t - start) / (end - start)), tx = 0, ty = 0, o = 1, blur = 0, ox = 540, oy = 760, clip = 'none';
+  if (i) { const T = TR[i - 1], p = prog(t, T.t, T.d, 'io');
+    if (p < 1) { if (T.type === 'zoom') { s *= .7 + .3 * p; o = clamp((p - .35) / .5); blur = (1 - p) * 10; }
+      if (T.type === 'panL') { tx = 1080 * (1 - p); blur = Math.sin(p * Math.PI) * 10; }
+      if (T.type === 'panU') { ty = 1350 * (1 - p); blur = Math.sin(p * Math.PI) * 10; }
+      if (T.type === 'zoomOut') { s *= 1.35 - .35 * p; o = clamp((p - .2) / .6); blur = (1 - p) * 10; }
+      if (T.type === 'iris') { clip = `circle(${(10 + 1500 * p * p).toFixed(0)}px at ${T.fx}px ${T.fy}px)`; s *= 1.15 - .15 * p; } } }
+  if (i < TR.length && t > TR[i].t) { const T = TR[i], p = prog(t, T.t, T.d, 'io');
+    if (T.type === 'zoom') { s *= 1 + 2.6 * p * p; ox = T.fx; oy = T.fy; o = 1 - clamp((p - .3) / .5); blur = p * 14; }
+    if (T.type === 'panL') { tx = -1080 * p; blur = Math.sin(p * Math.PI) * 10; }
+    if (T.type === 'panU') { ty = -1350 * p; blur = Math.sin(p * Math.PI) * 10; o = 1 - clamp(p * 1.6); }
+    if (T.type === 'zoomOut') { s *= 1 - .4 * p; o = 1 - clamp(p / .7); blur = p * 8; }
+    if (T.type === 'iris') { s *= 1 + 1.2 * p * p; ox = T.fx; oy = T.fy; blur = p * 8; } }
+  return { s, tx, ty, o, blur, ox, oy, clip };
+}
+
+// ---------- render ----------
+function seek(t) {
+  $('turb').setAttribute('seed', String(1 + Math.floor(t * 24) % 50));
+  SCN.forEach((id, i) => { const el = $(id), st = sceneState(i, t);
+    if (!st) { el.style.display = 'none'; return; }
+    el.style.display = st.o < 0.002 ? 'none' : 'block';
+    el.style.transformOrigin = `${st.ox}px ${st.oy}px`; el.style.clipPath = st.clip;
+    set(el, st.o, `translate(${st.tx.toFixed(1)}px, ${st.ty.toFixed(1)}px) scale(${st.s.toFixed(4)})`, st.blur); });
+
+  // text
+  TOPS.forEach((l, i) => { const el = $('top' + i), nxt = TOPS[i + 1] ? TOPS[i + 1][0] : 999;
+    const outP = prog(t, nxt - 0.02, 0.22); const vis = t >= l[0] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 10).toFixed(1)}px)` : 'none'; el.style.transform = `translateY(${(-outP * 12).toFixed(1)}px)`;
+    [...el.children].forEach((s, k) => { const p = prog(t, l[1][k][1] - 0.06, 0.3);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 12).toFixed(1)}px)` : 'none'; s.style.transform = `translateY(${((1 - p) * 10).toFixed(1)}px)`; }); });
+  BIGS.forEach((b, i) => { const el = $('big' + i); const outP = prog(t, b.end - 0.02, 0.2);
+    const vis = t >= b.parts[0][2] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 18).toFixed(1)}px)` : 'none';
+    el.querySelectorAll('.inner > span').forEach((s, k) => { const p = prog(t, b.parts[k][2] - 0.08, 0.34);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 22).toFixed(1)}px)` : 'none';
+      s.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(1.06 - .06 * p).toFixed(3)})`; }); });
+
+  // ===== S1: dashboard =====
+  if (t < 7) {
+    const vib = Math.sin(t * 23) * 1.1 + Math.sin(t * 7.3) * 1.4;
+    sa('panel', 'transform', `translate(0 ${vib.toFixed(2)})`);
+    const nd = lerp(-30, -51, prog(t, 0, 1.3, 'io')) + Math.sin(t * 9) * 1.2 + Math.sin(t * 23) * .6;
+    sa('needle', 'transform', `translate(${GX} ${GY}) rotate(${nd.toFixed(2)})`);
+    const on = t > wt(5) - 0.05 && !(t > wt(5) + 0.22 && t < wt(5) + 0.4);
+    const lampP = on ? 1 : 0;
+    $('lamp1i').querySelectorAll('[fill]').forEach(e => { if (e.getAttribute('fill') !== '#FBF8F4') e.setAttribute('fill', lampP ? '#F2A45E' : '#4a423c'); });
+    $('lamp1i').querySelectorAll('path').forEach(e => e.setAttribute('stroke', lampP ? '#F2A45E' : '#4a423c'));
+    $('lampHalo').style.opacity = lampP * (.75 + .25 * Math.sin(t * 6));
+    sa('lamp1', 'transform', `translate(340 895) scale(${(1.5 + (on ? .12 * (1 - prog(t, wt(5), .35)) : 0)).toFixed(3)})`);
+    const la = prog(t, wt(10) - 0.1, 0.6, 'io'); sa('lowArc', 'd', arcD(-55, lerp(-55, nd, la) + .01, 186)); $('lowArc').style.opacity = la * (.8 + .2 * Math.sin(t * 5));
+    // display: road, then the tank with a little fuel sloshing
+    for (let i = 0; i < 6; i++) { const ph = ((t * 1.6 + i / 6) % 1), y = 680 + ph * ph * 230, h = 6 + ph * 30, w = 3 + ph * 8;
+      const d = $('dd' + i); sa(d, 'y', y.toFixed(1)); sa(d, 'height', h.toFixed(1)); sa(d, 'width', w.toFixed(1)); sa(d, 'x', (760 - w / 2).toFixed(1)); }
+    const tk = prog(t, wt(7), 0.5); $('dRoad').style.opacity = 1 - tk; $('dTank').style.opacity = tk;
+    sa('dFuel', 'd', wave(660, 860, 792, 4 + 3 * Math.sin(t * 2), t * 4, Math.sin(t * 2.4) * .06, 830));
+    sa('reflBand', 'x', (((t * 330) % 1500) - 300).toFixed(1));
+  }
+
+  // ===== S2: road + Prius =====
+  if (t > 6 && t < 10.3) {
+    const v = 900, dx = t * v;
+    for (let i = 0; i < 8; i++) sa('rd' + i, 'x', ((((i * 160 - dx) % 1280) + 1280) % 1280 - 120).toFixed(1));
+    for (let i = 0; i < 4; i++) sa('hl' + i, 'transform', `translate(${((((i * 420 - t * 60) % 1680) + 1680) % 1680 - 400).toFixed(1)} 0)`);
+    for (let i = 0; i < 6; i++) sa('tr' + i, 'transform', `translate(${((((i * 230 - t * 260) % 1380) + 1380) % 1380 - 150).toFixed(1)} ${966 + rnd(i) * 10}) scale(${.8 + rnd(i + 1) * .4})`);
+    const pspd = 600 + 1400 * prog(t, wt(27), 1.0, 'io');
+    let pdist = t * 600 + (t > wt(27) ? (t - wt(27)) * 800 : 0);
+    for (let i = 0; i < 5; i++) sa('ps' + i, 'transform', `translate(${((((i * 300 - pdist) % 1500) + 1500) % 1500 - 200).toFixed(1)} 1000)`);
+    for (let i = 0; i < 7; i++) { const ph = ((t * 2.4 + rnd(i)) % 1), el = $('sl' + i); sa(el, 'x', (220 - ph * 260).toFixed(1)); sa(el, 'y', (850 + rnd(i + 4) * 130).toFixed(1));
+      sa(el, 'width', (60 + rnd(i + 7) * 80).toFixed(1)); sa(el, 'opacity', (Math.sin(ph * Math.PI) * .7).toFixed(2)); }
+    const bob = Math.sin(t * 8) * 1.5 + Math.sin(t * 3.1) * 1.2;
+    sa('car2', 'transform', `translate(220 ${(1014 + bob * .4).toFixed(1)})`); sa('c2body', 'transform', `translate(0 ${bob.toFixed(2)})`);
+    spin('c2', t * 600);
+    const pl = prog(t, wt(25) - 0.05, 0.35); $('priusLead').style.opacity = pl; set($('priusLab'), pl, undefined, (1 - pl) * 6);
+    const uk = prog(t, wt(21) - 0.1, 0.45, 'back'); set($('ukIcon'), clamp(uk * 2), `scale(${uk})`, 0);
+  }
+
+  // ===== S3: polygraph =====
+  if (t > 9.3 && t < 18.4) {
+    const slide = prog(t, wt(43) - 0.1, 0.7, 'io'), sx = lerp(540, 330, slide);
+    const nerv = Math.sin(t * 2) * 3;
+    sa('suspect', 'transform', `translate(${sx} ${540 + nerv})`);
+    $('susGlow').setAttribute('r', (80 + Math.sin(t * 5) * 8).toFixed(1));
+    const wob = t > wt(33) - 0.2 && t < wt(36) ? Math.sin(t * 40) * 3 : 0;
+    sa('lamp3', 'transform', `translate(${wob.toFixed(1)} 0) scale(2.5)`);
+    ['wire0', 'wire1', 'wire2'].forEach((id, k) => { const xs = sx + (k - 1) * 40; const xe = [300, 540, 780][k];
+      sa(id, 'd', `M${xs} ${640 + nerv} C${xs} 720 ${xe} 720 ${xe} 812`);
+      const p = ((t * .9 + k * .33) % 1), e = $(id), L0 = e.getTotalLength(), q = e.getPointAtLength(L0 * p);
+      sa('wp' + k, 'cx', q.x.toFixed(1)); sa('wp' + k, 'cy', q.y.toFixed(1)); sa('wp' + k, 'opacity', Math.sin(p * Math.PI).toFixed(2)); });
+    for (let i = 0; i < 16; i++) sa('pg' + i, 'x1', ((((i * 50 - t * 160) % 800) + 800) % 800 + 140).toFixed(1)), sa('pg' + i, 'x2', ((((i * 50 - t * 160) % 800) + 800) % 800 + 140).toFixed(1));
+    const amp = tau => { let a = .22; a += .9 * clamp((tau - (wt(32) - 0.3)) / .4) * (1 - clamp((tau - wt(36)) / .25)); if (tau > wt(36)) a = lerp(a, .04, clamp((tau - wt(36)) / .3)); if (tau > wt(43)) a = lerp(.04, .2, clamp((tau - wt(43)) / .5)); return a; };
+    const sig = (tau, k) => Math.sin(tau * (7 + k * 2.3) + k) * .6 + Math.sin(tau * (17 + k * 4.1)) * .3 + (rnd(Math.floor(tau * 20) + k * 100) - .5) * .5;
+    for (let k = 0; k < 3; k++) { const base = 860 + k * 80; let d = '', yEnd = base;
+      for (let x = 150; x <= 780; x += 6) { const tau = t - (780 - x) / 160; if (tau < 9) continue; const y = base + sig(tau, k) * 46 * amp(tau);
+        d += (d ? 'L' : 'M') + x + ' ' + y.toFixed(1); yEnd = y; }
+      sa('trc' + k, 'd', d || 'M0 0'); sa('pt' + k, 'cx', 780); sa('pt' + k, 'cy', yEnd.toFixed(1)); sa('pa' + k, 'y1', base); sa('pa' + k, 'y2', yEnd.toFixed(1)); }
+    const my = prog(t, wt(47), 0.5, 'back'); $('mystery').style.opacity = clamp(my * 2);
+    sa('mystery', 'transform', `translate(750 ${540 + Math.sin(t * 2.3) * 6}) scale(${my.toFixed(3)}) rotate(${Math.sin(t * 3) * 3})`);
+    sa('myRect', 'stroke-dashoffset', (-t * 30).toFixed(1));
+    const dl = prog(t, wt(48), 0.4); sa('dotLink', 'x1', sx + 110); sa('dotLink', 'y1', 540); sa('dotLink', 'x2', lerp(sx + 110, 636, dl)); sa('dotLink', 'y2', 540);
+    $('dotLink').style.opacity = dl; sa('dotLink', 'stroke-dashoffset', (-t * 40).toFixed(1));
+  }
+
+  // ===== S4: x-ray car =====
+  if (t > 17.4 && t < 23) {
+    const sc = prog(t, wt(52) - 0.25, 0.9, 'io'), bx = lerp(80, 1000, sc);
+    const lx = (bx - 124) / 1.3; sa('solidRect', 'x', lx); sa('xrayRect', 'width', Math.max(0, lx + 100));
+    sa('scanBar', 'x', bx - 7); $('scanBar').style.opacity = sc > 0 && sc < 1 ? 1 : 0;
+    spin('c4', t * 40);
+    // engine highlight + cross, gauge highlight + cross, tank heartbeat
+    const eh = prog(t, wt(54) - 0.1, 0.3), eo = prog(t, wt(55) - 0.15, 0.3);
+    sa('x4eng', 'opacity', (1 - .55 * prog(t, wt(54) + .45, .3)).toFixed(2));
+    ['xx1a', 'xx1b'].forEach((id, k) => { const p = prog(t, wt(54) + .3 + k * .12, 0.2); sa(id, 'stroke-dasharray', 140); sa(id, 'stroke-dashoffset', 140 * (1 - p)); });
+    $('engLead').style.opacity = eh * (1 - eo); set($('engLab'), eh * (1 - eo), undefined, (1 - eh) * 6);
+    const gh = prog(t, wt(57) - 0.1, 0.3), go = prog(t, wt(58) - 0.15, 0.3);
+    ['xx2a', 'xx2b'].forEach((id, k) => { const p = prog(t, wt(57) + .3 + k * .12, 0.2); sa(id, 'stroke-dasharray', 110); sa(id, 'stroke-dashoffset', 110 * (1 - p)); });
+    $('gauLead').style.opacity = gh * (1 - go); set($('gauLab'), gh * (1 - go), undefined, (1 - gh) * 6);
+    const xo = 1 - prog(t, wt(58), .4); $('xx1').style.opacity = xo; $('xx2').style.opacity = xo;
+    const th = prog(t, wt(60) - 0.1, 0.3), beat = t > wt(59) ? Math.pow(Math.max(0, Math.sin((t - wt(59)) * Math.PI * 2.4)), 8) : 0;
+    sa('x4tnk', 'transform', `translate(240 -48) scale(${(1 + .14 * beat).toFixed(3)}) translate(-240 48)`);
+    $('tnkLead').style.opacity = th; set($('tnkLab'), th, undefined, (1 - th) * 6);
+    sa('x4line', 'stroke-dashoffset', (-t * 30).toFixed(1));
+  }
+
+  // ===== S5: tank cutaway =====
+  if (t > 22 && t < 30.1) {
+    const drop = prog(t, wt(67) - 0.05, 0.6, 'back'), py = lerp(660, 772, drop);
+    const lvl = lerp(860, 640, prog(t, wt(71) - 0.1, 1.0, 'io'));
+    const sl = Math.exp(-Math.max(0, t - wt(71)) * .8) * (t > wt(71) - .1 ? 10 : 3) + 3;
+    sa('fuel5', 'd', wave(170, 910, lvl, sl, t * 3, Math.sin(t * 1.7) * .02));
+    sa('pump5', 'transform', `translate(540 ${py.toFixed(1)})`);
+    sa('hose5', 'd', `M540 ${py.toFixed(1)} L540 560`);
+    const fa = Math.asin(clamp((lvl - 13 - (py + 40)) / 190, -1, 1)), fx = 575 + Math.cos(fa) * 190, fy = py + 40 + Math.sin(fa) * 190;
+    sa('farm5', 'x1', 575); sa('farm5', 'y1', py + 40); sa('farm5', 'x2', fx.toFixed(1)); sa('farm5', 'y2', fy.toFixed(1));
+    sa('fbob5', 'x', (fx - 28).toFixed(1)); sa('fbob5', 'y', (fy - 13).toFixed(1));
+    const gl = prog(t, wt(65) - 0.1, 0.3) * (1 - prog(t, wt(67), 0.4));
+    $('p5glow').innerHTML = `<rect x="-48" y="-12" width="96" height="174" rx="22" fill="none" stroke="#D9772B" stroke-width="5" opacity="${gl.toFixed(2)}"/>`;
+    const lb = prog(t, wt(65), 0.35) * (1 - prog(t, wt(74) - 0.2, 0.3));
+    sa('pumpLead5', 'style', `opacity:${lb}`); set($('pumpLab5'), lb, undefined, (1 - lb) * 6);
+    $('pumpLead5').querySelector('circle').setAttribute('cy', py + 58); $('pumpLead5').querySelector('line').setAttribute('y1', py + 58);
+    for (let i = 0; i < 14; i++) { const per = 1.8, ph = ((t + rnd(i) * per) % per) / per, x = 200 + rnd(i + 3) * 680, on = t > wt(71) - 0.2;
+      const y = lerp(925, lvl + 10, ph); sa('b5' + i, 'cx', (x + Math.sin(ph * 9 + i) * 8).toFixed(1)); sa('b5' + i, 'cy', y.toFixed(1)); sa('b5' + i, 'opacity', on ? (Math.sin(ph * Math.PI) * .8).toFixed(2) : 0); }
+    const co = prog(t, wt(79) - 0.2, 0.4);
+    for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, per = 1.2, ph = ((t + i * .12) % per) / per;
+      const x = 540 + side * (lerp(150, 52, ph)), y = py + 60 + Math.sin(ph * Math.PI) * 30 - 20;
+      sa('c5' + i, 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${side * -90})`); sa('c5' + i, 'opacity', (co * Math.sin(ph * Math.PI)).toFixed(2)); }
+    const ci = prog(t, wt(81) - 0.15, 0.45, 'back'); set($('coolIcon'), clamp(ci * 2), `scale(${ci})`, 0);
+  }
+
+  // ===== S6: inside the pump =====
+  if (t > 29.2 && t < 32.8) {
+    for (let i = 0; i < 9; i++) { const y = 590 + ((((i * 34 + t * 180) % 306) + 306) % 306); sa('co' + i, 'y', y.toFixed(1)); sa('co' + i, 'opacity', (0.35 + 0.65 * Math.sin((y - 590) / 306 * Math.PI)).toFixed(2)); }
+    for (let i = 0; i < 6; i++) { const a = t * 9 + i * Math.PI / 3, x = 540 + Math.cos(a) * 76; sa('bl' + i, 'x1', x.toFixed(1)); sa('bl' + i, 'x2', x.toFixed(1)); sa('bl' + i, 'opacity', (0.3 + 0.7 * (Math.sin(a) * .5 + .5)).toFixed(2)); }
+    const lanes = [458, 622, 476, 604];
+    for (let i = 0; i < 34; i++) { const per = 1.3, ph = ((t * 1 + rnd(i) * per) % per) / per, lane = lanes[i % 4];
+      let x, y; if (ph < .15) { x = lerp(lane < 540 ? 330 : 750, lane, ph / .15); y = 1020 - (ph / .15) * 30; } else { y = lerp(990, 470, (ph - .15) / .85); x = lane + Math.sin(y * .05 + i) * 4; if (y < 520) x = lerp(x, 540, (520 - y) / 50); }
+      sa('fp' + i, 'cx', x.toFixed(1)); sa('fp' + i, 'cy', y.toFixed(1)); sa('fp' + i, 'opacity', (Math.min(1, ph * 6) * (y < 480 ? (y - 460) / 20 : 1)).toFixed(2)); }
+    const hOn = prog(t, wt(86) - 0.4, 0.4);
+    for (let i = 0; i < 14; i++) { const per = 1.4, ph = ((t + rnd(i + 20) * per) % per) / per, lane = lanes[i % 2];
+      const y0 = 620 + rnd(i + 30) * 240, x = ph < .35 ? lerp(540 + (rnd(i) - .5) * 100, lane, ph / .35) : lane, y = ph < .35 ? y0 : lerp(y0, 470, (ph - .35) / .65);
+      sa('hp' + i, 'cx', x.toFixed(1)); sa('hp' + i, 'cy', y.toFixed(1)); sa('hp' + i, 'opacity', (hOn * Math.min(1, ph * 5) * (y < 490 ? 0 : 1)).toFixed(2)); }
+    const L1 = prog(t, 29.7, 0.35), L2 = prog(t, wt(82) + 0.1, 0.35), L3 = prog(t, wt(88) - 0.1, 0.35), L4 = prog(t, wt(89), 0.35);
+    $('motLead').style.opacity = L1; set($('motLab'), L1, undefined, (1 - L1) * 6);
+    $('inLead').style.opacity = L2; set($('inLab'), L2, undefined, (1 - L2) * 6);
+    $('heatLead').style.opacity = L3; set($('heatLab'), L3, undefined, (1 - L3) * 6);
+    $('outLead').style.opacity = L4; set($('outLab'), L4, undefined, (1 - L4) * 6);
+  }
+
+  // ===== S7: fuel level vs pump heat =====
+  if (t > 31.9) {
+    const l1 = prog(t, wt(97) - 0.1, 1.0, 'io'), l2 = prog(t, wt(104), 1.2, 'io');
+    const lvl = lerp(lerp(632, 744, l1), 912, l2);
+    const amp = 3 + 6 * Math.sin(t * 1.3) * Math.sin(t * 1.3) * (t > wt(99) ? 1 : .4);
+    sa('fuel7', 'd', wave(110, 650, lvl, amp, t * 3.2, Math.sin(t * 1.5) * .015));
+    sa('pump7', 'transform', 'translate(380 742)');
+    // heat: cool -> warmer (light on) -> hot (dry) -> cooking
+    const h1 = prog(t, wt(103) - 0.25, 0.6), h2 = prog(t, wt(112), 0.9, 'io'), heat = .35 * h1 + .65 * h2;
+    sa('p7heat', 'opacity', (heat * .85 + (h2 > .9 ? .1 * Math.sin(t * 10) : 0)).toFixed(2));
+    const colTop = lerp(lerp(lerp(912, 900, 0), 780, h1), 560, h2);
+    sa('col', 'y', colTop.toFixed(1)); sa('col', 'height', (975 - colTop).toFixed(1));
+    const cc = heat < .35 ? mixC(COOL, HOT, heat / .35) : mixC(HOT, RED, (heat - .35) / .65);
+    sa('col', 'fill', cc); sa('bulb', 'fill', cc);
+    sa('hot7', 'opacity', (h2 * (.7 + .3 * Math.sin(t * 6)) + h1 * .25).toFixed(2));
+    // air bubbles pulled into the pickup
+    const ai = prog(t, wt(109) - 0.2, 0.4);
+    for (let i = 0; i < 16; i++) { const per = 1.1, ph = ((t + rnd(i + 50) * per) % per) / per, sd = i % 2 ? 1 : -1;
+      const x = lerp(380 + sd * (120 + rnd(i) * 140), 380 + sd * 40, ph), y = lerp(860 - rnd(i + 2) * 120, 884, ph);
+      sa('a7' + i, 'cx', x.toFixed(1)); sa('a7' + i, 'cy', y.toFixed(1)); sa('a7' + i, 'opacity', (ai * Math.sin(ph * Math.PI) * .9).toFixed(2)); }
+    // cooking: push in, smoke and shimmer
+    const pin = prog(t, wt(116) - 0.3, 0.9, 'io');
+    sa('push7', 'transform', `translate(380 830) scale(${(1 + .35 * pin).toFixed(3)}) translate(-380 -830)`);
+    $('thermo').style.opacity = 1; set($('tempLab'), prog(t, 32.4, 0.4) * (1 - pin), undefined, 0);
+    const ck = prog(t, wt(116) - 0.2, 0.5);
+    for (let i = 0; i < 8; i++) { const per = 1.6, ph = ((t + i * per / 8) % per) / per;
+      sa('sm' + i, 'cx', (380 + Math.sin(ph * 5 + i) * 20 + (rnd(i) - .5) * 40).toFixed(1)); sa('sm' + i, 'cy', (740 - ph * 200).toFixed(1));
+      sa('sm' + i, 'r', (10 + ph * 34).toFixed(1)); sa('sm' + i, 'opacity', (ck * (1 - ph) * .35).toFixed(2)); }
+    for (let i = 0; i < 4; i++) { const x0 = 335 + i * 30; let d = ''; for (let y = 730; y >= 620; y -= 10) d += (d ? 'L' : 'M') + (x0 + Math.sin(y * .08 + t * 9 + i) * 7).toFixed(1) + ' ' + y;
+      sa('sh' + i, 'd', d); sa('sh' + i, 'opacity', (Math.max(h1 * .5 * (1 - h2), ck) * (.6 + .4 * Math.sin(t * 5 + i))).toFixed(2)); }
+    const li = prog(t, wt(97) - 0.1, 0.45, 'back') * (1 - pin);
+    set($('lowIcon'), clamp(li * 2), `scale(${li})`, 0);
+    $('lowSvg').style.opacity = t > wt(97) + .2 && t < wt(97) + .45 ? .3 : 1;
+  }
+
+  // ===== S8: repair shop =====
+  if (t > 43 && t < 52.9) {
+    const lift = prog(t, wt(119) - 0.1, 1.2, 'io'), ycar = lerp(1042, 920, lift) + Math.sin(t * 1.4) * 1.5;
+    sa('car8', 'transform', `translate(100 ${ycar.toFixed(1)}) scale(.8)`);
+    spin('c8', 0);
+    sa('sh8', 'rx', (270 - 40 * lift).toFixed(0)); sa('sh8', 'opacity', (1 - .5 * lift).toFixed(2));
+    const ay = ycar - 24; sa('armL8', 'x1', 63); sa('armL8', 'y1', ay); sa('armL8', 'x2', 150); sa('armL8', 'y2', ay); sa('armR8', 'x1', 649); sa('armR8', 'y1', ay); sa('armR8', 'x2', 560); sa('armR8', 'y2', ay);
+    // jack rises to the tank, bolts drop, tank comes down
+    const jUp = prog(t, wt(131), 0.9, 'io'), down = prog(t, wt(137) - 0.1, 1.2, 'io');
+    const tankY0 = ycar - 38, tankY = lerp(tankY0, 1000, down);
+    const jTop = lerp(1024, tankY0 + 16, jUp) + (tankY - tankY0);
+    sa('jcol', 'y', jTop.toFixed(1)); sa('jcol', 'height', Math.max(0, 1024 - jTop).toFixed(1)); sa('jtop', 'y', (jTop - 10).toFixed(1));
+    $('jack8').style.opacity = prog(t, wt(131) - 0.3, 0.3);
+    sa('tank8', 'transform', `translate(292 ${tankY.toFixed(1)})`); $('tank8').style.opacity = t > wt(136) ? 1 : 0;
+    for (let i = 0; i < 4; i++) { const st = wt(135) + i * 0.1, p = clamp((t - st) / 0.7), bx = 244 + i * 32, by = tankY0 - 16 + 400 * p * p;
+      sa('bo' + i, 'cx', (bx + (i - 1.5) * 20 * p).toFixed(1)); sa('bo' + i, 'cy', Math.min(by, 1036).toFixed(1)); sa('bo' + i, 'opacity', t < st ? 0 : (1 - prog(t, st + 0.9, 0.4)).toFixed(2)); }
+    const tl = prog(t, wt(138), 0.35); set($('tankLab8'), tl, undefined, (1 - tl) * 6);
+    // receipt prints
+    const pr = prog(t, wt(124) - 0.2, 1.6, 'io') + .0001, ph = 40 + 210 * pr + 60 * prog(t, wt(137), 0.6, 'io');
+    sa('rClipR', 'height', (ph + 20).toFixed(1));
+    let pp = `M716 460 L968 460 L968 ${460 + ph}`; for (let x = 968; x >= 716; x -= 14) pp += ` L${x - 7} ${460 + ph + 8} L${x - 14} ${460 + ph}`; sa('rPaper', 'd', pp + ' Z');
+    sa('rcpt', 'transform', `translate(0 ${Math.sin(t * 2) * 1.5})`);
+    [[wt(126), 'rl0'], [wt(129), 'rl1'], [wt(137) + 0.2, 'rl2']].forEach(([s, id]) => sa(id, 'opacity', prog(t, s, 0.3).toFixed(2)));
+  }
+
+  // ===== S9: gas station =====
+  if (t > 51.8) {
+    const arr = prog(t, 51.95, wt(145) + 0.15 - 51.95, 'out'), cx = lerp(-700, 130, arr);
+    const brake = t > wt(145) ? Math.sin(clamp((t - wt(145)) / .5) * Math.PI) * Math.exp(-(t - wt(145)) * 2) : 0;
+    sa('car9', 'transform', `translate(${cx.toFixed(1)} 1042) scale(.85)`); sa('c9body', 'transform', `rotate(${(brake * 1.2).toFixed(2)} 600 -30)`);
+    spin('c9', (cx + 700) / 50 * 57.3);
+    sa('sh9', 'cx', (cx + 272).toFixed(1));
+    for (let i = 0; i < 3; i++) { const w = 20 + 38 * Math.abs(Math.sin(t * (3 + i) + i)); sa('gs' + i, 'width', w.toFixed(1)); }
+    const ei = prog(t, 52.5, 0.45, 'back'); set($('endIcon'), clamp(ei * 2), `scale(${ei})`, 0);
+    const off = prog(t, wt(148), 0.35);
+    $('endLamp').style.opacity = 1 - .75 * off;
+    $('endLamp').querySelectorAll('[fill]').forEach(e => { if (e.getAttribute('fill') !== '#FBF8F4') e.setAttribute('fill', off > .5 ? '#a39b92' : '#D9772B'); });
+    $('endLamp').querySelectorAll('path').forEach(e => e.setAttribute('stroke', off > .5 ? '#a39b92' : '#D9772B'));
+    $('endCap').textContent = off > .5 ? 'ONE STOP.' : 'LOW FUEL.';
+  }
+
+  // ===== bottom counter =====
+  const CNT = [
+    { s: wt(13), e: 6.05, label: 'MILES LEFT · MOST CARS', val: t => { const a = prog(t, wt(15) - 0.1, 0.45, 'io') * 30; if (t < wt(17) - 0.1) return Math.round(a); return '30–' + Math.round(lerp(30, 50, prog(t, wt(17) - 0.1, 0.45, 'io'))); }, roll: t => prog(t, wt(15) - 0.1, 0.45) < 1 || (t > wt(17) - 0.1 && t < wt(17) + .35) },
+    { s: wt(25) - 0.2, e: 9.4, label: 'PRIUS · ONE UK STUDY', val: t => Math.round(prog(t, wt(27), 0.6, 'io') * 99), roll: t => t > wt(27) && t < wt(27) + .6 },
+    { s: wt(127), e: 51.9, label: 'NEW FUEL PUMP · TYPICAL US COST', val: t => '$' + Math.round(prog(t, wt(128), wt(130) - wt(128) + 0.1, 'io') * 1300).toLocaleString('en-US'), roll: t => t > wt(128) && t < wt(130) + .1 },
+  ];
+  let shown = false;
+  for (const c of CNT) { if (t < c.s || t > c.e + 0.3) continue;
+    const o = prog(t, c.s, 0.3) * (1 - prog(t, c.e, 0.25)), r = c.roll(t);
+    $('blabel').textContent = c.label; $('bnum').textContent = c.val(t); $('bnum').style.filter = r ? 'blur(1.6px)' : 'none';
+    set($('bottom'), o, undefined, (1 - o) * 8); shown = true; break; }
+  if (!shown) $('bottom').style.visibility = 'hidden';
+}
+(async () => { await document.fonts.ready; fitBigs(); seek(0); window.ready = true; })();
+window.seek = seek; window.DUR = DUR;
+</script>
+</body>
+</html>
