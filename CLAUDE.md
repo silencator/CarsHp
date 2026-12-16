@@ -125,6 +125,7 @@ crash-test slow motion; a showroom configurator with cursor clicks (options addi
 
 | Video | Folder | Hero object | Devices used |
 |---|---|---|---|
+| Empty isn't empty (fuel light, 56 s) | `fuel-light-video/` | Dashboard fuel gauge; Prius-shaped hatchback (no badge); fuel tank + in-tank pump | Needle + warning lamp blinking at t=0; cluster screen road→tank; road with parallax trees, mile posts, speed lines; polygraph wired to the lamp (pens go wild on "lying"); x-ray scanner sweep over the car with cross-outs and a heartbeat tank; tank cutaway (pump lowers, fuel floods, float arm, bubbles, cooling chevrons); **iris** transition into a pump cross-section (spinning armature, fuel + heat particles); level-vs-thermometer with air bubbles, smoke, heat shimmer and push-in; car on a two-post lift, repair order printing, jack + bolts + tank lowering; gas station arrival, lamp switches off. Transitions: zoomOut, panL, panU (fade), zoom, iris, panL, panU, zoomOut. Counters: 30–50, 99, $1,300. |
 
 Add a row after every finished video.
 
