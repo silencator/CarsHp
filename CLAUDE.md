@@ -125,6 +125,7 @@ crash-test slow motion; a showroom configurator with cursor clicks (options addi
 
 | Video | Folder | Hero object | Devices used |
 |---|---|---|---|
+| The Engine in the Wrong Place (Porsche 911 rear engine, 77 s) | `porsche-911-engine/` | Generic dark fastback coupé (side view + top-down), flat-six block | X-ray body with glowing engine; dashed axle line + "behind" arrow; three-lane traffic of grey front-engined cars with weights dropping on their noses and check marks, 911 driving in facing the opposite way; motor-show turntable with sheet pulled off, camera flashes, engine lifted out with label, mass dots streaming to a centre-of-mass marker, faceless crowd with "?" bubbles; drag-strip light tree + launch squat + down-force arrows + rival car wheelspin smoke; push into a giant tyre (contact patch flattening, power pulses, wheelspin gauge); top-down corner with price tag flipping to warning, snap-oversteer spin, skid marks, gravel dust, tyre wall; garage figure stopping a ghost engine being removed, engine heartbeat + ECG line; blueprint with pen circling "MISTAKE?", calendar pages flying, outline redrawn; upgrades (springs, wider tyres, rising wing + airflow, chip with pulses) with icon row and a stability trace that calms but keeps a heartbeat; grey convoy following road arrows, tag flipping "THE FLAW." → "THE SOUL.". Camera: zoomOut, panL, panU, zoom into tyre, panD, zoomOut, panL, zoom through blueprint, panU. Counters: year 1963, year 1963→2026, 63 years. |
 
 Add a row after every finished video.
 
