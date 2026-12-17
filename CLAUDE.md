@@ -105,6 +105,14 @@ The person wants scripts that make people watch to the end, save, share, comment
 8. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
    repeating the last video's tricks.
 
+### The new bar: "Volvo Gave It Away" (`volvo-seatbelt/`)
+
+The person called it "the best video you have done so far, I love everything, keep it up this way". Start every new
+video from `volvo-seatbelt/index.html` (world camera, cell clipping, loop ending, text and counter system) and keep
+its level: a story script with checked sources, the hero hidden until the reveal, an action on every line, period-
+correct cars as the story moves through time, a continuous camera that never stops, nothing popping in or out, and an
+ending that loops into the first frame. Change the devices and drawings every video; keep the quality.
+
 ### Motion density: the level the person approved ("way more graphic motion", "you cooked")
 
 "Why MacBooks Cost So Much" (finance channel, copied here as `example-motion-video/`) set the bar. The person
