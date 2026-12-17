@@ -92,7 +92,17 @@ The person wants scripts that make people watch to the end, save, share, comment
    door, a soft engine rumble or rev on launches), mixed well under the voice (SFX about −20 to −26 dB below it).
    Make them with `tools/make_sfx.py` (synthesised, no licences needed) or use CC0 sources and note the licences
    in the video folder. No music unless asked.
-6. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
+6. **Continuous camera, nothing pops (the person asked for this after the Porsche video).** Lay the scenes out on one
+   big world and move one camera through it: a continuous glide right, down, right, up… between neighbouring scenes
+   (see `volvo-seatbelt/`: `CELL`, `TRT`, `camAt`), with a slow drift during every hold so it never stops. Never let an
+   object sit still and then vanish (in the Porsche video a car stayed parked behind the turntable and then just
+   disappeared): everything leaves by moving (driving off, flying out, the camera gliding away) or by turning into the
+   next thing. Keep each scene's drawing inside its own cell (clip it), so nothing from a neighbour shows up half-hidden.
+7. **Retention devices the person approved:** end on the payoff line and land the last frame on the first frame so the
+   Short loops; hide the hero thing (e.g. the seatbelt) until its reveal; trim long pauses in the voiceover
+   (silence only, never pitch or speed changes: `volvo-seatbelt/audio/edit_voice.py`), and move a line that sounds
+   like a second ending to the middle.
+8. **New devices every video.** Don't reuse a template with the words swapped. Check the log below and avoid
    repeating the last video's tricks.
 
 ### Motion density: the level the person approved ("way more graphic motion", "you cooked")

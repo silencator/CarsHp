@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Volvo Gave It Away</title>
+<style>
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+:root { --ink:#221d19; --soft:#3a332d; --muted:#7a7068; --orange:#D9772B; --paper:#FBF8F4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse 72% 62% at 50% 50%, #EEE9E2 0%, #E8E2DA 45%, #DAD2C8 80%, #CFC6BA 100%); }
+#world { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; }
+svg.cell { position: absolute; width: 1080px; height: 1350px; overflow: visible; display: none; }
+#ribbonSvg { position: absolute; left: 0; top: 0; overflow: visible; }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; pointer-events: none; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 65% at 50% 52%, rgba(0,0,0,0) 55%, rgba(60,40,25,.18) 100%); }
+.topline { position: absolute; left: 20px; right: 20px; top: 92px; text-align: center; font-size: 46px; font-weight: 500; letter-spacing: -0.015em; color: var(--soft); white-space: nowrap; }
+.topline span { display: inline-block; margin: 0 .12em; }
+.big { position: absolute; left: 0; right: 0; top: 148px; height: 220px; display: flex; align-items: center; justify-content: center;
+  font-family: "Playfair"; font-style: italic; font-weight: 500; font-size: 178px; letter-spacing: -0.02em; white-space: pre; line-height: 1; }
+.big span { display: inline-block; }
+.big .o { color: var(--orange); }
+#bottom { position: absolute; left: 0; right: 0; top: 1142px; text-align: center; }
+#blabel { font-size: 17px; font-weight: 600; letter-spacing: .32em; color: var(--muted); }
+#bnum { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--orange); }
+text { font-family: "Inter", sans-serif; }
+.lab { font-size: 17px; font-weight: 700; letter-spacing: .32em; fill: #7a7068; }
+.labd { font-size: 19px; font-weight: 700; letter-spacing: .3em; fill: #3a332d; }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="world">
+  <svg id="ribbonSvg" width="10" height="10"><path id="ribbon" fill="none" stroke="#3a332d" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path id="ribbonSt" fill="none" stroke="#6b625a" stroke-width="6" stroke-dasharray="26 18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </div>
+ <div id="vig"></div>
+ <div id="tops"></div>
+ <div id="bigs"></div>
+ <div id="bottom"><div id="blabel"></div><div id="bnum"></div></div>
+ <svg id="grain" width="1080" height="1350"><filter id="gf"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gf)"/></svg>
+ <svg width="0" height="0" style="position:absolute"><defs id="gdefs"></defs></svg>
+</div>
+<script src="words.js"></script>
+<script>
+// ================= helpers =================
+const E = { lin: x => x, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  sine: x => .5 - .5 * Math.cos(Math.PI * x),
+  back: x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, d, e = 'out') => E[e](clamp((t - s) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const W = window.WORDS, wt = i => W[i].s;
+const DUR = 101.2;
+const pulse = (t, s, d = .5) => (t < s || t > s + d) ? 0 : Math.sin((t - s) / d * Math.PI);
+const f1 = v => (+v).toFixed(1);
+// transform an svg element: translate, rotate, scale, opacity
+function X(id, x, y, s = 1, r = 0, o = 1, sy) { const el = typeof id === 'string' ? $(id) : id; if (!el) return;
+  el.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${(+s).toFixed(4)} ${(sy === undefined ? +s : sy).toFixed(4)})`);
+  el.setAttribute('opacity', clamp(o).toFixed(3)); el.style.display = o < .003 ? 'none' : ''; }
+function O(id, o) { const el = typeof id === 'string' ? $(id) : id; el.setAttribute('opacity', clamp(o).toFixed(3)); el.style.display = o < .003 ? 'none' : ''; }
+function A(id, o) { const el = typeof id === 'string' ? $(id) : id; for (const k in o) el.setAttribute(k, o[k]); return el; }
+function rot(id, deg, cx, cy) { $(id).setAttribute('transform', `rotate(${f1(deg)} ${cx} ${cy})`); }
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const m = k > 0 ? 255 : 0, a = Math.abs(k); r = Math.round(r + (m - r) * a); g = Math.round(g + (m - g) * a); b = Math.round(b + (m - b) * a);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); }
+const DEFS = [];
+function vgrad(id, base, k = .22) { DEFS.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(base, k)}"/><stop offset=".5" stop-color="${base}"/><stop offset="1" stop-color="${shade(base, -k)}"/></linearGradient>`); return `url(#${id})`; }
+DEFS.push(`<radialGradient id="tyreG"><stop offset=".6" stop-color="#2c2622"/><stop offset=".92" stop-color="#1b1714"/><stop offset="1" stop-color="#2a2420"/></radialGradient>
+ <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1eeea"/><stop offset=".5" stop-color="#bdb6ad"/><stop offset="1" stop-color="#8f877e"/></linearGradient>
+ <linearGradient id="chromeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f3ee"/><stop offset=".45" stop-color="#c3bcb3"/><stop offset=".55" stop-color="#8f877e"/><stop offset="1" stop-color="#e2ddd6"/></linearGradient>
+ <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55616b"/><stop offset=".6" stop-color="#36404a"/><stop offset="1" stop-color="#2a3138"/></linearGradient>
+ <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset=".5" stop-color="#b3aca3"/><stop offset="1" stop-color="#7f776e"/></linearGradient>
+ <radialGradient id="shG"><stop offset="0" stop-color="rgba(60,40,25,.38)"/><stop offset="1" stop-color="rgba(60,40,25,0)"/></radialGradient>
+ <radialGradient id="glowG"><stop offset="0" stop-color="rgba(255,250,240,.95)"/><stop offset="1" stop-color="rgba(255,250,240,0)"/></radialGradient>
+ <radialGradient id="planetG" cx=".5" cy=".18" r=".6"><stop offset="0" stop-color="#E9E3DA"/><stop offset=".6" stop-color="#D6CCBF"/><stop offset="1" stop-color="#C3B7A8"/></radialGradient>
+ <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFBF7"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
+ <linearGradient id="seatG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f3934"/><stop offset=".5" stop-color="#554d46"/><stop offset="1" stop-color="#37312c"/></linearGradient>
+ <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DED6"/><stop offset="1" stop-color="#EEE9E2"/></linearGradient>
+ <linearGradient id="gndG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6cdc2" stop-opacity="0"/><stop offset=".1" stop-color="#d6cdc2"/><stop offset=".9" stop-color="#d6cdc2"/><stop offset="1" stop-color="#d6cdc2" stop-opacity="0"/></linearGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#46321e" flood-opacity=".18"/></filter>
+ <filter id="soft2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#46321e" flood-opacity=".2"/></filter>`);
+
+// ----- belt webbing (a path drawn as a strap) -----
+function strap(id, d = '', w = 30) {
+  return `<g id="${id}"><path id="${id}a" d="${d}" fill="none" stroke="#34302c" stroke-width="${w}" stroke-linecap="butt" stroke-linejoin="round"/>
+   <path id="${id}b" d="${d}" fill="none" stroke="#4d4640" stroke-width="${w * .55}" stroke-linecap="butt" stroke-linejoin="round"/>
+   <path id="${id}c" d="${d}" fill="none" stroke="#7c736a" stroke-width="2" stroke-dasharray="9 7" stroke-linejoin="round"/></g>`; }
+function strapD(id, d) { ['a', 'b', 'c'].forEach(k => $(id + k).setAttribute('d', d)); }
+function strapDraw(id, len, p) { ['a', 'b'].forEach(k => { $(id + k).setAttribute('stroke-dasharray', `${f1(len * p)} 99999`); });
+  $(id + 'c').setAttribute('opacity', p > .98 ? 1 : 0); }
+function buckle(id, s = 1) { return `<g id="${id}"><rect x="${-22 * s}" y="${-15 * s}" width="${44 * s}" height="${30 * s}" rx="${6 * s}" fill="url(#metalG)" stroke="#6b645d" stroke-width="2"/>
+  <rect x="${-12 * s}" y="${-6 * s}" width="${24 * s}" height="${12 * s}" rx="${3 * s}" fill="#3a332d"/></g>`; }
+
+// ----- wheels -----
+function wheel(id, cx, cy, r, style = 'alloy') {
+  const R = r * .64; let s = '';
+  if (style === 'alloy') {
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, a2 = a + .13;
+      s += `<path d="M${f1(Math.cos(a) * R * .26)} ${f1(Math.sin(a) * R * .26)} L${f1(Math.cos(a - .05) * R * .95)} ${f1(Math.sin(a - .05) * R * .95)} L${f1(Math.cos(a2) * R * .95)} ${f1(Math.sin(a2) * R * .95)} Z" fill="url(#rimG)"/>`; }
+    s = `<circle r="${f1(R * .98)}" fill="#2a2522"/><circle r="${f1(R * .8)}" fill="#4a433d"/>${s}<circle r="${f1(R * .27)}" fill="url(#rimG)"/><circle r="${f1(R * .08)}" fill="#6b645d"/>`;
+  } else { // period hubcap
+    for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2; s += `<circle cx="${f1(Math.cos(a) * R * .55)}" cy="${f1(Math.sin(a) * R * .55)}" r="${f1(r * .05)}" fill="#7f776e"/>`; }
+    s = `<circle r="${f1(R * 1.12)}" fill="#efe9e0"/><circle r="${f1(R * .98)}" fill="#3a332d"/><circle r="${f1(R * .86)}" fill="url(#chromeG)"/><circle r="${f1(R * .5)}" fill="url(#rimG)"/>${s}<path d="M${f1(-R * .3)} ${f1(-R * .62)} L${f1(R * .3)} ${f1(-R * .62)}" stroke="#fff" stroke-opacity=".5" stroke-width="${f1(r * .05)}"/>`;
+  }
+  return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="url(#tyreG)"/><circle r="${f1(r * .9)}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${f1(r * .05)}"/>
+    <g id="${id}">${s}</g><path d="M${f1(-r * .7)} ${f1(-r * .7)} A${f1(r * .99)} ${f1(r * .99)} 0 0 1 ${f1(r * .2)} ${f1(-r * .98)}" stroke="rgba(255,255,255,.16)" stroke-width="${f1(r * .05)}" fill="none"/></g>`; }
+
+// ----- cars (side view, facing right, ground y = 0, x from about -300 to 300) -----
+const CARS = {
+  wagon: { body: 'M-292,-58 L-292,-112 Q-290,-134 -268,-140 L-232,-148 Q-198,-196 -118,-200 L84,-200 Q120,-198 146,-172 L196,-128 Q262,-120 288,-104 Q302,-94 300,-70 L298,-44 Q296,-30 282,-30 L-278,-30 Q-292,-32 -292,-58 Z',
+    glass: 'M-222,-146 Q-192,-186 -120,-189 L78,-189 Q108,-187 130,-166 L170,-132 L-226,-132 Q-232,-136 -222,-146 Z', pillars: [-44, -164], wheels: [[-188, -50, 50], [192, -50, 50]], style: 'alloy',
+    extra: `<path d="M262,-112 L294,-104 L292,-92 L258,-98 Z" fill="#F7F2E8" stroke="#bdb6ad" stroke-width="2"/><path d="M-293,-124 L-280,-127 L-279,-98 L-293,-97 Z" fill="#8a3d2c"/>
+      <path d="M-40,-130 L-44,-38 M118,-130 Q124,-84 110,-38" stroke="rgba(30,20,15,.28)" stroke-width="2.5" fill="none"/><rect x="-28" y="-118" width="30" height="6" rx="3" fill="rgba(30,20,15,.35)"/><rect x="128" y="-118" width="26" height="6" rx="3" fill="rgba(30,20,15,.35)"/>
+      <path d="M150,-140 L170,-136 L166,-126 L148,-128 Z" fill="#3a332d"/>` },
+  hump: { body: 'M-268,-44 Q-288,-58 -284,-92 Q-270,-140 -196,-176 Q-120,-214 -30,-214 Q50,-212 98,-168 L132,-134 Q222,-130 264,-112 Q286,-100 284,-70 L282,-48 Q280,-36 266,-36 L-254,-36 Q-266,-38 -268,-44 Z',
+    glass: 'M-214,-140 Q-168,-190 -60,-196 Q22,-196 70,-160 L92,-140 Z', pillars: [-80, -178], wheels: [[-172, -44, 44], [188, -44, 44]], style: 'hub',
+    extra: `<path d="M110,-38 Q118,-112 190,-118 Q256,-116 272,-62 L272,-38 Z" fill="rgba(0,0,0,.08)"/><path d="M-262,-40 Q-252,-122 -172,-126 Q-98,-122 -86,-40 Z" fill="rgba(0,0,0,.08)"/>
+      <rect x="262" y="-64" width="30" height="13" rx="6" fill="url(#chromeG)"/><rect x="-294" y="-64" width="32" height="13" rx="6" fill="url(#chromeG)"/>
+      <circle cx="254" cy="-102" r="13" fill="url(#chromeG)"/><circle cx="254" cy="-102" r="8" fill="#F7F2E8"/><path d="M272,-92 L272,-72 M278,-90 L278,-72" stroke="#bdb6ad" stroke-width="3"/>
+      <path d="M-80,-138 L-84,-40" stroke="rgba(30,20,15,.28)" stroke-width="2.5"/><rect x="-66" y="-122" width="24" height="5" rx="2" fill="url(#chromeG)"/>` },
+  sedan60: { body: 'M-292,-48 L-294,-104 Q-292,-120 -272,-124 L-196,-128 Q-166,-192 -84,-196 L52,-196 Q96,-194 122,-150 L140,-126 L274,-120 Q294,-116 294,-92 L292,-50 Q290,-38 276,-38 L-278,-38 Q-292,-40 -292,-48 Z',
+    glass: 'M-180,-130 Q-152,-184 -84,-186 L50,-186 Q86,-184 108,-148 L120,-130 Z', pillars: [-40], wheels: [[-182, -44, 44], [186, -44, 44]], style: 'hub',
+    extra: `<path d="M-288,-90 L290,-88" stroke="url(#chromeG)" stroke-width="4"/><rect x="266" y="-62" width="34" height="13" rx="6" fill="url(#chromeG)"/><rect x="-300" y="-62" width="34" height="13" rx="6" fill="url(#chromeG)"/>
+      <circle cx="280" cy="-104" r="11" fill="url(#chromeG)"/><circle cx="280" cy="-104" r="7" fill="#F7F2E8"/><path d="M-40,-128 L-42,-40" stroke="rgba(30,20,15,.28)" stroke-width="2.5"/><rect x="-24" y="-116" width="24" height="5" rx="2" fill="url(#chromeG)"/>` },
+  sedan: { body: 'M-292,-58 L-292,-104 Q-286,-122 -256,-126 L-186,-134 Q-124,-196 -40,-198 L56,-198 Q108,-196 148,-150 L180,-124 Q264,-116 290,-102 Q302,-92 300,-68 L298,-42 Q296,-30 282,-30 L-278,-30 Q-292,-32 -292,-58 Z',
+    glass: 'M-170,-136 Q-120,-186 -40,-188 L54,-188 Q96,-186 130,-150 L150,-132 Z', pillars: [-46], wheels: [[-186, -50, 50], [190, -50, 50]], style: 'alloy',
+    extra: `<path d="M258,-110 L294,-100 L292,-90 L256,-96 Z" fill="#F7F2E8" stroke="#bdb6ad" stroke-width="2"/><path d="M-293,-114 L-276,-118 L-276,-96 L-293,-96 Z" fill="#8a3d2c"/>
+      <path d="M-46,-132 L-48,-38" stroke="rgba(30,20,15,.28)" stroke-width="2.5"/><rect x="-34" y="-118" width="28" height="6" rx="3" fill="rgba(30,20,15,.35)"/>` },
+  suv: { body: 'M-290,-60 L-292,-150 Q-290,-176 -264,-180 L-214,-184 Q-190,-226 -130,-228 L90,-228 Q120,-226 140,-200 L180,-150 Q262,-140 288,-124 Q300,-112 298,-84 L296,-50 Q294,-36 280,-36 L-276,-36 Q-290,-38 -290,-60 Z',
+    glass: 'M-232,-176 Q-204,-216 -132,-218 L88,-218 Q112,-216 128,-196 L160,-158 L-236,-158 Z', pillars: [-50, -160], wheels: [[-186, -56, 56], [192, -56, 56]], style: 'alloy', extra: '' },
+};
+function car(id, kind, color, o = {}) {
+  const c = CARS[kind], paint = vgrad(id + 'p', color);
+  const body = o.body || c.body;
+  let pil = c.pillars.map(x => `<rect x="${x - 6}" y="-200" width="12" height="80" fill="${paint}"/>`).join('');
+  const inside = o.inside || '';
+  return `<g id="${id}"><ellipse cx="0" cy="2" rx="300" ry="16" fill="url(#shG)"/>
+    <g id="${id}bd"><path d="${body}" fill="${paint}"/>
+    <clipPath id="${id}cl"><path d="${body}"/></clipPath>
+    <g clip-path="url(#${id}cl)"><path d="${c.glass}" fill="url(#glassG)"/>${inside}<path d="${c.glass}" fill="rgba(70,85,95,.18)"/>
+      <path d="M-200,-196 L-150,-196 L-260,-120 L-300,-120 Z" fill="rgba(255,255,255,.12)" transform="translate(${o.glint || 140} 0)"/>${pil}
+      ${c.wheels.map(w => `<path d="M${w[0] - w[2] * 1.16},${-30} A${w[2] * 1.16},${w[2] * 1.16} 0 0 1 ${w[0] + w[2] * 1.16},${-30} L${w[0] + w[2] * 1.16},0 L${w[0] - w[2] * 1.16},0 Z" fill="#26211d"/>`).join('')}
+      <path d="M-300,-96 L300,-92" stroke="rgba(255,255,255,.22)" stroke-width="3"/><path d="M-300,-40 L300,-40" stroke="rgba(30,20,15,.22)" stroke-width="10"/></g>
+    ${c.extra}${o.over || ''}</g>
+    ${c.wheels.map((w, k) => wheel(id + 'w' + k, w[0], w[1], w[2], c.style)).join('')}</g>`; }
+function spin(id, a) { const k0 = $(id + 'w0'), k1 = $(id + 'w1'); if (k0) k0.setAttribute('transform', `rotate(${f1(a)})`); if (k1) k1.setAttribute('transform', `rotate(${f1(a)})`); }
+
+// ----- faceless figure (standing), feet at (0,0), about 250 tall -----
+function fig(id, body = '#8d857c', arm = '#7d756d', head = '#3a332d', extra = '') {
+  return `<g id="${id}"><g transform="translate(-60 -245)">
+    <g id="${id}lL"><path d="M52 160 L48 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g><g id="${id}lR"><path d="M68 160 L72 240" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/></g>
+    <rect x="32" y="70" width="56" height="100" rx="28" fill="${body}"/>
+    <g id="${id}aL"><path d="M38 86 L28 150" stroke="${arm}" stroke-width="13" stroke-linecap="round"/></g><g id="${id}aR"><path d="M82 86 L92 150" stroke="${arm}" stroke-width="13" stroke-linecap="round"/></g>
+    <g id="${id}h"><circle cx="60" cy="40" r="28" fill="${head}"/>${extra}</g></g></g>`; }
+function walk(id, t, amt = 1, armL = 0, armR = 0) { const sw = Math.sin(t * 10) * 16 * amt;
+  rot(id + 'lL', sw, 52, 160); rot(id + 'lR', -sw, 68, 160); rot(id + 'aL', -sw * .8 + armL, 38, 86); rot(id + 'aR', sw * .8 - armR, 82, 86); }
+const HAT = `<path d="M30 30 Q60 22 90 30 L84 22 Q78 4 60 4 Q42 4 36 22 Z" fill="#2a2420"/>`;
+
+// ----- icons (white circle, thin line icon, caption) -----
+function icon(id, inner, cap) {
+  return `<g id="${id}"><circle r="58" fill="#FBF8F4" filter="url(#soft)"/><g fill="none" stroke="#3a332d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${inner}</g>
+    ${cap ? `<text class="lab" y="96" text-anchor="middle">${cap}</text>` : ''}<g id="${id}x" opacity="0"><path d="M-44,-44 L44,44 M44,-44 L-44,44" stroke="#221d19" stroke-width="9" stroke-linecap="round"/></g></g>`; }
+const IC = {
+  engine: `<path d="M-26,-10 h40 l8,8 h8 v20 h-8 l-8,8 h-40 l-8,-8 v-20 Z"/><path d="M-14,-10 v-8 h20 v8 M-34,2 h-6"/>`,
+  speed: `<path d="M-28,12 A30,30 0 1 1 28,12"/><path d="M0,6 L16,-14"/><circle cx="0" cy="6" r="4" fill="#3a332d"/>`,
+  hand: `<path d="M-12,24 v-30 a5,5 0 0 1 10,0 v18 M-2,6 v-24 a5,5 0 0 1 10,0 v24 M8,6 v-20 a5,5 0 0 1 10,0 v28 q0,18 -18,18 h-6 q-12,0 -18,-12 l-10,-18 a5,5 0 0 1 9,-5 l7,10"/>`,
+  belt: `<path d="M-22,-26 L14,22 M-24,22 L22,22"/><rect x="8" y="14" width="16" height="12" rx="2"/>`,
+  check: `<path d="M-22,2 L-6,18 L24,-16" stroke-width="7"/>`,
+  bulb: `<path d="M-14,10 a22,22 0 1 1 28,0 v10 h-28 Z"/><path d="M-10,28 h20"/>`,
+};
+// leader label: dot, line, label text
+function leader(id, text, anchor = 'middle') { return `<g id="${id}" opacity="0"><line id="${id}l" stroke="#3a332d" stroke-width="2.5"/><circle id="${id}d" r="7" fill="#3a332d"/><text id="${id}t" class="labd" text-anchor="${anchor}">${text}</text></g>`; }
+function setLeader(id, x0, y0, x1, y1, p, o, tx = 0, ty = -14) {
+  A(id + 'd', { cx: x0, cy: y0 }); A(id + 'l', { x1: x0, y1: y0, x2: f1(lerp(x0, x1, p)), y2: f1(lerp(y0, y1, p)) });
+  A(id + 't', { x: x1 + tx, y: y1 + ty }); $(id + 't').setAttribute('opacity', clamp((p - .6) / .4)); O(id, o); }
+function sparkle(id) { return `<g id="${id}" opacity="0">${[0, 1, 2, 3, 4, 5, 6, 7].map(k => `<line id="${id}_${k}" stroke="#D9772B" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`; }
+function setSparkle(id, x, y, p, r0 = 30, r1 = 70) { const g = $(id); if (p <= 0 || p >= 1) { g.style.display = 'none'; return; } g.style.display = ''; g.setAttribute('opacity', 1);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, ra = lerp(r0, r1, E.out(p)), rb = lerp(r0, r1, clamp(E.out(p) * 1.6 - .5));
+    A(id + '_' + k, { x1: f1(x + Math.cos(a) * rb), y1: f1(y + Math.sin(a) * rb), x2: f1(x + Math.cos(a) * ra), y2: f1(y + Math.sin(a) * ra), 'stroke-opacity': (1 - p).toFixed(2) }); } }
+function giftBox(id, s = 1) { // a wrapped box: belt-webbing ribbon, tiny buckle in the bow
+  return `<g id="${id}"><g transform="scale(${s})"><rect x="-90" y="-60" width="180" height="140" rx="10" fill="#FBF8F4" filter="url(#soft)"/>
+    <rect x="-90" y="-60" width="180" height="140" rx="10" fill="url(#paperG)"/><rect x="-16" y="-60" width="32" height="140" fill="#3a332d"/><rect x="-6" y="-60" width="12" height="140" fill="#4d4640"/>
+    <g id="${id}lid"><rect x="-100" y="-88" width="200" height="34" rx="8" fill="#F3EEE7" stroke="#e2dbd1" stroke-width="2"/><rect x="-16" y="-88" width="32" height="34" fill="#3a332d"/>
+     <path d="M0,-88 C-30,-130 -78,-118 -60,-96 C-50,-86 -24,-88 0,-88 Z" fill="#3a332d"/><path d="M0,-88 C30,-130 78,-118 60,-96 C50,-86 24,-88 0,-88 Z" fill="#3a332d"/>
+     <rect x="-12" y="-98" width="24" height="18" rx="4" fill="url(#metalG)"/></g></g></g>`; }
+function card(id, w, h, inner, r = 18) { return `<g id="${id}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="#FBF8F4" filter="url(#soft)"/>${inner}</g>`; }
+
+// ================= scenes =================
+const CELL = { A: [0, 0], B: [1, 0], C1: [1, 1], C2: [2, 1], D: [2, 2], E: [3, 2], E2: [3, 3], F: [4, 3], G: [4, 2], H: [5, 2], I1: [5, 3], I2: [6, 3], J1: [6, 2], J2: [7, 2] };
+const ORDER = ['A', 'B', 'C1', 'C2', 'D', 'E', 'E2', 'F', 'G', 'H', 'I1', 'I2', 'J1', 'J2'];
+const TRT = [[wt(23) - .55, .9], [wt(44) - .35, 1.1], [wt(62) - .25, .9], [wt(78) - .1, 1.5], [wt(111) - .35, .9], [wt(137) - .3, .9],
+  [wt(160) - .3, .9], [wt(168) - .35, .9], [wt(188) - .4, .9], [wt(204) - .3, .9], [wt(221) - .35, .9], [wt(237) - .3, .9], [wt(256) - .35, .9]];
+const K0 = wt(269) - .3, K1 = K0 + 2.0, K2 = 98.9;   // zoom out to the map, then back into the first scene (loop)
+const B_ = {};   // scene builders
+const D_ = {};   // scene draw functions (t is global time)
+
+// ---------- A: the planet, the gift every car needed ----------
+const NCAR = 12, ACOL = ['#8d857c', '#6E7F8E', '#b7aea3', '#5d5650', '#a39b92', '#7f8a83', '#c9c3bb', '#8a7b6b', '#6b645d', '#9aa5a8', '#b9a588', '#7d756d'];
+const AKIND = ['sedan', 'wagon', 'hump', 'suv', 'sedan60', 'sedan', 'wagon', 'suv', 'hump', 'sedan60', 'sedan', 'suv'];
+const PR = 560, PCY = 1420;
+B_.A = () => {
+  let cars = ''; for (let k = 0; k < NCAR; k++) cars += `<g id="aCar${k}"><g id="aCarS${k}">${car('ac' + k, AKIND[k], ACOL[k])}</g></g>`;
+  let lines = ''; for (let k = 0; k < NCAR; k++) lines += `<line id="aLn${k}" stroke="#7a7068" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>`;
+  let gifts = ''; for (let k = 0; k < NCAR; k++) gifts += giftBox('aG' + k, .22);
+  let spk = ''; for (let k = 0; k < NCAR; k++) spk += sparkle('aSp' + k);
+  let motes = ''; for (let k = 0; k < 14; k++) motes += `<circle id="aM${k}" r="${2 + rnd(k) * 3}" fill="#fff" opacity=".7"/>`;
+  return `<g id="aPlanetG"><circle cx="540" cy="${PCY}" r="${PR + 26}" fill="rgba(255,255,255,.35)"/><circle cx="540" cy="${PCY}" r="${PR}" fill="url(#planetG)" filter="url(#soft)"/>
+     <clipPath id="aPc"><circle cx="540" cy="${PCY}" r="${PR}"/></clipPath><g clip-path="url(#aPc)"><g id="aLand" opacity=".6">${[0, 1, 2, 3, 4, 5, 6].map(k => `<path d="M-90,-30 q60,-60 150,-24 q70,34 34,90 q-80,44 -150,10 q-64,-30 -34,-76 Z" fill="#cdbfad" transform="rotate(${k * 51} 0 0) translate(${(k % 2) * 60} ${-PR + 120 + (k % 3) * 70}) scale(${1 + (k % 3) * .3})"/>`).join('')}</g></g>
+     <circle cx="540" cy="${PCY}" r="${PR - 18}" fill="none" stroke="#bfb2a2" stroke-width="3" stroke-dasharray="2 14"/></g>
+    ${lines}${cars}${spk}${motes}
+    <ellipse id="aGlow" cx="540" cy="600" rx="260" ry="230" fill="url(#glowG)"/>
+    <g id="aBoxW">${giftBox('aBox', 1)}</g>
+    <g id="aTag" opacity="0"><line id="aTagS" x1="0" y1="0" x2="0" y2="60" stroke="#3a332d" stroke-width="2.5"/><g id="aTagC" transform="translate(0 60)">
+      <rect x="-62" y="0" width="124" height="74" rx="12" fill="#FBF8F4" filter="url(#soft)"/><circle cx="0" cy="12" r="6" fill="#CFC6BA"/>
+      <text id="aTagT" x="0" y="58" text-anchor="middle" font-size="40" font-weight="800" fill="#D9772B">$0</text></g></g>
+    <g id="aIcE">${icon('aIcE_', IC.engine, 'ENGINE.')}</g><g id="aIcS">${icon('aIcS_', IC.speed, 'SPEED.')}</g>
+    ${gifts}`; };
+function aCarPos(k, tA) { const ang = (-90 + k * 30 + tA * 6) % 360; const a = ang * Math.PI / 180; // 0 = top
+  return { ang, x: 540 + Math.sin(a) * PR, y: PCY - Math.cos(a) * PR }; }
+D_.A = (t) => {
+  const tA = t > 60 ? t - DUR : t;
+  // planet turns, cars orbit
+  $('aLand').setAttribute('transform', `translate(540 ${PCY}) rotate(${f1(tA * 3)})`);
+  const give0 = wt(11) - .05;
+  for (let k = 0; k < NCAR; k++) { const p = aCarPos(k, tA); X('aCar' + k, p.x, p.y, 1, p.ang);
+    const land = give0 + .12 * k + .75, bounce = pulse(tA, land, .35);
+    X('aCarS' + k, 0, -bounce * 14, .2 * (1 + bounce * .15)); spin('ac' + k, tA * 400);
+    // dashed lines box -> cars on "every car"
+    const vis = Math.abs(((p.ang + 540) % 360) - 180) < 62;
+    const lp = prog(tA, wt(4) + .05 * k, .4) * (1 - prog(tA, land - .1, .35));
+    const x0 = 540, y0 = 712, x1 = p.x, y1 = p.y - 22;
+    A('aLn' + k, { x1: x0, y1: y0, x2: f1(lerp(x0, x1, lp)), y2: f1(lerp(y0, y1, lp)), 'stroke-dashoffset': f1(-tA * 30) }); O('aLn' + k, vis && lp > 0 ? .8 : 0);
+    // gift copies fly from the box to each car
+    const gp = prog(tA, give0 + .12 * k, .75, 'io');
+    if (gp > 0 && gp < 1 && vis) { const gx = lerp(540, x1, gp), gy = lerp(590, y1 - 10, gp) - Math.sin(gp * Math.PI) * 160; X('aG' + k, gx, gy, 1 - .5 * gp, gp * 260, 1); } else O('aG' + k, 0);
+    setSparkle('aSp' + k, x1, y1 - 20, vis ? clamp((tA - land) / .5) : 0, 14, 44);
+  }
+  for (let k = 0; k < 14; k++) { const ph = (tA * .08 + rnd(k)) % 1; A('aM' + k, { cx: f1(120 + rnd(k + 5) * 840 + Math.sin(tA + k) * 12), cy: f1(1000 - ph * 600), opacity: (Math.sin(ph * Math.PI) * .7).toFixed(2) }); }
+  // the box: floats, glows, lid pops when it is given away
+  const bob = Math.sin(tA * 2.1) * 10, tilt = Math.sin(tA * 1.3) * 3;
+  const pop = prog(tA, give0 - .1, .35, 'back') * (1 - prog(tA, wt(16), .5, 'io'));
+  X('aBoxW', 540, 590 + bob, 1.3 + .06 * pulse(tA, wt(8), .45), tilt);
+  X('aBoxlid', 0, -pop * 46, 1, -pop * 18);
+  $('aGlow').setAttribute('opacity', (.55 + .25 * Math.sin(tA * 3) + .4 * pulse(tA, give0, .9)).toFixed(2));
+  // $0 tag swings in on "free"
+  const tg = prog(tA, wt(14) - .1, .5, 'back');
+  X('aTag', 680, 500 + bob - (1 - tg) * 90, 1, Math.sin(tA * 3.2) * 6 * tg + (1 - tg) * 30, clamp(tg * 2));
+  // not an engine, not a faster car
+  const ie = prog(tA, wt(16) - .1, .45, 'back'), is = prog(tA, wt(19) - .1, .45, 'back');
+  X('aIcE', 180 - (1 - ie) * 60, 610 + Math.sin(tA * 2) * 6, .6 + .4 * clamp(ie), (1 - clamp(ie)) * -20, clamp(ie * 2));
+  X('aIcS', 900 + (1 - is) * 60, 610 + Math.sin(tA * 2 + 1) * 6, .6 + .4 * clamp(is), (1 - clamp(is)) * 20, clamp(is * 2));
+  const xe = prog(tA, wt(18) + .1, .3, 'back'), xs = prog(tA, wt(21) + .1, .3, 'back');
+  X('aIcE_x', 0, 0, .4 + .6 * clamp(xe), 0, clamp(xe * 2)); X('aIcS_x', 0, 0, .4 + .6 * clamp(xs), 0, clamp(xs * 2));
+};
+
+// ---------- B: it's in your car right now ----------
+B_.B = () => {
+  let sky = ''; for (let k = 0; k < 14; k++) { const w = 60 + rnd(k) * 70, h = 120 + rnd(k + 9) * 220; sky += `<rect id="bSk${k}" y="${900 - h}" width="${w}" height="${h}" rx="4" fill="#DDD5CB"/>`; }
+  let dash = ''; for (let k = 0; k < 9; k++) dash += `<rect id="bDs${k}" y="1012" width="70" height="8" rx="4" fill="#cfc6ba"/>`;
+  let sl = ''; for (let k = 0; k < 8; k++) sl += `<line id="bSl${k}" stroke="#bfb3a5" stroke-width="4" stroke-linecap="round"/>`;
+  let rv = ''; for (let k = 0; k < 3; k++) rv += `<g id="bRv${k}">${car('brv' + k, ['sedan', 'suv', 'hump'][k], ['#a39b92', '#8d857c', '#b7aea3'][k])}</g>`;
+  let gifts = ''; for (let k = 0; k < 3; k++) gifts += giftBox('bG' + k, .26);
+  const inside = `<g id="bDrv"><rect x="-8" y="-150" width="58" height="60" rx="22" fill="#5d5650"/><circle cx="20" cy="-166" r="17" fill="#2a2420"/><rect x="-30" y="-176" width="14" height="70" rx="6" fill="#4a433d"/>
+     <circle id="bRing" cx="24" cy="-120" r="20" fill="none" stroke="#FBF8F4" stroke-width="4"/></g>`;
+  return `${sky}<rect x="0" y="900" width="1080" height="140" fill="url(#gndG)"/>${dash}${rv}${gifts}${sl}
+    <g id="bCar">${car('bc', 'wagon', '#6E7F8E', { inside })}</g>
+    <g id="bPin"><path d="M0,0 C-30,-34 -40,-50 -40,-70 A40,40 0 1 1 40,-70 C40,-50 30,-34 0,0 Z" fill="#FBF8F4" filter="url(#soft)"/><text x="0" y="-52" text-anchor="middle" font-size="50" font-weight="800" fill="#221d19">?</text></g>
+    <g id="bClock">${card('bClockC', 270, 150, `<circle cx="-70" cy="0" r="44" fill="none" stroke="#3a332d" stroke-width="4"/><line id="bHh" x1="-70" y1="0" x2="-70" y2="-24" stroke="#3a332d" stroke-width="6" stroke-linecap="round"/><line id="bHm" x1="-70" y1="0" x2="-70" y2="-36" stroke="#D9772B" stroke-width="4" stroke-linecap="round"/><circle cx="-70" cy="0" r="5" fill="#3a332d"/><text class="labd" x="10" y="8" text-anchor="start">TODAY.</text>`)}</g>
+    <g id="bBub"><circle cx="-60" cy="70" r="10" fill="#FBF8F4" filter="url(#soft2)"/><circle cx="-34" cy="40" r="16" fill="#FBF8F4" filter="url(#soft2)"/><ellipse cx="30" cy="-20" rx="80" ry="62" fill="#FBF8F4" filter="url(#soft)"/><text x="30" y="2" text-anchor="middle" font-size="64" font-weight="800" fill="#221d19">?</text></g>`; };
+D_.B = (t) => {
+  for (let k = 0; k < 14; k++) $('bSk' + k).setAttribute('x', f1(((k * 110 - t * 40) % 1540 + 1540) % 1540 - 230));
+  for (let k = 0; k < 9; k++) $('bDs' + k).setAttribute('x', f1(((k * 170 - t * 900) % 1530 + 1530) % 1530 - 220));
+  const cx = 470 + Math.sin(t * .9) * 10, gy = 1000, bob = Math.sin(t * 9) * 1.5, s = 1.08;
+  X('bCar', cx, gy + bob, s); spin('bc', t * 520);
+  for (let k = 0; k < 8; k++) { const ph = (t * 1.4 + rnd(k)) % 1, y = 820 + k * 22, x = cx - 360 - ph * 300, ln = 50 + rnd(k + 3) * 80;
+    A('bSl' + k, { x1: f1(x), y1: y, x2: f1(x + ln), y2: y, opacity: (Math.sin(ph * Math.PI) * .8).toFixed(2) }); }
+  // "?" pin above the cabin, glow ring at the driver's chest (the thing is there, still hidden)
+  const pin = prog(t, wt(26) - .15, .45, 'back'), pinOut = prog(t, wt(33), .4, 'in');
+  X('bPin', cx + 22 * s, gy - 230 * s - Math.sin(t * 4) * 8 - pinOut * 220, .5 + .5 * clamp(pin), Math.sin(t * 3) * 4, clamp(pin * 2) * (1 - pinOut));
+  const rr = (t * 1.2) % 1; A('bRing', { r: f1(14 + rr * 26), 'stroke-opacity': ((1 - rr) * clamp((t - wt(27)) * 3)).toFixed(2) });
+  // TODAY clock
+  const ck = prog(t, wt(29) - .1, .45, 'back'), ckOut = prog(t, wt(33) - .1, .45, 'in');
+  X('bClock', 210 - ckOut * 300, 500 - ckOut * 60, .6 + .4 * clamp(ck), (1 - clamp(ck)) * -12 - ckOut * 20, clamp(ck * 2));
+  const spinH = prog(t, wt(29), 1.2, 'out') * 360 * 2 + 247;
+  rot('bHm', spinH * 12, -70, 0); rot('bHh', spinH, -70, 0);
+  // rivals drive in on the far lane, each gets a gift from your car
+  for (let k = 0; k < 3; k++) { const ent = prog(t, wt(35) - .2 + k * .25, 1.0, 'out');
+    const x = lerp(-260, 220 + k * 300, ent) + Math.sin(t * 1.1 + k) * 8; X('bRv' + k, x, 742 + Math.sin(t * 8 + k) * 1, .42 * (ent > 0 ? 1 : 0), 0, ent > 0 ? 1 : 0); spin('brv' + k, t * 480);
+    const gp = prog(t, wt(40) - .1 + k * .14, .7, 'io');
+    if (gp > 0 && gp < 1) X('bG' + k, lerp(cx, x, gp), lerp(gy - 215 * s, 742 - 90, gp) - Math.sin(gp * Math.PI) * 140, 1, gp * 200, 1); else O('bG' + k, 0); }
+  const bb = prog(t, wt(42) - .1, .45, 'back');
+  X('bBub', 900, 520 + Math.sin(t * 2.2) * 6, .5 + .5 * clamp(bb), 0, clamp(bb * 2));
+};
+
+// ---------- C1: 1958, Volvo hires its first safety engineer ----------
+B_.C1 = () => {
+  let win = ''; for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) win += `<rect id="c1W${r}_${c}" x="${118 + c * 76}" y="${640 + r * 86}" width="50" height="56" rx="4" fill="#cfc4b6"/>`;
+  let smoke = ''; for (let k = 0; k < 7; k++) smoke += `<circle id="c1Sm${k}" r="20" fill="#d8d0c6"/>`;
+  return `${smoke}<rect x="480" y="470" width="40" height="120" fill="#b3a898"/>
+    <path d="M90,600 L90,560 L190,500 L190,560 L290,500 L290,560 L390,500 L390,560 L490,500 L490,560 L590,500 L590,1000 L90,1000 Z" fill="#c9bfb2" filter="url(#soft)"/>
+    <path d="M90,600 L590,600" stroke="#b3a898" stroke-width="6"/>${win}
+    <rect x="300" y="880" width="100" height="120" fill="#5d5650"/><g id="c1Door"><rect x="300" y="880" width="100" height="120" fill="#8d857c"/><circle cx="384" cy="944" r="5" fill="#3a332d"/></g>
+    <rect x="0" y="1000" width="1080" height="70" fill="url(#gndG)"/>
+    <g id="c1Car">${car('c1c', 'hump', '#8C7B6B')}</g>
+    <g id="c1Bo">${fig('c1F', '#7d756d', '#6b645d', '#3a332d', HAT)}</g>
+    <g id="c1Badge">${card('c1BadgeC', 330, 176, `<rect x="-148" y="-70" width="100" height="120" rx="10" fill="#E8E2DA"/><circle cx="-98" cy="-34" r="22" fill="#8d857c"/><rect x="-128" y="-6" width="60" height="44" rx="20" fill="#8d857c"/>
+       <text class="lab" x="-30" y="-44">SAFETY ENGINEER</text><text id="c1No" x="-30" y="6" font-size="44" font-weight="800" fill="#D9772B">No. 1</text>
+       <text id="c1Name" x="-30" y="50" font-size="24" font-weight="700" letter-spacing=".08em" fill="#221d19"></text>`)}</g>
+    <g id="c1Bub"><circle cx="-70" cy="80" r="10" fill="#FBF8F4" filter="url(#soft2)"/><circle cx="-40" cy="46" r="16" fill="#FBF8F4" filter="url(#soft2)"/><ellipse cx="40" cy="-30" rx="120" ry="80" fill="#FBF8F4" filter="url(#soft)"/>
+      <g id="c1BJ" transform="translate(40 -30) scale(.28)">${jet('c1j')}</g></g>`; };
+D_.C1 = (t) => {
+  for (let k = 0; k < 7; k++) { const ph = (t * .25 + k / 7) % 1; A('c1Sm' + k, { cx: f1(500 + Math.sin(ph * 6 + k) * 30 + ph * 80), cy: f1(470 - ph * 300), r: f1(18 + ph * 40), opacity: (Math.sin(ph * Math.PI) * .7).toFixed(2) }); }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) { const fl = rnd(r * 7 + c) > .55 ? .5 + .5 * Math.sin(t * (2 + rnd(c + r)) + c) : 0; $('c1W' + r + '_' + c).setAttribute('fill', fl > .5 ? '#efe6d6' : '#cfc4b6'); }
+  X('c1Car', 935 + Math.sin(t * 7) * .8, 1000, .42); spin('c1c', 0);
+  // door opens on "hires"
+  const dr = prog(t, wt(55) - .2, .6, 'io'); X('c1Door', 300, 880, 1, 0, 1, 1); $('c1Door').setAttribute('transform', `translate(300 0) scale(${f1(1 - .75 * dr)} 1) translate(-300 0)`);
+  // Bohlin walks in from the right
+  const wk = prog(t, wt(54) - .4, 2.2, 'out'); const bx = lerp(1180, 690, wk);
+  X('c1Bo', bx, 1000, 1.05); walk('c1F', t, wk < .98 ? 1 : 0, 0, wt(62) < t ? 0 : 0);
+  rot('c1Fh', Math.sin(t * 1.5) * 4, 60, 40);
+  // badge pops above him: SAFETY ENGINEER No. 1, name typed
+  const bg = prog(t, wt(57) - .1, .5, 'back'), bgOut = prog(t, wt(62) - .15, .4, 'in');
+  X('c1Badge', 790 + bgOut * 360, 560 - (1 - clamp(bg)) * 40 - bgOut * 40, .6 + .4 * clamp(bg), (1 - clamp(bg)) * 10 + bgOut * 25, clamp(bg * 2));
+  const name = 'NILS BOHLIN', nc = Math.floor(clamp((t - wt(60) + .05) / .55) * name.length); $('c1Name').textContent = name.slice(0, nc);
+  // thought bubble: his old job
+  const tb = prog(t, wt(62) - .05, .5, 'back');
+  X('c1Bub', 860 + Math.sin(t * 2) * 5, 610, .4 + .6 * clamp(tb), 0, clamp(tb * 2));
+  X('c1BJ', 40 + Math.sin(t * 3) * 14, -30 + Math.sin(t * 5) * 4, .28, -4);
+};
+
+// ---------- C2: ejection seats for fighter jets ----------
+function jet(id) { // generic 1950s swept-wing jet, side view, faces right, centre at 0,0
+  return `<g id="${id}"><path d="M-300,6 Q-310,-6 -290,-14 L-60,-30 Q40,-40 170,-26 Q250,-16 300,2 Q250,20 160,26 L-280,22 Q-306,18 -300,6 Z" fill="${vgrad(id + 'p', '#9aa0a3', .25)}"/>
+   <path d="M-250,-14 L-300,-110 L-262,-110 L-176,-22 Z" fill="#8a9093"/><path d="M-120,10 L-230,70 L-180,72 L-20,16 Z" fill="#7f8588"/><path d="M-70,0 L-200,60 L-150,62 L20,8 Z" fill="#8a9093"/>
+   <ellipse cx="300" cy="2" rx="14" ry="10" fill="#3a332d"/><path d="M-300,2 L-330,0 L-300,10 Z" fill="#5d5650"/>
+   <g id="${id}can"><path d="M60,-30 Q100,-64 160,-36 Z" fill="rgba(120,150,165,.85)" stroke="#5d5650" stroke-width="3"/></g>
+   <g id="${id}pil"><circle cx="110" cy="-40" r="12" fill="#2a2420"/></g></g>`; }
+function seat(id) { // ejection seat with pilot, origin at seat centre
+  return `<g id="${id}"><rect x="-26" y="-50" width="16" height="78" rx="5" fill="#5d5650"/><rect x="-24" y="14" width="56" height="14" rx="5" fill="#5d5650"/>
+   <rect x="-14" y="-34" width="34" height="50" rx="14" fill="#8d857c"/><circle cx="2" cy="-48" r="15" fill="#2a2420"/><path d="M14,20 L40,24 L44,48" stroke="#2a2420" stroke-width="10" fill="none" stroke-linecap="round"/></g>`; }
+function chute(id) { return `<g id="${id}"><path d="M-90,-120 Q0,-210 90,-120 Q60,-132 30,-120 Q0,-134 -30,-120 Q-60,-132 -90,-120 Z" fill="#FBF8F4" stroke="#cfc6ba" stroke-width="3" filter="url(#soft2)"/>
+   <path d="M-90,-120 L0,-10 M-30,-120 L0,-10 M30,-120 L0,-10 M90,-120 L0,-10" stroke="#7a7068" stroke-width="2"/></g>`; }
+B_.C2 = () => {
+  let cl = ''; for (let k = 0; k < 7; k++) cl += `<g id="c2Cl${k}"><ellipse rx="${90 + rnd(k) * 60}" ry="${26 + rnd(k + 2) * 12}" fill="#F4F0EA"/><ellipse cx="30" cy="-18" rx="${50 + rnd(k + 4) * 30}" ry="${24}" fill="#F4F0EA"/></g>`;
+  let jets = ''; for (let k = 0; k < 3; k++) jets += `<g id="c2J${k}">${jet('c2j' + k)}</g><path id="c2Tr${k}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/>`;
+  let seats = ''; for (let k = 0; k < 3; k++) seats += `<path id="c2Sm${k}" fill="none" stroke="#d8d0c6" stroke-width="14" stroke-linecap="round"/><g id="c2Ch${k}">${chute('c2ch' + k)}</g><g id="c2S${k}">${seat('c2s' + k)}</g>`;
+  let canopies = ''; for (let k = 0; k < 3; k++) canopies += `<path id="c2Cn${k}" d="M-50,6 Q-10,-28 50,0 Z" fill="rgba(120,150,165,.85)" stroke="#5d5650" stroke-width="3"/>`;
+  return `${cl}${jets}${canopies}${seats}`; };
+const C2J = [ // jet passes: [t start, y, speed px/s, eject time]
+  () => [wt(65) - 1.6, 900, 520, wt(65) - .02], () => [wt(73) - 1.5, 760, 760, wt(74) - .05], () => [wt(74) - 1.3, 1010, 860, wt(75) + .05]];
+function c2State(k, t) { const [t0, y, v, te] = C2J[k](); const x = -420 + (t - t0) * v; return { x, y, te, xe: -420 + (te - t0) * v }; }
+D_.C2 = (t) => {
+  for (let k = 0; k < 7; k++) X('c2Cl' + k, ((rnd(k) * 1400 - t * (30 + rnd(k + 1) * 40)) % 1500 + 1500) % 1500 - 200, 560 + rnd(k + 3) * 560, .8 + rnd(k + 6) * .5);
+  for (let k = 0; k < 3; k++) {
+    const s = c2State(k, t), sc = k === 0 ? 1 : .62, on = t > C2J[k]()[0] - .1 && s.x < 1500;
+    X('c2J' + k, s.x, s.y + Math.sin(t * 3 + k) * 4, sc, -2, on ? 1 : 0);
+    $('c2j' + k + 'can').setAttribute('opacity', t < s.te ? 1 : 0); $('c2j' + k + 'pil').setAttribute('opacity', t < s.te ? 1 : 0);
+    A('c2Tr' + k, { d: `M${f1(s.x - 300 * sc)},${f1(s.y)} L${f1(s.x - 300 * sc - 260)},${f1(s.y + 4)}`, opacity: on ? .6 : 0 });
+    // canopy flies off, seat shoots up, chute opens and drifts down
+    const ce = clamp((t - s.te) / 1.4);
+    if (t > s.te) X('c2Cn' + k, s.xe + 130 * sc - ce * 260, s.y - 40 * sc - Math.sin(ce * 2.6) * 150 + ce * ce * 300, sc, -ce * 400, 1 - prog(t, s.te + 1.0, .4)); else O('c2Cn' + k, 0);
+    const up = prog(t, s.te, .55, 'out'); let sx = s.xe + 110 * sc + (t - s.te) * 40, sy = s.y - 40 * sc - up * 230 * sc;
+    const fall = Math.max(0, t - s.te - .55);
+    if (k === 0) { // the big one drifts down into the next scene (camera follows), and lands in the car
+      const land = prog(t, TRT[3][0], 2.3, 'io');
+      sx = lerp(sx + fall * 14, 388, land); sy = lerp(sy + fall * 26, 1350 + 862 - 13, land);
+    } else sy += fall * 26;
+    const chP = prog(t, s.te + .45, .4, 'back'), landed = k === 0 ? prog(t, TRT[3][0] + 2.1, .5, 'in') : 0;
+    X('c2S' + k, sx, sy + Math.sin(t * 2 + k) * 3, sc * (k === 0 ? 1.15 : 1), Math.sin(t * 2 + k) * 4 * chP, t > s.te ? 1 - landed : 0);
+    X('c2Ch' + k, sx + landed * -140, sy - 30 * sc - landed * 160, sc * (k === 0 ? .85 : .8) * (.2 + .8 * clamp(chP)), Math.sin(t * 2 + k) * 4 - landed * 40, clamp(chP * 2) * (1 - landed));
+    A('c2Sm' + k, { d: `M${f1(s.xe + 110 * sc)},${f1(s.y - 40 * sc)} Q${f1(sx - 10)},${f1((s.y + sy) / 2)} ${f1(sx)},${f1(sy + 20)}`, opacity: t > s.te ? (.8 * (1 - prog(t, s.te + .6, .9))).toFixed(2) : 0 });
+  }
+};
+
+// ---------- D: back then, one strap over your stomach; the crash ----------
+function seatedSide(id) { // driver, side view facing right; hip at (0,0)
+  return `<g id="${id}"><rect x="-46" y="-120" width="20" height="132" rx="9" fill="#5b534c"/><rect x="-44" y="-6" width="90" height="18" rx="8" fill="#5b534c"/>
+    <path d="M4,-4 L74,-6 L82,52" stroke="#2a2420" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="${id}up"><rect x="-22" y="-96" width="44" height="104" rx="20" fill="#8d857c"/><circle cx="6" cy="-122" r="22" fill="#2a2420"/>
+      <path d="M8,-80 L44,-52 L76,-60" stroke="#7d756d" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; }
+B_.D = () => {
+  const inside = `<g transform="translate(-20 -62) scale(.74)">${seatedSide('dDr')}</g>`;
+  let deb = ''; for (let k = 0; k < 12; k++) deb += `<rect id="dDb${k}" width="${8 + rnd(k) * 10}" height="${6 + rnd(k + 2) * 8}" fill="${k % 3 ? '#8C7B6B' : '#7a7068'}"/>`;
+  let dust = ''; for (let k = 0; k < 8; k++) dust += `<circle id="dDu${k}" r="20" fill="#d8d0c6"/>`;
+  let ex = ''; for (let k = 0; k < 4; k++) ex += `<circle id="dEx${k}" r="10" fill="#cfc6ba"/>`;
+  return `<rect x="0" y="960" width="1080" height="110" fill="url(#gndG)"/>
+    <g id="dWall"><rect x="930" y="660" width="120" height="300" rx="6" fill="#b9afa2" filter="url(#soft)"/>${[0, 1, 2, 3, 4].map(k => `<path d="M930,${690 + k * 56} L1050,${670 + k * 56}" stroke="#a39b92" stroke-width="10"/>`).join('')}</g>
+    ${ex}${dust}<g id="dCar">${car('dc', 'hump', '#8C7B6B', { inside })}
+      <g id="dBelt"><path d="M-58,-100 L-6,-112" stroke="#34302c" stroke-width="10" stroke-linecap="round"/><g transform="translate(-4 -112) rotate(-14)">${buckle('dBk', .45)}</g></g></g>
+    ${deb}
+    <g id="dCrash" opacity="0">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<line id="dCr${k}" stroke="#221d19" stroke-width="6" stroke-linecap="round"/>`).join('')}</g>
+    <g id="dHurt" opacity="0">${[0, 1, 2, 3, 4, 5].map(k => `<line id="dHu${k}" stroke="#D9772B" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>
+    ${leader('dL1', 'ONE STRAP.')}${leader('dL2', 'BUCKLE.')}
+    <g id="dWarn"><circle r="58" fill="#FBF8F4" filter="url(#soft)"/><path d="M0,-34 L34,26 L-34,26 Z" fill="none" stroke="#221d19" stroke-width="6" stroke-linejoin="round"/><path d="M0,-12 L0,8" stroke="#221d19" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="17" r="3.5" fill="#221d19"/></g>
+    <g id="dIn">${[0, 1].map(k => `<path id="dIn${k}" d="M0,-16 L22,0 L0,16" fill="none" stroke="#3a332d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>`; };
+D_.D = (t) => {
+  const s = 1.42, tc = wt(104) - .02;            // impact time
+  const go = prog(t, wt(102) - .3, tc - wt(102) + .3, 'in');
+  let cx = lerp(380, 520, go); const shake = t > tc ? Math.sin((t - tc) * 60) * 6 * Math.exp(-(t - tc) * 6) : Math.sin(t * 7) * .8;
+  const squash = t > tc ? 1 - .035 * Math.exp(-(t - tc) * 5) : 1;
+  X('dCar', cx + shake, 960, s * squash, 0, 1, s); spin('dc', t < tc ? go * 900 : 900);
+  // the driver drops in (from the parachute) then sits; on impact he pitches forward over the strap
+  const pitch = t > tc ? 46 * E.out(clamp((t - tc) / .35)) * (1 - .35 * prog(t, tc + .6, 1.2, 'io')) : 0;
+  rot('dDrup', pitch, 0, 0);
+  const drop = prog(t, TRT[3][0] + 2.1, .35, 'out'); $('dDr').setAttribute('opacity', drop.toFixed(2));
+  $('dBelt').setAttribute('opacity', drop.toFixed(2));
+  // "keep drivers in": arrows pointing inward around him
+  const inP = prog(t, wt(83) - .05, .45, 'back') * (1 - prog(t, wt(85), .4, 'in'));
+  const [hx, hy] = [cx - 20 * s, 960 - 130 * s];
+  X('dIn0', hx - 150 + 20 * Math.sin(t * 8), hy, clamp(inP) * 1.6, 0, clamp(inP)); X('dIn1', hx + 150 - 20 * Math.sin(t * 8), hy, clamp(inP) * 1.6, 180, clamp(inP));
+  // labels: one strap / buckle
+  const l1 = prog(t, wt(90) - .05, .45, 'io'), l2 = prog(t, wt(96) - .05, .45, 'io'), lOut = prog(t, wt(102) - .2, .35, 'in');
+  setLeader('dL1', cx - 36 * s, 960 - 103 * s, 230, 560 - lOut * 40, l1, clamp(l1 * 3) * (1 - lOut));
+  setLeader('dL2', cx - 4 * s, 960 - 112 * s, 700, 560 - lOut * 40, l2, clamp(l2 * 3) * (1 - lOut));
+  // exhaust puffs before the crash, dust and debris after
+  for (let k = 0; k < 4; k++) { const ph = (t * 1.3 + k / 4) % 1; A('dEx' + k, { cx: f1(cx - 300 * s - ph * 80), cy: f1(940 - ph * 30), r: f1(8 + ph * 18), opacity: t < tc ? (Math.sin(ph * Math.PI) * .6).toFixed(2) : 0 }); }
+  const cp = clamp((t - tc) / .5);
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k / 9 - .5) * 2.6, r0 = 40 + cp * 60, r1 = 80 + cp * 120, x0 = 920, y0 = 860;
+    A('dCr' + k, { x1: f1(x0 - Math.abs(Math.cos(a)) * r0), y1: f1(y0 + Math.sin(a) * r0 * .9), x2: f1(x0 - Math.abs(Math.cos(a)) * r1), y2: f1(y0 + Math.sin(a) * r1 * .9) }); }
+  O('dCrash', t > tc && cp < 1 ? 1 - cp : 0);
+  for (let k = 0; k < 12; k++) { const tt = t - tc; if (tt < 0 || tt > 2.2) { O('dDb' + k, 0); continue; }
+    const vx = -120 - rnd(k) * 260, vy = -300 - rnd(k + 4) * 380; const y = Math.min(950, 860 + vy * tt + 700 * tt * tt);
+    X('dDb' + k, 920 + vx * tt, y, 1, tt * 400 * (rnd(k + 1) - .5), 1 - prog(t, tc + 1.6, .6)); }
+  for (let k = 0; k < 8; k++) { const tt = t - tc - .05; if (tt < 0) { O('dDu' + k, 0); continue; }
+    A('dDu' + k, { cx: f1(900 - rnd(k) * 260 - tt * 40), cy: f1(940 - tt * 30 - rnd(k + 2) * 40), r: f1(20 + tt * 30 + rnd(k) * 20), opacity: (.6 * Math.exp(-tt * .9)).toFixed(2) }); $('dDu' + k).style.display = ''; }
+  // the strap itself hurts: burst at the stomach
+  const hp = clamp((t - tc) / .6);
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + .3, r0 = 20 + hp * 20, r1 = 34 + hp * 50, bx = cx - 4 * s, by = 960 - 112 * s;
+    A('dHu' + k, { x1: f1(bx + Math.cos(a) * r0), y1: f1(by + Math.sin(a) * r0), x2: f1(bx + Math.cos(a) * r1), y2: f1(by + Math.sin(a) * r1) }); }
+  O('dHurt', t > tc && hp < 1 ? 1 - hp * hp : 0);
+  const wn = prog(t, wt(109) - .15, .45, 'back');
+  X('dWarn', cx - 20, 560 + Math.sin(t * 3) * 6, .5 + .5 * clamp(wn), pulse(t, wt(109) + .2, .4) * 10, clamp(wn * 2));
+};
+
+// ---------- E: Bohlin moves the buckle; three points, a V shape (front view) ----------
+const EU = [688, 560], EK = [424, 900], EH = [664, 906];  // shoulder anchor, buckle (inboard hip), outboard hip
+B_.E = () => `<g transform="translate(0 50)">
+  <rect x="388" y="500" width="304" height="500" rx="60" fill="url(#seatG)" filter="url(#soft)"/><rect x="388" y="500" width="304" height="500" rx="60" fill="none" stroke="#3a332d" stroke-width="3" opacity=".5"/><rect x="466" y="424" width="148" height="88" rx="30" fill="url(#seatG)"/>
+  <rect x="690" y="500" width="40" height="70" rx="12" fill="#3a332d"/><rect x="398" y="890" width="30" height="80" rx="10" fill="#3a332d"/>
+  <g id="eBody"><path d="M440,590 Q440,560 480,556 L600,556 Q640,560 640,590 L630,820 Q628,860 600,866 L480,866 Q452,860 450,820 Z" fill="#c9c1b6"/><path d="M540,566 L540,860" stroke="#b3aa9e" stroke-width="3"/><path d="M500,560 L540,610 L580,560" fill="none" stroke="#b3aa9e" stroke-width="4"/>
+    <rect x="452" y="852" width="80" height="150" rx="34" fill="#7d756d"/><rect x="548" y="852" width="80" height="150" rx="34" fill="#7d756d"/>
+    <rect x="456" y="990" width="72" height="70" rx="26" fill="#6b645d"/><rect x="552" y="990" width="72" height="70" rx="26" fill="#6b645d"/><ellipse cx="492" cy="1060" rx="44" ry="18" fill="#2a2420"/><ellipse cx="588" cy="1060" rx="44" ry="18" fill="#2a2420"/>
+    <path d="M448,600 Q418,700 446,840" stroke="#b3aa9e" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M632,600 Q662,700 634,840" stroke="#b3aa9e" stroke-width="30" fill="none" stroke-linecap="round"/><circle cx="448" cy="852" r="17" fill="#2a2420"/><circle cx="632" cy="852" r="17" fill="#2a2420"/>
+    <rect x="522" y="510" width="36" height="50" rx="10" fill="#3a332d"/><circle cx="540" cy="482" r="48" fill="#2a2420"/></g>
+  <g id="eOld">${strap('eOS', 'M452,770 L628,770', 30)}</g>
+  ${strap('eLap', '', 34)}${strap('eDia', '', 34)}
+  <path id="eV" fill="none" stroke="#FBF8F4" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round" opacity="0"/>
+  <g id="eBk">${buckle('eBkI', 1.15)}</g>
+  <path id="eArr" fill="none" stroke="#3a332d" stroke-width="4" stroke-dasharray="10 8"/><path id="eArrH" fill="#3a332d"/>
+  ${[0, 1, 2].map(k => `<g id="eN${k}"><circle r="30" fill="#FBF8F4" filter="url(#soft2)"/><text y="12" text-anchor="middle" font-size="34" font-weight="800" fill="#D9772B">${k + 1}</text></g>`).join('')}
+  ${[0, 1, 2].map(k => `<circle id="eAn${k}" r="12" fill="#221d19"/>`).join('')}
+  <circle id="eClick" fill="none" stroke="#D9772B" stroke-width="5"/>
+  ${leader('eHip', 'HIP.', 'end')}
+  <g id="eHand">${icon('eHand_', IC.hand, 'ONE HAND.')}</g></g>`;
+const eLapD = p => `M${f1(lerp(EH[0], EK[0], 0))},${EH[1]} L${f1(EK[0])},${EK[1]}`;
+D_.E = (t) => {
+  const breathe = Math.sin(t * 2.2) * 3;
+  X('eBody', 0, breathe * .5, 1);
+  // the old buckle on the stomach slides down beside the hip
+  const mv = prog(t, wt(112) - .1, 1.6, 'io');
+  const bx = lerp(540, EK[0], mv), by = lerp(770, EK[1], mv) - Math.sin(mv * Math.PI) * 30;
+  X('eBk', bx, by + breathe * .3, 1, lerp(0, -20, mv));
+  strapD('eOS', `M${f1(lerp(452, EH[0], mv))},${f1(lerp(770, EH[1], mv))} L${f1(bx)},${f1(by)}`);
+  O('eOld', 1 - prog(t, wt(119), .3));
+  const ar = prog(t, wt(112) - .3, .5) * (1 - prog(t, wt(118) + .2, .4));
+  $('eArr').setAttribute('d', `M560,790 Q470,800 ${f1(EK[0] + 30)},${f1(EK[1] - 50)}`); O('eArr', ar); $('eArr').setAttribute('stroke-dashoffset', f1(-t * 40));
+  const ang = Math.atan2(EK[1] - 50 - 800, EK[0] + 30 - 470); const hx = EK[0] + 30, hy = EK[1] - 50;
+  $('eArrH').setAttribute('d', `M${f1(hx + Math.cos(ang) * 14)},${f1(hy + Math.sin(ang) * 14)} L${f1(hx - Math.cos(ang) * 8 - Math.sin(ang) * 10)},${f1(hy - Math.sin(ang) * 8 + Math.cos(ang) * 10)} L${f1(hx - Math.cos(ang) * 8 + Math.sin(ang) * 10)},${f1(hy - Math.sin(ang) * 8 - Math.cos(ang) * 10)} Z`); O('eArrH', ar);
+  const hp = prog(t, wt(116) - .1, .45, 'io') * (1 - prog(t, wt(119) + .1, .35, 'in'));
+  setLeader('eHip', EK[0], EK[1], 300, 760, hp, clamp(hp * 3), 0, -16);
+  // lap strap across the hips, then the diagonal across the chest (pulled from the shoulder to the buckle)
+  const lap = prog(t, wt(120) - .1, .8, 'io'); strapD('eLap', `M${EH[0]},${EH[1]} L${EK[0]},${EK[1]}`); strapDraw('eLap', 245, lap);
+  const dia = prog(t, wt(124) - .1, 1.0, 'io'); strapD('eDia', `M${EU[0]},${EU[1]} Q600,660 ${EK[0]},${EK[1]}`); strapDraw('eDia', 450, dia);
+  // three points
+  const P = [EU, EH, EK], NP = [[EU[0] + 62, EU[1] - 30], [EH[0] + 68, EH[1] + 4], [EK[0] - 68, EK[1] + 4]];
+  for (let k = 0; k < 3; k++) { const pp = prog(t, wt(128) - .1 + k * .14, .4, 'back');
+    X('eAn' + k, P[k][0], P[k][1], clamp(pp) * (1 + .2 * pulse(t, wt(128) + k * .14, .4)), 0, clamp(pp * 2));
+    X('eN' + k, NP[k][0], NP[k][1] + Math.sin(t * 2.5 + k) * 4, .5 + .5 * clamp(pp), 0, clamp(pp * 2)); }
+  // the V: dashed light trace along both straps
+  const vp = prog(t, wt(131) - .15, .7, 'io');
+  $('eV').setAttribute('d', `M${EU[0] - 4},${EU[1] - 4} Q600,660 ${EK[0]},${EK[1]} L${EH[0]},${EH[1]}`);
+  $('eV').setAttribute('stroke-dashoffset', f1(-t * 50)); O('eV', vp * (.7 + .3 * Math.sin(t * 6)));
+  // one hand: icon + click at the buckle
+  const hd = prog(t, wt(134) - .1, .45, 'back');
+  X('eHand', 860, 760 + Math.sin(t * 2) * 5, .5 + .5 * clamp(hd), 0, clamp(hd * 2));
+  const ck = clamp((t - wt(136)) / .6); A('eClick', { cx: bx, cy: by, r: f1(20 + ck * 60), 'stroke-opacity': (ck > 0 && ck < 1 ? 1 - ck : 0).toFixed(2) });
+};
+
+// ---------- E2: the tip: low on your hips, not on your stomach (side view) ----------
+B_.E2 = () => `
+  <rect x="300" y="520" width="60" height="420" rx="26" fill="url(#seatG)" filter="url(#soft)"/><rect x="304" y="450" width="70" height="90" rx="24" fill="url(#seatG)"/>
+  <rect x="320" y="900" width="320" height="56" rx="24" fill="url(#seatG)"/><rect x="450" y="956" width="30" height="110" fill="#5d5650"/>
+  <g id="e2Fig"><path d="M420,880 L640,880 L660,1050" stroke="#7d756d" stroke-width="54" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="684" cy="1068" rx="44" ry="16" fill="#2a2420"/>
+    <rect x="370" y="610" width="112" height="290" rx="50" fill="#c9c1b6"/><circle cx="430" cy="555" r="54" fill="#2a2420"/>
+    <path d="M440,660 L530,790 L620,760" stroke="#b3aa9e" stroke-width="32" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="626" cy="758" r="18" fill="#2a2420"/></g>
+  <ellipse id="e2Pel" cx="436" cy="872" rx="78" ry="44" fill="none" stroke="#FBF8F4" stroke-width="6" stroke-dasharray="12 9"/>
+  <g id="e2Ghost"><path d="M352,770 L498,790" stroke="#34302c" stroke-width="34" stroke-linecap="round" opacity=".35" stroke-dasharray="14 10"/></g>
+  ${strap('e2S', '', 36)}
+  ${card('e2Tip', 250, 120, `<g transform="translate(-74 0)" fill="none" stroke="#3a332d" stroke-width="4" stroke-linecap="round">${IC.bulb}</g><text class="labd" x="30" y="9" text-anchor="middle">TIP.</text>
+     <g id="e2Fx" opacity="0"><rect x="-108" y="-38" width="216" height="76" rx="10" fill="none" stroke="#D9772B" stroke-width="5" transform="rotate(-8)"/><text x="0" y="14" text-anchor="middle" font-size="38" font-weight="800" letter-spacing=".12em" fill="#D9772B" transform="rotate(-8)">FIXED</text></g>`)}
+  <g id="e2Ok">${icon('e2Ok_', IC.check, '')}</g>
+  ${leader('e2L1', 'HIPS.', 'start')}${leader('e2L2', 'STOMACH.', 'start')}
+  <g id="e2No"><circle r="40" fill="#FBF8F4" filter="url(#soft2)"/><path d="M-16,-16 L16,16 M16,-16 L-16,16" stroke="#221d19" stroke-width="8" stroke-linecap="round"/></g>`;
+D_.E2 = (t) => {
+  const b = Math.sin(t * 2.2) * 2; X('e2Fig', 0, b, 1);
+  // tip card swings in
+  const tp = prog(t, wt(137) - .1, .55, 'back');
+  X('e2Tip', 230 + Math.sin(t * 2) * 4, 470 - (1 - clamp(tp)) * 80, .6 + .4 * clamp(tp), Math.sin(t * 2.6) * 3 + (1 - clamp(tp)) * -20, clamp(tp * 2));
+  // the lap strap: starts high (stomach), slides down low (hips)
+  const dn = prog(t, wt(145) - .2, .9, 'io');
+  const y0 = lerp(770, 868, dn), y1 = lerp(790, 880, dn);
+  strapD('e2S', `M${f1(352)},${f1(y0 + b)} L${f1(510)},${f1(y1 + b)}`); strapDraw('e2S', 200, prog(t, wt(142) - .1, .5, 'io'));
+  // hips glow + check
+  const hp = prog(t, wt(148) - .1, .5, 'io');
+  O('e2Pel', hp * (.6 + .4 * Math.sin(t * 6))); $('e2Pel').setAttribute('stroke-dashoffset', f1(-t * 30));
+  setLeader('e2L1', 520, 876 + b, 700, 940, hp, clamp(hp * 3), 16, 6);
+  const ok = prog(t, wt(149) - .05, .45, 'back'); X('e2Ok', 930, 860 + Math.sin(t * 2) * 4, .55 * clamp(ok), 0, clamp(ok * 2));
+  // ghost strap on the stomach + X
+  const gs = prog(t, wt(150) - .1, .4, 'io'), gsOut = prog(t, wt(157), .6, 'in');
+  X('e2Ghost', 0, -gsOut * 40, 1, 0, gs * (1 - gsOut));
+  setLeader('e2L2', 500, 790 + b, 690, 690 - gsOut * 30, gs, clamp(gs * 3) * (1 - gsOut), 16, 6);
+  const no = prog(t, wt(153) - .1, .4, 'back'); X('e2No', 940 + Math.sin((t - wt(153)) * 40) * 6 * pulse(t, wt(153), .5), 680 - gsOut * 30, .5 + .5 * clamp(no), 0, clamp(no * 2) * (1 - gsOut));
+  // FIXED stamp on the tip card
+  const fx = prog(t, wt(159) - .1, .3, 'back'); X('e2Fx', 0, 0, 1.6 - .6 * clamp(fx), 0, clamp(fx * 2));
+};
+
+// ---------- F: 1959, the factory line ----------
+const FN = 5, FK = ['hump', 'sedan60', 'hump', 'sedan60', 'hump'], FC = ['#7d8b84', '#b9a588', '#8C7B6B', '#9aa5a8', '#a39b92'];
+B_.F = () => {
+  let rol = ''; for (let k = 0; k < 14; k++) rol += `<g transform="translate(${k * 84 - 30} 952)"><circle r="18" fill="#8d857c"/><line id="fR${k}" x1="-14" y1="0" x2="14" y2="0" stroke="#5d5650" stroke-width="5"/></g>`;
+  let cars = ''; for (let k = 0; k < FN; k++) cars += `<g id="fC${k}">${car('fc' + k, FK[k], FC[k])}</g><g id="fI${k}">${icon('fI_' + k, IC.belt, '')}</g>`;
+  let gears = ''; for (let k = 0; k < 2; k++) gears += `<g id="fG${k}"><circle r="${60 - k * 20}" fill="none" stroke="#cfc6ba" stroke-width="18" stroke-dasharray="14 10"/><circle r="${30 - k * 10}" fill="#cfc6ba"/></g>`;
+  let bulbs = ''; for (let k = 0; k < 5; k++) bulbs += `<line x1="${140 + k * 200}" y1="380" x2="${140 + k * 200}" y2="460" stroke="#a39b92" stroke-width="3"/><circle id="fB${k}" cx="${140 + k * 200}" cy="470" r="14" fill="#efe6d6"/>`;
+  return `${gears}${bulbs}<rect x="0" y="936" width="1080" height="34" fill="#5d5650"/>${rol}<rect x="0" y="1000" width="1080" height="70" fill="url(#gndG)"/>
+    <g id="fSt"><rect x="470" y="560" width="22" height="380" fill="#8d857c"/><rect x="760" y="560" width="22" height="380" fill="#8d857c"/><rect x="450" y="540" width="352" height="40" rx="8" fill="#6b645d"/>
+     <text class="labd" x="626" y="567" text-anchor="middle" fill="#FBF8F4" style="fill:#FBF8F4">3-POINT BELT</text></g>${cars}`; };
+function fPos(k, t) { return ((t * 150 + k * 380) % (FN * 380)) - 300; }
+D_.F = (t) => {
+  for (let k = 0; k < 14; k++) $('fR' + k).setAttribute('transform', `rotate(${f1(t * 300)})`);
+  X('fG0', 120, 560, 1, t * 40); X('fG1', 205, 640, 1, -t * 80);
+  for (let k = 0; k < 5; k++) $('fB' + k).setAttribute('opacity', (.6 + .4 * Math.sin(t * 5 + k * 1.7)).toFixed(2));
+  for (let k = 0; k < FN; k++) { const x = fPos(k, t); X('fC' + k, x, 936 + Math.sin(t * 10 + k) * .8, .5); spin('fc' + k, 0);
+    const pass = clamp((x - 560) / 60); X('fI' + k, x, 740 + Math.sin(t * 3 + k) * 5, .62 * E.back(pass), 0, clamp(pass * 3)); }
+};
+
+// ---------- G: 28,000 crashes in Sweden; up to 75% less likely ----------
+const SWE = [[120, 690], [80, 640], [60, 600], [70, 520], [40, 470], [60, 400], [110, 330], [150, 240], [200, 150], [240, 60], [280, 10], [305, 0], [300, 60], [280, 120], [300, 160], [240, 230], [220, 300], [200, 380], [210, 450], [170, 520], [190, 580], [160, 650], [140, 690]];
+function inPoly(x, y, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j];
+  if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const GDOT = []; { let s = 1; while (GDOT.length < 70) { const x = rnd(s) * 310, y = rnd(s + 999) * 700; s++; if (inPoly(x, y, SWE)) GDOT.push([x, y]); } }
+B_.G = () => `
+  <g transform="translate(140 400)"><path d="M${SWE.map(p => p.join(',')).join(' L')} Z" fill="#E3DCD2" stroke="#a39b92" stroke-width="4" stroke-linejoin="round" filter="url(#soft2)"/>
+   <ellipse cx="236" cy="560" rx="10" ry="22" fill="#E3DCD2" stroke="#a39b92" stroke-width="3"/></g>
+  <text id="gSw" class="labd" x="290" y="1112" text-anchor="middle">SWEDEN.</text>
+  ${GDOT.map((p, k) => `<circle id="gD${k}" r="7" fill="#3a332d"/>`).join('')}
+  <g id="gChart"><line x1="560" y1="1060" x2="1000" y2="1060" stroke="#a39b92" stroke-width="4"/>
+   <rect id="gB0" x="600" width="150" rx="10" fill="#8d857c"/><rect id="gB1" x="810" width="150" rx="10" fill="#3a332d"/>
+   <text class="lab" x="675" y="1100" text-anchor="middle">NO BELT</text><text class="lab" x="885" y="1100" text-anchor="middle">BELT</text>
+   <text id="gPct" x="885" font-size="46" font-weight="800" text-anchor="middle" fill="#D9772B">−75%</text>
+   <path id="gArr" d="M885,0 l0,0" stroke="#D9772B" stroke-width="5" fill="none"/></g>`;
+D_.G = (t) => {
+  const pop = clamp((t - (wt(170) - .1)) / (wt(174) - wt(170) + .2));
+  const fly = prog(t, wt(175) - .1, 1.1, 'io');
+  for (let k = 0; k < GDOT.length; k++) { const on = pop * GDOT.length > k, sc = on ? E.back(clamp((pop * GDOT.length - k) / 4)) : 0;
+    const bar = k % 2, col = Math.floor(k / 2) % 5, row = Math.floor(k / 10);
+    const tx = (bar ? 830 : 620) + col * 26, ty = 1040 - row * 26;
+    const fk = clamp(fly * 1.4 - (k / GDOT.length) * .4);
+    X('gD' + k, lerp(140 + GDOT[k][0], tx, E.io(fk)), lerp(400 + GDOT[k][1], ty, E.io(fk)) - Math.sin(fk * Math.PI) * 120, sc * (1 + .3 * pulse(t, wt(171) + k * .02, .3)), 0, sc > 0 ? 1 - prog(fk, .85, .15) : 0); }
+  const h0 = 470 * prog(t, wt(175) + .6, .8, 'io'), h1 = 470 * prog(t, wt(175) + .7, .8, 'io') * (1 - .75 * prog(t, wt(180) - .05, .8, 'io'));
+  A('gB0', { y: f1(1060 - h0), height: f1(h0) }); A('gB1', { y: f1(1060 - h1), height: f1(h1) });
+  const pc = prog(t, wt(180), .5, 'back'); A('gPct', { y: f1(1060 - h1 - 26 - Math.sin(t * 3) * 3), opacity: clamp(pc).toFixed(2) });
+  A('gArr', { d: `M885,${f1(1060 - 470 + 10)} L885,${f1(1060 - h1 - 80)}`, opacity: (clamp(pc) * .9 * (h1 < 420 ? 1 : 0)).toFixed(2), 'stroke-dasharray': '10 8', 'stroke-dashoffset': f1(-t * 40) });
+  O('gChart', prog(t, wt(175) + .3, .5));
+  $('gChart').setAttribute('transform', `translate(0 ${f1((1 - prog(t, wt(175) + .3, .6)) * 60)})`);
+};
+
+// ---------- H: Volvo held the patent; every car maker needed it; free ----------
+const HF = [120, 330, 540, 750, 960];
+B_.H = () => `
+  ${card('hDoc', 360, 420, `<text class="labd" x="0" y="-160" text-anchor="middle">PATENT</text>${[0, 1, 2, 3, 4, 5].map(k => `<rect x="-140" y="${-120 + k * 26}" width="${280 - rnd(k) * 90}" height="9" rx="4" fill="#ddd5cb"/>`).join('')}
+     <g transform="translate(-60 110) scale(.55)" fill="none" stroke="#3a332d" stroke-width="7" stroke-linecap="round"><circle cx="0" cy="-90" r="26"/><path d="M-40,-50 L40,-50 L30,80 L-30,80 Z"/><path d="M50,-60 L-30,70 L40,70" stroke="#34302c" stroke-width="12"/></g>
+     <path d="M30,150 q20,-30 40,0 t40,0" stroke="#3a332d" stroke-width="3" fill="none"/>
+     <g id="hSeal" opacity="0"><circle cx="110" cy="90" r="44" fill="none" stroke="#3a332d" stroke-width="5"/><circle cx="110" cy="90" r="34" fill="none" stroke="#3a332d" stroke-width="2"/><path d="M110,66 l7,15 16,2 -12,11 3,16 -14,-8 -14,8 3,-16 -12,-11 16,-2 Z" fill="#3a332d"/></g>
+     <g id="hFree" opacity="0"><circle cx="0" cy="20" r="96" fill="none" stroke="#D9772B" stroke-width="8"/><text x="0" y="48" text-anchor="middle" font-size="84" font-weight="800" fill="#D9772B">$0</text></g>`)}
+  <g id="hStamp"><rect x="-26" y="-150" width="52" height="110" rx="14" fill="#6b645d"/><rect x="-60" y="-44" width="120" height="40" rx="8" fill="#3a332d"/></g>
+  ${HF.map((x, k) => `<g id="hFa${k}"><path d="M-80,0 L-80,-90 L-40,-120 L-40,-90 L0,-120 L0,-90 L40,-120 L40,-90 L80,-90 L80,0 Z" fill="#c9bfb2" filter="url(#soft2)"/><rect x="44" y="-150" width="22" height="60" fill="#b3a898"/>
+     <rect x="-20" y="-46" width="40" height="46" fill="#5d5650"/>${[0, 1, 2].map(j => `<circle id="hSm${k}_${j}" r="12" fill="#d8d0c6"/>`).join('')}
+     <g id="hQ${k}"><circle cx="0" cy="-180" r="24" fill="#FBF8F4" filter="url(#soft2)"/><text x="0" y="-168" text-anchor="middle" font-size="30" font-weight="800" fill="#221d19">?</text></g>
+     <g id="hOk${k}"><circle cx="0" cy="-180" r="24" fill="#FBF8F4" filter="url(#soft2)"/><path d="M-10,-180 L-3,-172 L11,-188" stroke="#221d19" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>`).join('')}
+  ${HF.map((x, k) => `<g id="hCp${k}"><rect x="-30" y="-36" width="60" height="72" rx="6" fill="#FBF8F4" filter="url(#soft2)"/>${[0, 1, 2].map(j => `<rect x="-20" y="${-22 + j * 14}" width="40" height="5" rx="2" fill="#ddd5cb"/>`).join('')}</g>`).join('')}`;
+D_.H = (t) => {
+  const st = prog(t, wt(191) - .45, .4, 'in'), up = prog(t, wt(191) + .05, .5, 'out');
+  X('hDoc', 540, 650 + Math.sin(t * 1.8) * 6, 1 - .03 * pulse(t, wt(191) - .05, .3), Math.sin(t * 1.2) * 1.5);
+  X('hStamp', lerp(960, 650, prog(t, wt(191) - .9, .5, 'io')), lerp(560, 750, st) - up * 160, 1, 0, prog(t, wt(191) - .9, .3) * (1 - up));
+  const seal = prog(t, wt(191) - .05, .2); X('hSeal', 0, 0, 1, 0, seal);
+  for (let k = 0; k < 5; k++) { const rise = prog(t, wt(192) - .2 + k * .1, .6, 'back');
+    X('hFa' + k, HF[k], 1100 + (1 - clamp(rise)) * 220, .82, 0, clamp(rise * 3));
+    for (let j = 0; j < 3; j++) { const ph = (t * .6 + j / 3 + k * .2) % 1; A(`hSm${k}_${j}`, { cx: f1(55 + Math.sin(ph * 5) * 8), cy: f1(-150 - ph * 90), r: f1(10 + ph * 16), opacity: (Math.sin(ph * Math.PI) * .7).toFixed(2) }); }
+    const q = prog(t, wt(195) - .1 + k * .06, .4, 'back'), land = wt(198) + k * .12 + .7, ok = prog(t, land, .4, 'back');
+    X('hQ' + k, 0, Math.sin(t * 3 + k) * 4, clamp(q) * (1 - clamp(ok)), 0, clamp(q * 2) * (1 - clamp(ok * 2)));
+    X('hOk' + k, 0, Math.sin(t * 3 + k) * 4, clamp(ok), 0, clamp(ok * 2));
+    const cp = prog(t, wt(198) + k * .12, .7, 'io');
+    if (cp > 0 && cp < 1) X('hCp' + k, lerp(540, HF[k], cp), lerp(650, 1060, cp) - Math.sin(cp * Math.PI) * 220, 1 - .3 * cp, cp * 360 * (k % 2 ? 1 : -1), 1); else O('hCp' + k, 0); }
+  const fr = prog(t, wt(203) - .25, .35, 'back'); X('hFree', 0, 0, 1.5 - .5 * clamp(fr), -10, clamp(fr * 2));
+};
+
+// ---------- I1: but people didn't wear it ----------
+B_.I1 = () => {
+  const inside = `<g id="i1In"><rect x="-120" y="-130" width="40" height="92" rx="12" fill="#5b534c"/></g>`;
+  let tr = ''; for (let k = 0; k < 3; k++) tr += `<g id="i1T${k}">${car('i1t' + k, ['hump', 'sedan60', 'hump'][k], ['#b7aea3', '#a39b92', '#c9c3bb'][k])}</g>`;
+  let bld = ''; for (let k = 0; k < 7; k++) bld += `<rect x="${-40 + k * 170}" y="${560 + rnd(k) * 120}" width="140" height="${300 - rnd(k) * 120}" rx="6" fill="#ddd5cb"/>`;
+  return `${bld}<rect x="0" y="860" width="1080" height="210" fill="url(#gndG)"/>${tr}
+    <g id="i1Car">${car('i1c', 'sedan60', '#9aa5a8', { inside })}
+      <rect x="-50" y="-128" width="180" height="90" fill="#3a332d" opacity=".9"/><rect x="-46" y="-124" width="20" height="82" rx="8" fill="#5b534c"/>
+      <g id="i1Belt"><path id="i1BeltP" stroke="#34302c" stroke-width="12" fill="none" stroke-linecap="round"/><g id="i1Tg"><rect x="-8" y="-4" width="16" height="22" rx="3" fill="url(#metalG)"/></g></g>
+      <g id="i1Door"><path d="M-46,-130 L130,-130 Q138,-90 128,-38 L-46,-38 Z" fill="url(#i1cp)" stroke="rgba(30,20,15,.3)" stroke-width="2.5"/><path d="M-30,-128 L108,-128 L120,-96 L-30,-96 Z" fill="url(#glassG)"/></g></g>
+    <g id="i1Fig">${fig('i1F')}</g>
+    <circle id="i1Ring" cx="0" cy="0" r="170" fill="none" stroke="#3a332d" stroke-width="5" stroke-dasharray="16 12"/>
+    <g id="i1Ok">${icon('i1Ok_', IC.belt, 'BELT.')}<g transform="translate(40 -40)"><circle r="20" fill="#FBF8F4" filter="url(#soft2)"/><path d="M-9,0 L-3,7 L10,-7" stroke="#221d19" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>`; };
+D_.I1 = (t) => {
+  for (let k = 0; k < 3; k++) { const x = ((1300 - t * (220 + k * 40) + k * 520) % 1600 + 1600) % 1600 - 260; X('i1T' + k, x, 840, .42, 0, 1, .42); $('i1T' + k).setAttribute('transform', `translate(${f1(x)} 840) scale(-.42 .42)`); spin('i1t' + k, -t * 400); }
+  const cx = 420, gy = 1000; X('i1Car', cx, gy + Math.sin(t * 6) * .6, 1); spin('i1c', 0);
+  // the door is open; the belt hangs unused, swinging
+  const door = .3 + .05 * Math.sin(t * 1.5); $('i1Door').setAttribute('transform', `translate(130 0) scale(${f1(door)} 1) translate(-130 0)`);
+  const sw = Math.sin(t * 2.6) * 10 + 14 * pulse(t, wt(219), .8);
+  const ax = -40, ay = -124, ex = ax + Math.sin(sw * Math.PI / 180) * 92, ey = ay + Math.cos(sw * Math.PI / 180) * 92;
+  $('i1BeltP').setAttribute('d', `M${ax},${ay} Q${f1(ax + (ex - ax) * .3)},${f1(ay + 60)} ${f1(ex)},${f1(ey)}`);
+  X('i1Tg', ex, ey, 1, -sw);
+  // the figure next to the car shrugs
+  const fx = 820; X('i1Fig', fx, gy, 1.12); walk('i1F', t, 0);
+  const sh = prog(t, wt(219) - .3, .4, 'back') * (1 - prog(t, wt(220) + .6, .5, 'io'));
+  rot('i1FaL', 100 * sh, 38, 86); rot('i1FaR', -100 * sh, 82, 86); rot('i1Fh', 12 * sh + Math.sin(t * 1.4) * 3, 60, 40);
+  // "it wasn't the belt": belt chip with a check; "people": dashed ring around the person
+  const ok = prog(t, wt(214) - .1, .45, 'back'), okOut = prog(t, wt(216) - .1, .4, 'in');
+  X('i1Ok', 420 - okOut * 80, 560 - okOut * 60, .5 + .5 * clamp(ok) - okOut * .4, 0, clamp(ok * 2) * (1 - okOut));
+  const rg = prog(t, wt(216) - .05, .6, 'io');
+  A('i1Ring', { cx: fx, cy: gy - 150, 'stroke-dasharray': `${f1(1070 * rg)} 9999`, transform: `rotate(${f1(-90 + t * 20)} ${fx} ${gy - 150})` }); O('i1Ring', rg > 0 ? 1 : 0);
+};
+
+// ---------- I2: until 1970, the first law in the world ----------
+const AUS = [[0, 0], [40, -20], [70, -8], [90, -30], [120, -10], [140, 30], [130, 70], [100, 92], [60, 86], [30, 70], [-10, 60], [-30, 30]];
+B_.I2 = () => {
+  let pages = ''; for (let k = 11; k >= 0; k--) pages += `<g id="i2P${k}"><rect x="-110" y="-90" width="220" height="180" rx="12" fill="#FBF8F4" stroke="#e2dbd1" stroke-width="2"/><text x="0" y="30" text-anchor="middle" font-size="64" font-weight="800" fill="#221d19">${1959 + k}</text></g>`;
+  let seats = ''; for (let k = 0; k < 4; k++) seats += `<g id="i2S${k}"><rect x="-34" y="-50" width="68" height="104" rx="18" fill="url(#seatG)"/><circle cx="0" cy="-58" r="18" fill="#2a2420"/><rect x="-24" y="-36" width="48" height="66" rx="16" fill="#8d857c"/>
+     ${strap('i2B' + k, 'M26,-34 L-22,28 L24,28', 12)}<circle id="i2C${k}" cx="-22" cy="28" fill="none" stroke="#D9772B" stroke-width="4"/></g>`;
+  return `<g id="i2Cal"><rect x="-120" y="-110" width="240" height="210" rx="16" fill="#ddd5cb" filter="url(#soft)"/><rect x="-80" y="-126" width="12" height="34" rx="6" fill="#6b645d"/><rect x="68" y="-126" width="12" height="34" rx="6" fill="#6b645d"/>${pages}</g>
+    <g id="i2Globe"><circle r="190" fill="#E3DCD2" stroke="#a39b92" stroke-width="4" filter="url(#soft)"/><clipPath id="i2gc"><circle r="188"/></clipPath>
+      <g clip-path="url(#i2gc)">${[0, 1, 2, 3, 4, 5].map(k => `<ellipse id="i2M${k}" rx="40" ry="190" fill="none" stroke="#cfc6ba" stroke-width="3"/>`).join('')}
+       ${[-120, -60, 0, 60, 120].map(y => `<ellipse cx="0" cy="${y}" rx="${Math.sqrt(190 * 190 - y * y)}" ry="${12}" fill="none" stroke="#cfc6ba" stroke-width="3"/>`).join('')}
+       <path id="i2Aus" d="M${AUS.map(p => p.join(',')).join(' L')} Z" fill="#b9ad9d"/></g>
+      <g id="i2Pin"><path d="M0,0 C-16,-20 -22,-30 -22,-42 A22,22 0 1 1 22,-42 C22,-30 16,-20 0,0 Z" fill="#D9772B"/><circle cx="0" cy="-42" r="8" fill="#FBF8F4"/></g></g>
+    <text id="i2Lab" class="labd" x="640" y="930" text-anchor="middle">VICTORIA, AUSTRALIA.</text>
+    <g id="i2Gav"><rect x="-14" y="-10" width="28" height="170" rx="10" fill="#8C7B6B"/><rect x="-60" y="-50" width="120" height="58" rx="16" fill="#6b645d"/></g><rect x="860" y="640" width="150" height="26" rx="8" fill="#8C7B6B" id="i2Blk"/>
+    ${seats}`; };
+D_.I2 = (t) => {
+  // calendar pages tear off, 1959 -> 1970
+  const yp = clamp((t - (wt(221) - .2)) / (wt(224) + .1 - wt(221) + .2)) * 11;
+  X('i2Cal', 250, 520 + Math.sin(t * 2) * 4, 1, Math.sin(t * 1.4) * 1.5);
+  for (let k = 0; k <= 11; k++) { const tear = clamp(yp - k); if (k === 11) { X('i2P' + k, 0, 0, 1, 0, 1); continue; }
+    X('i2P' + k, tear * 220, tear * tear * 300 - tear * 60, 1, tear * 70, tear >= 1 ? 0 : 1);}
+  // globe turns; Australia rotates into view; pin drops on "law"
+  const gx = 640, gy = 650, spinA = t * 30;
+  X('i2Globe', gx, gy, 1);
+  for (let k = 0; k < 6; k++) { const ph = ((spinA / 60 + k / 6) % 1), x = Math.cos(ph * Math.PI) * 190; A('i2M' + k, { cx: 0, rx: f1(Math.abs(Math.sin(ph * Math.PI)) * 190), opacity: 1 }); }
+  const ap = prog(t, wt(225) - .4, 1.6, 'io'), ax = lerp(-320, 10, ap);
+  $('i2Aus').setAttribute('transform', `translate(${f1(ax)} 40) scale(${f1(.4 + .6 * Math.cos((ax / 330) * Math.PI / 2))} 1)`);
+  const pin = prog(t, wt(228) - .2, .45, 'back'); X('i2Pin', ax + 100, 40 + 70 - (1 - clamp(pin)) * 120, 1, 0, clamp(pin * 3));
+  const lb = prog(t, wt(229), .5); O('i2Lab', lb); $('i2Lab').setAttribute('transform', `translate(0 ${f1((1 - lb) * 20)})`);
+  // gavel slams on "law"
+  const gv = prog(t, wt(228) - .35, .35, 'in'), gu = prog(t, wt(228) + .1, .5, 'out');
+  X('i2Gav', 960, 560, 1, lerp(-60, 20, gv) - gu * 40 + Math.sin(t * 2) * 2);
+  // people buckle up: four seats, straps draw and click in turn
+  for (let k = 0; k < 4; k++) { const x = 240 + k * 200, ap2 = prog(t, wt(232) + k * .1, .5, 'back');
+    X('i2S' + k, x, 1030 + Math.sin(t * 2 + k) * 3, .9 * clamp(ap2), 0, clamp(ap2 * 2));
+    const bp = prog(t, wt(234) + k * .22, .35, 'io'); strapDraw('i2B' + k, 130, bp);
+    const ck = clamp((t - (wt(234) + k * .22 + .35)) / .5); A('i2C' + k, { r: f1(6 + ck * 30), 'stroke-opacity': (ck > 0 && ck < 1 ? 1 - ck : 0).toFixed(2) }); }
+};
+
+// ---------- J1: over a million lives; most never in a Volvo ----------
+const JSH = [ // car outlines (polygons) for the dots: [x, y, w, h, kind]
+  [150, 470, 330, 160, 'suv'], [600, 470, 330, 150, 'sedan'], [140, 720, 330, 150, 'wagon'], [600, 720, 330, 150, 'sedan60'], [400, 940, 240, 104, 'hump']];
+const JN = 420; const JDOT = [];
+{ const polys = JSH.map(([x, y, w, h]) => [[x, y + h], [x, y + h * .45], [x + w * .2, y + h * .35], [x + w * .32, y], [x + w * .72, y], [x + w * .84, y + h * .4], [x + w, y + h * .5], [x + w, y + h]]);
+  let s = 3; for (let i = 0; i < JN; i++) { const share = i < 30 ? 4 : i % 4; const [x, y, w, h] = JSH[share]; let px, py;
+    do { px = x + rnd(s) * w; py = y + rnd(s + 77) * h; s++; } while (!inPoly(px, py, polys[share]));
+    JDOT.push({ gx: 110 + (i % 28) * 31, gy: 470 + Math.floor(i / 28) * 40, px, py }); } }
+B_.J1 = () => `${JSH.map(([x, y, w, h], k) => `<path id="jO${k}" d="M${x},${y + h} L${x},${y + h * .45} L${x + w * .2},${y + h * .35} L${x + w * .32},${y} L${x + w * .72},${y} L${x + w * .84},${y + h * .4} L${x + w},${y + h * .5} L${x + w},${y + h} Z" fill="none" stroke="${k === 4 ? '#221d19' : '#a39b92'}" stroke-width="4" stroke-dasharray="1400" stroke-linejoin="round"/>`).join('')}
+  <g id="jDots">${JDOT.map((d, i) => `<circle id="jd${i}" r="7" fill="${i < 30 ? '#221d19' : '#7a7068'}"/>`).join('')}</g>
+  <text id="jVol" class="labd" x="520" y="1096" text-anchor="middle">VOLVO.</text>`;
+D_.J1 = (t) => {
+  const n = clamp((t - (wt(238) - .2)) / (wt(247) - wt(238) + .2)), go = prog(t, wt(249) - .2, 1.4, 'io');
+  for (let i = 0; i < JN; i++) { const d = JDOT[i], k = (i * 37) % JN, on = n * JN > k, sc = on ? E.back(clamp((n * JN - k) / 10)) : 0;
+    const gi = clamp(go * 1.5 - (k / JN) * .5), wob = Math.sin(t * 2 + i) * 2;
+    X('jd' + i, lerp(d.gx, d.px, E.io(gi)) + wob, lerp(d.gy, d.py, E.io(gi)) - Math.sin(gi * Math.PI) * 60, sc, 0, sc > 0 ? 1 : 0); }
+  for (let k = 0; k < 5; k++) { const p = prog(t, wt(249) + .3 + k * .1, 1.0, 'io'); A('jO' + k, { 'stroke-dashoffset': f1(1400 * (1 - p)), opacity: p > 0 ? 1 : 0 }); }
+  const vl = prog(t, wt(255) - .1, .4, 'back'); O('jVol', clamp(vl)); $('jVol').setAttribute('transform', `translate(0 ${f1((1 - clamp(vl)) * 20)})`);
+};
+
+// ---------- J2: someone in a Toyota walked away ----------
+const J2CRASH = 'M-292,-58 L-292,-104 Q-286,-122 -256,-126 L-186,-134 Q-124,-196 -40,-198 L56,-198 Q108,-196 148,-150 L172,-128 L196,-142 L214,-120 L236,-136 L252,-106 L262,-92 L256,-70 L264,-52 L254,-30 L-278,-30 Q-292,-32 -292,-58 Z';
+B_.J2 = () => {
+  const inside = `<rect x="40" y="-150" width="60" height="70" rx="20" fill="#5b534c"/><g id="j2Bag"><ellipse cx="110" cy="-130" rx="26" ry="34" fill="#F4F0EA"/></g>`;
+  let st = ''; for (let k = 0; k < 6; k++) st += `<circle id="j2St${k}" r="20" fill="#e6e0d8"/>`;
+  return `<rect x="0" y="960" width="1080" height="110" fill="url(#gndG)"/>
+    <g><rect x="900" y="760" width="180" height="200" rx="8" fill="#b9afa2" filter="url(#soft)"/>${[0, 1, 2].map(k => `<path d="M900,${800 + k * 56} L1080,${780 + k * 56}" stroke="#a39b92" stroke-width="10"/>`).join('')}</g>
+    ${st}<g id="j2Car">${car('j2c', 'sedan', '#b8b4ae', { body: J2CRASH, inside, over: `<path d="M150,-122 L176,-140 L196,-118 L216,-136 L234,-110" stroke="rgba(30,20,15,.45)" stroke-width="3" fill="none"/><circle id="j2Hz" cx="-286" cy="-108" r="7" fill="#e0a64a"/>` })}
+      <rect x="-50" y="-130" width="180" height="92" fill="#3a332d" opacity=".9"/><rect x="-46" y="-126" width="20" height="84" rx="8" fill="#5b534c"/><path id="j2Bt" stroke="#34302c" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g id="j2Door"><path d="M-46,-130 L136,-130 Q146,-90 132,-36 L-46,-36 Z" fill="url(#j2cp)" stroke="rgba(30,20,15,.3)" stroke-width="2.5"/><path d="M-30,-128 L116,-128 L126,-96 L-30,-96 Z" fill="url(#glassG)"/></g></g>
+    <g id="j2Ghost" opacity="0"><g transform="translate(160 960) scale(1.05)"><g transform="translate(-60 -245)" fill="none" stroke="#7a7068" stroke-width="4" stroke-dasharray="10 8">
+      <path d="M52 160 L48 240 M68 160 L72 240"/><rect x="32" y="70" width="56" height="100" rx="28"/><path d="M38 86 L28 150 M82 86 L92 150"/><circle cx="60" cy="40" r="28"/><path d="M30 30 Q60 22 90 30 L84 22 Q78 4 60 4 Q42 4 36 22 Z"/></g></g>
+      <text class="labd" x="160" y="1010" text-anchor="middle">1958.</text></g>
+    <path id="j2Link" fill="none" stroke="#3a332d" stroke-width="3" stroke-dasharray="6 10"/>
+    <g id="j2Fig">${fig('j2F')}</g>`; };
+D_.J2 = (t) => {
+  const cx = 600, gy = 960; X('j2Car', cx, gy, 1.0); spin('j2c', 0);
+  $('j2Hz').setAttribute('opacity', Math.sin(t * 9) > 0 ? 1 : .25);
+  for (let k = 0; k < 6; k++) { const ph = (t * .5 + k / 6) % 1; A('j2St' + k, { cx: f1(cx + 240 + Math.sin(ph * 6 + k) * 20), cy: f1(gy - 110 - ph * 260), r: f1(14 + ph * 34), opacity: (Math.sin(ph * Math.PI) * .7).toFixed(2) }); }
+  // door opens, the person steps out and walks away (left), the belt retracts
+  const dp = prog(t, wt(259) - .3, .7, 'io');
+  $('j2Door').setAttribute('transform', `translate(136 0) scale(${f1(1 - .7 * dp)} 1) translate(-136 0)`);
+  const out = prog(t, wt(261) - .1, .6, 'io'), wk = prog(t, wt(262), 2.6, 'lin');
+  const fx = lerp(cx + 30, cx - 40, out) - wk * 300, fy = gy;
+  X('j2Fig', fx, fy, lerp(.7, 1, out), 0, out > 0 ? 1 : 0); $('j2Fig').setAttribute('transform', `translate(${f1(fx)} ${fy}) scale(${f1(-lerp(.7, 1, out))} ${f1(lerp(.7, 1, out))})`);
+  walk('j2F', t, out > .3 ? 1 : 0);
+  const bt = prog(t, wt(261), .6, 'io');
+  $('j2Bt').setAttribute('d', `M-36,-124 L${f1(lerp(40, -30, bt))},${f1(lerp(-50, -60, bt))}`);
+  // the engineer from 1958, drawn as a ghost; a dotted line connects them
+  const gh = prog(t, wt(264) - .2, .8, 'io'); O('j2Ghost', gh); $('j2Ghost').setAttribute('transform', `translate(0 ${f1((1 - gh) * 30)})`);
+  const lk = prog(t, wt(266), .7, 'io');
+  $('j2Link').setAttribute('d', `M${f1(fx)},${fy - 160} Q${f1((fx + 160) / 2)},${fy - 300} ${f1(lerp(fx, 200, lk))},${f1(lerp(fy - 160, fy - 170, lk))}`); O('j2Link', lk > 0 ? .8 : 0);
+};
+
+// ================= text =================
+function L(i0, i1, fix = {}) { const ws = []; for (let i = i0; i <= i1; i++) { const w = i in fix ? fix[i] : W[i].w; if (w) ws.push([w, wt(i)]); } return [wt(i0), ws]; }
+const TOPS = [L(0, 7, { 7: 'Earth' }), L(9, 12), L(14, 14), L(16, 17), L(19, 20), L(23, 26), L(29, 31), L(33, 38), L(44, 50), L(54, 58), L(62, 64), L(67, 68), L(70, 73),
+  L(78, 82), L(85, 91), L(95, 100), L(102, 108), L(111, 114), L(116, 117), L(119, 122), L(124, 126), L(130, 132), L(133, 135), L(137, 140), L(142, 145), L(147, 148), L(150, 152), L(154, 158),
+  L(160, 160), L(162, 166), L(168, 170), L(172, 173), L(175, 179), L(181, 186), L(188, 190), L(192, 194), L(197, 202), L(204, 209), L(211, 214), L(216, 218), L(221, 223), L(225, 227), L(229, 234),
+  L(237, 239), L(240, 245), L(248, 254), L(256, 260), L(262, 267), L(269, 273), L(276, 279)];
+const B = (parts, extra = {}) => Object.assign({ t: parts[0][2], parts }, extra);
+const P = (txt, i, cls = '') => [txt, cls, wt(i)];
+const BIGS = [B([P('needed.', 8)]), B([P('away.', 13)]), B([P('free.', 15)]), B([P('engine.', 18)]), B([P('faster car.', 21)]), B([P('right now.', 27)]), B([P('today.', 32)]),
+  B([P('every', 40), P(' rival?', 41)]), B([P('one man.', 51)]), B([P('1958', 53, 'o')]), B([P('engineer.', 59)]), B([P('Nils Bohlin.', 60)]), B([P('ejection', 65), P(' seats.', 66)]), B([P('jets.', 69)]),
+  B([P('pilots', 74), P(' out.', 75)]), B([P('drivers', 83), P(' in.', 84)]), B([P('stomach.', 94)]), B([P('body.', 101)]), B([P('hurt', 109), P(' you.', 110)]), B([P('down,', 115)]), B([P('hip.', 118)]),
+  B([P('hips,', 123)]), B([P('chest.', 127)]), B([P('3', 128, 'o'), P(' points.', 129)]), B([P('hand.', 136)]), B([P('design.', 141)]), B([P('low,', 146)]), B([P('hips,', 149)]), B([P('stomach.', 153)]),
+  B([P('fixed.', 159)]), B([P('1959', 161, 'o')]), B([P('cars.', 167)]), B([P('28,000', 171, 'o')]), B([P('Sweden.', 174)]), B([P('75%', 180, 'o')]), B([P('killed.', 187)]), B([P('patent.', 191)]),
+  B([P('needed', 195), P(' it.', 196)]), B([P('Free.', 203)]), B([P('change.', 210)]), B([P('belt.', 215)]), B([P('wear', 219), P(' it.', 220)]), B([P('1970', 224, 'o')]), B([P('law', 228)]),
+  B([P('buckle', 235), P(' up.', 236)]), B([P('million', 246, 'o'), P(' lives.', 247)]), B([P('Volvo.', 255)]), B([P('Toyota.', 261)]), B([P('engineer.', 268)]), B([P('ever', 274), P(' made', 275)]),
+  B([P('gave', 280), P(' away.', 281)], { end: DUR - .35 })];
+BIGS.forEach((b, i) => { if (b.end) return; const nb = BIGS[i + 1] ? BIGS[i + 1].t : 999;
+  const nt = (TOPS.find(l => l[0] > b.t + 0.05) || [999])[0]; b.end = Math.min(nb, nt); });
+const TOPEND = DUR - .35;
+TOPS.forEach((l, i) => { const d = document.createElement('div'); d.className = 'topline'; d.id = 'top' + i;
+  l[1].forEach(w => { const s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); }); $('tops').appendChild(d); });
+BIGS.forEach((b, i) => { const d = document.createElement('div'); d.className = 'big'; d.id = 'big' + i;
+  const inner = document.createElement('span'); inner.className = 'inner';
+  b.parts.forEach(p => { const s = document.createElement('span'); s.textContent = p[0]; s.className = p[1]; inner.appendChild(s); });
+  d.appendChild(inner); $('bigs').appendChild(d); });
+function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { const w = n.getBoundingClientRect().width;
+  if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
+
+// bottom counter segments
+const CNT = [
+  { a: TRT[1][0] - .1, b: TRT[2][0] + .3, label: 'YEAR', v0: 2026, v1: 1958, r0: TRT[1][0], r1: wt(53) + .1, fmt: v => String(Math.round(v)) },
+  { a: TRT[6][0] + .3, b: TRT[7][0] + .2, label: 'YEAR', v0: 1958, v1: 1959, r0: wt(161) - .2, r1: wt(161) + .2, fmt: v => String(Math.round(v)) },
+  { a: wt(170) - .3, b: TRT[8][0] + .1, label: 'CRASHES STUDIED', v0: 0, v1: 28000, r0: wt(170) - .1, r1: wt(171) + .5, fmt: v => Math.round(v).toLocaleString('en-US') },
+  { a: wt(240) - .3, b: TRT[12][0] + .2, label: 'LIVES SAVED \u00B7 VOLVO ESTIMATE', v0: 0, v1: 1000000, r0: wt(240), r1: wt(247) + .2, fmt: v => Math.round(v).toLocaleString('en-US') },
+];
+
+// ================= camera (one continuous world) =================
+const ctr = n => [CELL[n][0] * 1080 + 540, CELL[n][1] * 1350 + 675];
+const HOLDS = ORDER.map((n, i) => [i ? TRT[i - 1][0] + TRT[i - 1][1] : 0, i < ORDER.length - 1 ? TRT[i][0] : K0]);
+const XMAX = Math.max(...Object.values(CELL).map(c => c[0])), YMAX = Math.max(...Object.values(CELL).map(c => c[1]));
+const MAP = { x: (XMAX + 1) * 540, y: (YMAX + 1) * 675, z: Math.min(1080 / ((XMAX + 1) * 1080), 1350 / ((YMAX + 1) * 1350)) * .86 };
+MAP.y -= 90 / MAP.z;   // sit the map below the big word
+function holdState(i, t) { const [a, b] = HOLDS[i], p = clamp((t - a) / (b - a)), c = ctr(ORDER[i]);
+  let dx = 0, dy = 0; if (i < ORDER.length - 1) { const n = ctr(ORDER[i + 1]); const L0 = Math.hypot(n[0] - c[0], n[1] - c[1]); dx = (n[0] - c[0]) / L0; dy = (n[1] - c[1]) / L0; }
+  return { x: c[0] + dx * 34 * p, y: c[1] + dy * 34 * p, z: 1 + .035 * p }; }
+function camAt(t) {
+  if (t >= K0) { const j = holdState(ORDER.length - 1, K0), a = { x: 540, y: 675, z: 1 };
+    if (t < K1) { const p = E.io(clamp((t - K0) / (K1 - K0))); return { x: lerp(j.x, MAP.x, p), y: lerp(j.y, MAP.y, p), z: Math.exp(lerp(Math.log(j.z), Math.log(MAP.z), p)), blur: Math.sin(p * Math.PI) * 2 }; }
+    if (t < K2) return { x: MAP.x, y: MAP.y, z: MAP.z * (1 - .03 * (t - K1) / (K2 - K1)), blur: 0 };
+    const p = E.io(clamp((t - K2) / (DUR - K2))), z0 = MAP.z * .97;
+    return { x: lerp(MAP.x, a.x, p), y: lerp(MAP.y, a.y, p), z: Math.exp(lerp(Math.log(z0), Math.log(1), p)), blur: Math.sin(p * Math.PI) * 2 }; }
+  for (let i = 0; i < ORDER.length; i++) { const [a, b] = HOLDS[i]; if (t <= b) {
+      if (t >= a || i === 0) return Object.assign(holdState(i, Math.max(t, a)), { blur: 0 });
+      const T = TRT[i - 1], p = E.io(clamp((t - T[0]) / T[1])), s0 = holdState(i - 1, T[0]), s1 = holdState(i, a);
+      return { x: lerp(s0.x, s1.x, p), y: lerp(s0.y, s1.y, p), z: lerp(s0.z, s1.z, p), blur: Math.sin(p * Math.PI) * 5 }; } }
+  return holdState(ORDER.length - 1, t);
+}
+// the strap that ties the whole story together (seen when the camera pulls back at the end)
+const RIB = ORDER.map(ctr);
+function ribbonPath() { let d = `M${RIB[0][0]},${RIB[0][1]}`; for (let i = 1; i < RIB.length; i++) { const [x0, y0] = RIB[i - 1], [x1, y1] = RIB[i];
+  d += ` C${x0 + (x1 - x0) * .5},${y0} ${x0 + (x1 - x0) * .5},${y1} ${x1},${y1}`; } return d; }
+
+// ================= build =================
+const CELLS = {};
+function build() {
+  $('gdefs').innerHTML = DEFS.join('');
+  ORDER.forEach(n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'cell'); s.id = 'cell' + n;
+    s.style.left = CELL[n][0] * 1080 + 'px'; s.style.top = CELL[n][1] * 1350 + 'px'; s.setAttribute('width', 1080); s.setAttribute('height', 1350);
+    s.innerHTML = `<clipPath id="clip${n}"><rect x="0" y="0" width="1080" height="${n === 'C2' ? 2700 : 1350}"/></clipPath><g clip-path="url(#clip${n})">${B_[n]()}</g>`; $('world').appendChild(s); CELLS[n] = s; });
+  $('gdefs').innerHTML = DEFS.join('');   // car paints registered while building
+  // door paints reuse the car paint gradients
+  $('gdefs').insertAdjacentHTML('beforeend', '');
+  const d = ribbonPath(); $('ribbon').setAttribute('d', d); $('ribbonSt').setAttribute('d', d);
+  window.RIBLEN = $('ribbon').getTotalLength();
+}
+build();
+
+// ================= render =================
+function seek(t) {
+  t = clamp(t, 0, DUR);
+  $('turb').setAttribute('seed', String(1 + Math.floor(t * 24) % 50));
+  const cam = camAt(t);
+  $('world').style.transform = `translate(540px, 675px) scale(${cam.z.toFixed(5)}) translate(${(-cam.x).toFixed(2)}px, ${(-cam.y).toFixed(2)}px)`;
+  $('world').style.filter = cam.blur > .3 ? `blur(${cam.blur.toFixed(2)}px)` : 'none';
+  const vx0 = cam.x - 540 / cam.z, vx1 = cam.x + 540 / cam.z, vy0 = cam.y - 675 / cam.z, vy1 = cam.y + 675 / cam.z;
+  ORDER.forEach(n => { const x0 = CELL[n][0] * 1080, y0 = CELL[n][1] * 1350, m = 260;
+    let ext = 0; if (n === 'C2' && t < TRT[3][0] + 2.7) ext = 1350;
+    const vis = x0 + 1080 + m > vx0 && x0 - m < vx1 && y0 + 1350 + m + ext > vy0 && y0 - m < vy1;
+    CELLS[n].style.display = vis ? 'block' : 'none'; if (vis) D_[n](t); });
+  // the ribbon: drawn as the camera pulls back, wound back up as it dives into the first scene
+  const rd = prog(t, K0 + .2, 1.7, 'io'), ru = prog(t, K2 + .1, 1.4, 'io');
+  const vis = rd > 0 && ru < 1; $('ribbonSvg').style.display = vis ? '' : 'none';
+  if (vis) { const L = window.RIBLEN; ['ribbon', 'ribbonSt'].forEach(id => { $(id).setAttribute('stroke-dasharray', `${f1(L * rd * (1 - ru))} ${f1(L * 2)}`); $(id).setAttribute('stroke-dashoffset', f1(-L * rd * ru)); }); }
+
+  // text
+  TOPS.forEach((l, i) => { const el = $('top' + i), nxt = TOPS[i + 1] ? TOPS[i + 1][0] : TOPEND;
+    const outP = prog(t, nxt - 0.02, 0.22); const vis = t >= l[0] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 10).toFixed(1)}px)` : 'none'; el.style.transform = `translateY(${(-outP * 12).toFixed(1)}px)`;
+    [...el.children].forEach((s, k) => { const p = prog(t, l[1][k][1] - 0.06, 0.3);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 12).toFixed(1)}px)` : 'none'; s.style.transform = `translateY(${((1 - p) * 10).toFixed(1)}px)`; }); });
+  BIGS.forEach((b, i) => { const el = $('big' + i); const outP = prog(t, b.end - 0.02, 0.2);
+    const vis = t >= b.parts[0][2] - 0.08 && outP < 1; el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    el.style.opacity = 1 - outP; el.style.filter = outP > 0 ? `blur(${(outP * 18).toFixed(1)}px)` : 'none';
+    el.querySelectorAll('.inner > span').forEach((s, k) => { const p = prog(t, b.parts[k][2] - 0.08, 0.34);
+      s.style.opacity = p; s.style.filter = p < 1 ? `blur(${((1 - p) * 22).toFixed(1)}px)` : 'none';
+      s.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(1.06 - .06 * p).toFixed(3)})`; }); });
+  // bottom counter
+  const c = CNT.find(c => t >= c.a && t <= c.b + .35);
+  if (!c) { $('bottom').style.visibility = 'hidden'; }
+  else { const io = prog(t, c.a, .35) * (1 - prog(t, c.b, .35)); $('bottom').style.visibility = 'visible'; $('bottom').style.opacity = io;
+    $('bottom').style.filter = io < 1 ? `blur(${((1 - io) * 10).toFixed(1)}px)` : 'none';
+    $('blabel').textContent = c.label; const rp = prog(t, c.r0, c.r1 - c.r0, 'io'); $('bnum').textContent = c.fmt(lerp(c.v0, c.v1, rp));
+    const mv = rp > 0 && rp < 1 ? Math.sin(rp * Math.PI) : 0; $('bnum').style.filter = mv > .05 ? `blur(${(mv * 2).toFixed(1)}px)` : 'none';
+    $('bnum').style.transform = `translateY(${(mv * -4).toFixed(1)}px)`; }
+}
+window.seek = seek; window.DUR = DUR;
+window.ready = false; document.fonts.ready.then(() => { fitBigs(); seek(0); window.ready = true; });
+</script>
+</body>
+</html>
