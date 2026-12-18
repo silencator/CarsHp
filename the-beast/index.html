@@ -54,15 +54,15 @@ html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; 
   <linearGradient id="steelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ded9"/><stop offset=".5" stop-color="#bdb7b0"/><stop offset="1" stop-color="#948d85"/></linearGradient>
   <radialGradient id="shG"><stop offset="0" stop-color="rgba(60,40,25,.34)"/><stop offset="1" stop-color="rgba(60,40,25,0)"/></radialGradient>
   <radialGradient id="glowG"><stop offset="0" stop-color="rgba(255,244,220,1)"/><stop offset=".35" stop-color="rgba(255,236,200,.6)"/><stop offset="1" stop-color="rgba(255,236,200,0)"/></radialGradient>
-  <clipPath id="bodyClip"><path d="M28 200 L28 150 Q30 126 62 120 L190 110 L250 58 Q258 48 274 47 L548 45 Q574 45 590 58 L652 106 L748 114 Q776 118 780 140 L782 196 Q782 212 766 212 L44 212 Q28 212 28 200 Z"/></clipPath>
-  <clipPath id="suvClip"><path d="M24 200 L24 120 Q26 100 50 98 L80 96 L110 42 Q116 34 128 34 L400 34 Q414 34 420 44 L452 98 L500 104 Q516 108 516 126 L516 198 Q516 212 502 212 L38 212 Q24 212 24 200 Z"/></clipPath>
+  <clipPath id="bodyClip"><path d="M26 224 L26 132 Q26 112 46 110 L168 104 L236 50 Q244 42 258 42 L572 42 Q588 42 596 52 L644 106 L766 112 Q790 114 792 136 L792 224 Q792 240 776 240 L42 240 Q26 240 26 224 Z"/></clipPath>
+  <clipPath id="suvClip"><path d="M24 226 L24 118 Q24 102 44 100 L92 98 L128 40 Q134 32 146 32 L430 32 Q444 32 452 42 L486 100 L536 106 Q554 110 554 130 L554 226 Q554 240 540 240 L38 240 Q24 240 24 226 Z"/></clipPath>
  </defs></svg>
 
  <!-- ===== S1: road, X-ray, flags, the President in the back ===== -->
  <div class="scene" id="s1">
   <div class="a" id="s1cam" style="width:1080px;height:1350px">
    <svg class="a" width="1080" height="1350" id="road1"></svg>
-   <svg class="a" width="1080" height="1350"><g id="car1" transform="translate(140 700)"></g></svg>
+   <svg class="a" width="1080" height="1350"><g id="car1" transform="translate(140 677)"></g></svg>
   </div>
  </div>
 
@@ -94,7 +94,7 @@ html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; 
 
  <!-- ===== S4: cutaway cabin ===== -->
  <div class="scene" id="s4">
-  <svg class="a" width="1080" height="1350"><g id="air"></g><g id="car4" transform="translate(80 702) scale(1.15)"></g></svg>
+  <svg class="a" width="1080" height="1350"><g id="air"></g><g id="car4" transform="translate(80 678) scale(1.15)"></g></svg>
   <div class="icon" id="ic0" style="left:540px;top:470px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="8" width="38" height="48" rx="6"/><path d="M32 18v28M24 26l8-8 8 8M24 38l8 8 8-8"/><g id="icX" stroke="#D9772B" stroke-width="5"><path d="M8 8 L56 56"/></g></svg></div><div class="t klab">WINDOWS.</div></div>
   <div class="icon" id="ic1" style="left:540px;top:470px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="30" width="36" height="26" rx="5"/><path id="shackle" d="M22 30v-8a10 10 0 0 1 20 0v8"/><circle cx="32" cy="42" r="3" fill="#221d19"/></svg></div><div class="t klab">SEALED.</div></div>
   <div class="icon" id="ic2" style="left:540px;top:470px"><div class="c"><svg viewBox="0 0 64 64" fill="none" stroke="#221d19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h30a6 6 0 1 0-6-6M8 32h42a6 6 0 1 1-6 6M8 42h22"/><path d="M10 10 L54 54" stroke="#D9772B" stroke-width="5"/></svg></div><div class="t klab">BLOCKED.</div></div>
@@ -127,7 +127,7 @@ html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; 
     <div id="rrows"></div>
     <div style="position:absolute;left:34px;right:34px;top:384px;border-top:3px dashed #D8CFC4"></div>
     <div class="rrow" style="top:404px"><div class="klab" style="color:var(--ink)">TOTAL</div><div id="rTot" style="font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--orange);font-variant-numeric:tabular-nums">$0</div></div>
-    <div class="rrow" id="perCar" style="top:474px;justify-content:flex-end"><svg width="56" height="22" viewBox="0 0 800 270" style="margin-right:12px"><use href="#mini"/></svg><div class="klab">PER CAR.</div></div>
+    <div class="rrow" id="perCar" style="top:474px;justify-content:flex-end"><svg width="56" height="22" viewBox="0 0 800 290" style="margin-right:12px"><use href="#mini"/></svg><div class="klab">PER CAR.</div></div>
     <svg style="position:absolute;left:0;bottom:0" width="420" height="14"><path id="zig" fill="#E8E2DA"/></svg>
   </div></div>
  </div>
@@ -151,12 +151,12 @@ html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; 
 
  <svg class="a" id="leads" width="1080" height="1350">
   <g stroke="#221d19" stroke-width="2.5" fill="#221d19"><g id="ld1"><circle cx="540" cy="884" r="6"/><line x1="540" y1="884" x2="540" y2="664"/></g>
-   <g id="ld2"><circle cx="440" cy="742" r="6"/><line x1="440" y1="742" x2="440" y2="632"/></g>
-   <g id="ld3"><circle cx="532" cy="760" r="6"/><line x1="532" y1="760" x2="540" y2="600"/></g>
+   <g id="ld2"><circle cx="524" cy="704" r="6"/><line x1="524" y1="704" x2="524" y2="634"/></g>
+   <g id="ld3"><circle cx="525" cy="770" r="6"/><line x1="525" y1="770" x2="540" y2="600"/></g>
    <g id="ld4"><circle cx="606" cy="740" r="6"/><line x1="606" y1="740" x2="700" y2="690"/></g></g>
  </svg>
  <div class="klab cap" id="lb1" style="left:540px;top:634px">TRUCK FRAME.</div>
- <div class="klab cap" id="lb2" style="left:440px;top:602px">THE PRESIDENT.</div>
+ <div class="klab cap" id="lb2" style="left:524px;top:604px">THE PRESIDENT.</div>
  <div class="klab cap" id="lb3" style="left:540px;top:570px">ARMOR.</div>
  <div class="klab a" id="lb4" style="left:712px;top:670px">RUN-FLAT INSERT.</div>
 
@@ -216,72 +216,85 @@ function fitBigs() { document.querySelectorAll('.big .inner').forEach(n => { con
   if (w > 950) n.parentElement.style.fontSize = Math.floor(178 * 950 / w) + 'px'; }); }
 
 // ---------- builders ----------
-const BODY = 'M28 200 L28 150 Q30 126 62 120 L190 110 L250 58 Q258 48 274 47 L548 45 Q574 45 590 58 L652 106 L748 114 Q776 118 780 140 L782 196 Q782 212 766 212 L44 212 Q28 212 28 200 Z';
-const GLASS = 'M262 62 Q266 56 276 56 L546 54 Q566 54 578 66 L626 106 L206 112 Z';
-function wheel(id, cx, cy, r) {
-  let slots = ''; for (let k = 0; k < 5; k++) slots += `<ellipse cx="0" cy="${(-r * .36).toFixed(1)}" rx="${(r * .1).toFixed(1)}" ry="${(r * .17).toFixed(1)}" fill="#5f5850" transform="rotate(${k * 72})"/>`;
-  return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="#1d1916"/><circle r="${r * .9}" fill="none" stroke="#2e2824" stroke-width="${r * .06}"/>
-    <g id="${id}"><circle r="${r * .62}" fill="url(#rimG)"/>${slots}<circle r="${r * .15}" fill="#6b645d"/><circle r="${r * .62}" fill="none" stroke="#8a837b" stroke-width="2"/></g></g>`;
+const BODY = 'M26 224 L26 132 Q26 112 46 110 L168 104 L236 50 Q244 42 258 42 L572 42 Q588 42 596 52 L644 106 L766 112 Q790 114 792 136 L792 224 Q792 240 776 240 L42 240 Q26 240 26 224 Z';
+const GLASS = 'M188 110 L246 58 Q252 52 262 52 L566 52 Q578 52 586 62 L626 108 Z';
+function wheel(id, cx, cy, r, rim = .58) {
+  let slots = ''; for (let k = 0; k < 5; k++) slots += `<ellipse cx="0" cy="${(-r * rim * .58).toFixed(1)}" rx="${(r * .09).toFixed(1)}" ry="${(r * .15).toFixed(1)}" fill="#5f5850" transform="rotate(${k * 72})"/>`;
+  return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="#1d1916"/><circle r="${r * .9}" fill="none" stroke="#2e2824" stroke-width="${r * .05}"/><circle r="${r * .78}" fill="none" stroke="#28221e" stroke-width="${r * .03}"/>
+    <g id="${id}"><circle r="${r * rim}" fill="url(#rimG)"/>${slots}<circle r="${r * .14}" fill="#6b645d"/><circle r="${r * rim}" fill="none" stroke="#8a837b" stroke-width="2"/></g></g>`;
+}
+// Trump look-alike: swept blond hair, dark suit, white shirt, red tie (no facial features)
+function potus(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 34 Q-22 14 0 14 Q22 14 24 34 Z" fill="#232a3a"/><path d="M-7 14 L0 26 L7 14 Z" fill="#fff"/><path d="M-2.5 17 L2.5 17 L3.5 32 L0 35 L-3.5 32 Z" fill="#C8102E"/>
+    <ellipse cx="0" cy="0" rx="11" ry="13" fill="#E8BE9A"/><path d="M-12 -2 Q-13 -15 0 -15 Q12 -15 14 -6 Q15 0 12 2 Q9 -7 0 -8 Q-7 -8 -12 -2 Z" fill="#E6B655"/><path d="M8 -12 Q17 -10 16 -2" stroke="#E6B655" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+}
+function usFlag(px, top, dir = -1) { // pole at px, flag trails toward dir
+  const w = 50 * dir, h = 32; let st = '';
+  for (let i = 0; i < 7; i++) st += `<rect x="${dir < 0 ? px + w : px}" y="${top + i * h / 6.5}" width="${Math.abs(w)}" height="${h / 13}" fill="#B22234"/>`;
+  return `<line x1="${px}" y1="${top + 60}" x2="${px}" y2="${top - 4}" stroke="#b9b2aa" stroke-width="3"/><g class="fc"><rect x="${dir < 0 ? px + w : px}" y="${top}" width="${Math.abs(w)}" height="${h}" fill="#fff"/>${st}
+    <rect x="${dir < 0 ? px - 22 : px}" y="${top}" width="22" height="${h * 7 / 13}" fill="#3C3B6E"/>${[0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${(dir < 0 ? px - 18 : px + 4) + c * 6.5}" cy="${top + 3.5 + r * 5.5}" r="1.3" fill="#fff"/>`).join('')).join('')}</g>`;
 }
 function carSVG(id, o = {}) {
-  const pax = `<g id="${id}pax" opacity="0"><circle cx="300" cy="80" r="14" fill="#9b938a"/><path d="M278 112 Q280 96 300 96 Q320 96 322 112 Z" fill="#9b938a"/></g>`;
-  const flag = `<g id="${id}flag" style="transform-origin:705px 118px;transform-box:view-box"><line x1="705" y1="118" x2="705" y2="66" stroke="#8a837b" stroke-width="3"/>
-    <g id="${id}flagC"><path d="M705 68 Q684 62 663 68 L663 94 Q684 88 705 94 Z" fill="#F3EDE4"/><g stroke="#3a332d" stroke-width="2.4" opacity=".75"><path d="M690 73 Q676 70 663 74"/><path d="M705 80 Q684 75 663 80"/><path d="M705 87 Q684 82 663 87"/></g><rect x="691" y="68" width="14" height="11" fill="#3a332d"/></g></g>`;
-  const solid = `<g clip-path="url(#bodyClip)"><rect x="0" y="0" width="800" height="270" fill="url(#bodyG)"/><circle cx="175" cy="205" r="66" fill="#0f0c0a"/><circle cx="630" cy="205" r="66" fill="#0f0c0a"/>
-      <rect x="40" y="196" width="740" height="16" fill="rgba(0,0,0,.3)"/></g>
-    <path d="${GLASS}" fill="url(#glassG)"/>${pax}<path d="M300 56 L352 55 L294 111 L242 111 Z" fill="rgba(255,255,255,.08)"/><path d="M470 55 L500 54 L452 109 L422 109 Z" fill="rgba(255,255,255,.06)"/>
-    <g stroke="#2a241f" stroke-width="14"><line x1="340" y1="54" x2="340" y2="112"/><line x1="452" y1="53" x2="452" y2="110"/></g>
-    <g stroke="#0c0908" stroke-width="2" opacity=".8"><path d="M340 112 V204"/><path d="M452 110 V204"/><path d="M566 108 V204"/><path d="M206 113 V204"/></g>
-    <path d="M196 115 L746 119" stroke="rgba(255,255,255,.2)" stroke-width="2"/><path d="M278 50 L546 48" stroke="rgba(255,255,255,.22)" stroke-width="3"/>
-    <rect x="410" y="126" width="26" height="6" rx="3" fill="#6a625a"/><rect x="524" y="124" width="26" height="6" rx="3" fill="#6a625a"/>
-    <rect x="754" y="124" width="22" height="14" rx="5" fill="#EFE7DA"/><rect x="774" y="148" width="8" height="42" rx="2" fill="#0c0908"/>
-    <rect x="28" y="128" width="9" height="18" rx="3" fill="#7d3a2c"/><path d="M600 96 L620 90 L626 101 L606 105 Z" fill="#2a241f"/>
-    ${o.flag ? flag : ''}<circle id="${id}glow" cx="780" cy="131" r="60" fill="url(#glowG)" opacity="0"/>`;
+  const pax = `<g id="${id}pax" opacity="0">${potus(384, 80, 1)}</g>`;
+  const flag = `<g id="${id}flag" style="transform-origin:740px 110px;transform-box:view-box;transform:scale(1.25)"><g id="${id}flagC">${usFlag(740, 50)}</g></g>`;
+  const solid = `<g clip-path="url(#bodyClip)"><rect x="0" y="0" width="800" height="270" fill="url(#bodyG)"/><circle cx="168" cy="214" r="78" fill="#0f0c0a"/><circle cx="650" cy="214" r="78" fill="#0f0c0a"/>
+      <rect x="26" y="222" width="770" height="18" fill="rgba(0,0,0,.35)"/></g>
+    <path d="${GLASS}" fill="url(#glassG)"/>${pax}<path d="M330 52 L372 52 L330 108 L288 108 Z" fill="rgba(255,255,255,.07)"/><path d="M500 52 L526 52 L486 108 L460 108 Z" fill="rgba(255,255,255,.06)"/>
+    <g stroke="#2a241f" stroke-width="16"><line x1="312" y1="50" x2="312" y2="112"/><line x1="456" y1="50" x2="456" y2="110"/></g>
+    <g stroke="#0c0908" stroke-width="2" opacity=".8"><path d="M312 112 V232"/><path d="M456 112 V232"/><path d="M596 110 V232"/><path d="M186 112 V232"/></g>
+    <path d="M182 116 L780 118" stroke="rgba(255,255,255,.2)" stroke-width="2"/><path d="M262 46 L568 46" stroke="rgba(255,255,255,.22)" stroke-width="3"/>
+    <path d="M40 170 L784 172" stroke="rgba(255,255,255,.07)" stroke-width="3"/>
+    <rect x="412" y="132" width="30" height="7" rx="3.5" fill="#6a625a"/><rect x="552" y="130" width="30" height="7" rx="3.5" fill="#6a625a"/>
+    <rect x="772" y="122" width="20" height="28" rx="5" fill="#EFE7DA"/><g fill="#6a625a"><rect x="786" y="156" width="7" height="54" rx="2"/></g>
+    <rect x="756" y="216" width="38" height="20" rx="7" fill="#0c0908"/><rect x="26" y="216" width="30" height="20" rx="7" fill="#0c0908"/>
+    <rect x="26" y="122" width="10" height="34" rx="3" fill="#7d3a2c"/><path d="M606 94 L630 88 L636 102 L612 106 Z" fill="#2a241f"/>
+    ${o.flag ? flag : ''}<circle id="${id}glow" cx="792" cy="136" r="64" fill="url(#glowG)" opacity="0"/>`;
   const xray = `<path d="${BODY}" fill="rgba(251,248,244,.5)" stroke="#7a7068" stroke-width="2.5" stroke-dasharray="9 7"/><path d="${GLASS}" fill="none" stroke="#a39b92" stroke-width="2" stroke-dasharray="6 6"/>
-    <g fill="#3a332d"><rect x="58" y="180" width="704" height="18" rx="4"/>${[100, 250, 400, 520, 720].map(x => `<rect x="${x}" y="172" width="12" height="34" rx="3"/>`).join('')}
-      <rect x="652" y="122" width="100" height="56" rx="9"/><rect x="230" y="170" width="430" height="8" rx="4" fill="#5a524b"/><circle cx="175" cy="205" r="22"/></g>
-    <g stroke="#3a332d" stroke-width="5" fill="none"><path d="M120 176 Q175 160 230 176"/><path d="M575 176 Q630 160 685 176"/></g>
-    <g fill="#EDE6DC">${[0, 1, 2, 3].map(k => `<rect x="${666 + k * 22}" y="132" width="14" height="22" rx="3"/>`).join('')}</g>`;
-  if (o.xray) return `<ellipse cx="405" cy="262" rx="400" ry="16" fill="url(#shG)"/>
+    <g fill="#3a332d"><rect x="48" y="196" width="736" height="20" rx="4"/>${[90, 250, 400, 540, 740].map(x => `<rect x="${x}" y="188" width="13" height="36" rx="3"/>`).join('')}
+      <rect x="666" y="124" width="108" height="66" rx="9"/><rect x="230" y="186" width="420" height="9" rx="4" fill="#5a524b"/><circle cx="168" cy="214" r="26"/></g>
+    <g stroke="#3a332d" stroke-width="5" fill="none"><path d="M106 192 Q168 174 230 192"/><path d="M588 192 Q650 174 712 192"/></g>
+    <g fill="#EDE6DC">${[0, 1, 2, 3].map(k => `<rect x="${682 + k * 22}" y="136" width="14" height="26" rx="3"/>`).join('')}</g>`;
+  const W2 = wheel(id + 'w0', 168, 214, 66) + wheel(id + 'w1', 650, 214, 66);
+  if (o.xray) return `<ellipse cx="410" cy="282" rx="410" ry="16" fill="url(#shG)"/>
     <defs><clipPath id="${id}cS"><rect id="${id}cSr" x="-200" y="-200" width="2000" height="700"/></clipPath><clipPath id="${id}cX"><rect id="${id}cXr" x="-200" y="-200" width="0" height="700"/></clipPath></defs>
     <g clip-path="url(#${id}cS)">${solid}</g><g clip-path="url(#${id}cX)">${xray}</g>
-    <g id="${id}beam" opacity="0"><rect x="-6" y="-10" width="12" height="290" fill="rgba(217,119,43,.18)"/><line x1="0" y1="-10" x2="0" y2="280" stroke="#D9772B" stroke-width="3"/></g>
-    ${wheel(id + 'w0', 175, 205, 54)}${wheel(id + 'w1', 630, 205, 54)}`;
-  return `<ellipse cx="405" cy="262" rx="400" ry="16" fill="url(#shG)"/>${solid}${wheel(id + 'w0', 175, 205, 54)}${wheel(id + 'w1', 630, 205, 54)}`;
+    <g id="${id}beam" opacity="0"><rect x="-6" y="0" width="12" height="300" fill="rgba(217,119,43,.18)"/><line x1="0" y1="0" x2="0" y2="300" stroke="#D9772B" stroke-width="3"/></g>${W2}`;
+  return `<ellipse cx="410" cy="282" rx="410" ry="16" fill="url(#shG)"/>${solid}${W2}`;
 }
 function carCut(id) {
-  return `<ellipse cx="405" cy="262" rx="400" ry="16" fill="url(#shG)"/>
+  return `<ellipse cx="410" cy="282" rx="410" ry="16" fill="url(#shG)"/>
    <path d="${BODY}" fill="#EFE8DE"/>
-   <g clip-path="url(#bodyClip)"><circle cx="175" cy="205" r="66" fill="#3a332d"/><circle cx="630" cy="205" r="66" fill="#3a332d"/></g>
-   <rect x="664" y="124" width="96" height="70" rx="8" fill="#DCD3C7" stroke="#a39b92" stroke-width="2" stroke-dasharray="6 5"/>
-   <path d="M196 190 L560 190" stroke="#a39b92" stroke-width="3"/>
+   <g clip-path="url(#bodyClip)"><circle cx="168" cy="214" r="78" fill="#3a332d"/><circle cx="650" cy="214" r="78" fill="#3a332d"/></g>
+   <rect x="664" y="120" width="112" height="76" rx="8" fill="#DCD3C7" stroke="#a39b92" stroke-width="2" stroke-dasharray="6 5"/>
+   <path d="M186 226 L592 226" stroke="#a39b92" stroke-width="3"/>
    <g id="${id}glass"><path d="${GLASS}" fill="rgba(170,192,200,.4)" stroke="#221d19" stroke-width="3"/></g>
-   <path d="M250 188 L250 126 Q250 116 262 116 L276 116 Q288 116 288 128 L288 168 L336 168 Q344 168 344 178 L344 188 Z" fill="#cbbfb0" stroke="#3a332d" stroke-width="2"/>
-   <circle cx="306" cy="84" r="15" fill="#3a332d"/><path d="M286 168 L288 116 Q290 102 306 102 Q322 102 324 116 L326 168 Z" fill="#3a332d"/>
-   <rect x="446" y="56" width="12" height="134" fill="#3a332d" opacity=".55"/>
-   <path d="M560 188 L560 124 Q560 114 572 114 L584 114 Q596 114 596 126 L596 168 L632 168 L632 188 Z" fill="#cbbfb0" stroke="#3a332d" stroke-width="2"/>
-   <circle cx="612" cy="86" r="14" fill="#7a7068"/><path d="M596 168 L598 118 Q600 104 612 104 Q624 104 626 118 L628 168 Z" fill="#7a7068"/>
-   <path d="M640 118 L660 142" stroke="#3a332d" stroke-width="6" stroke-linecap="round"/>
-   <path id="${id}pipe" d="M190 166 L226 166 Q238 166 238 178 L238 182 Q238 194 250 194 L356 194 Q366 194 366 184 L366 140" stroke="#7a7068" stroke-width="4" fill="none"/>
-   <rect x="356" y="132" width="20" height="10" rx="3" fill="#7a7068"/>
-   <rect x="56" y="148" width="124" height="34" rx="17" fill="url(#steelG)" stroke="#3a332d" stroke-width="2"/><rect x="178" y="158" width="14" height="14" rx="3" fill="#5a524b"/>
-   <rect id="${id}o2" x="52" y="144" width="132" height="42" rx="21" fill="none" stroke="#D9772B" stroke-width="4" opacity="0"/>
+   <path d="M330 226 L330 136 Q330 124 344 124 L356 124 Q370 124 370 138 L370 186 L424 186 Q434 186 434 196 L434 226 Z" fill="#cbbfb0" stroke="#3a332d" stroke-width="2"/>
+   <path d="M372 186 L374 112 L410 112 L412 186 Z" fill="#232a3a"/>${potus(392, 82, 1.15)}
+   <rect x="450" y="52" width="12" height="174" fill="#3a332d" opacity=".55"/>
+   <path d="M566 226 L566 132 Q566 120 580 120 L592 120 Q604 120 604 134 L604 186 L640 186 L640 226 Z" fill="#cbbfb0" stroke="#3a332d" stroke-width="2"/>
+   <circle cx="620" cy="84" r="13" fill="#7a7068"/><path d="M604 186 L606 112 Q608 98 620 98 Q632 98 634 112 L636 186 Z" fill="#7a7068"/>
+   <path d="M650 116 L668 146" stroke="#3a332d" stroke-width="6" stroke-linecap="round"/>
+   <path id="${id}pipe" d="M186 188 L222 188 Q234 188 234 200 L234 210 Q234 222 246 222 L436 222 Q446 222 446 212 L446 152" stroke="#7a7068" stroke-width="4" fill="none"/>
+   <rect x="436" y="144" width="20" height="10" rx="3" fill="#7a7068"/>
+   <rect x="48" y="170" width="124" height="36" rx="18" fill="url(#steelG)" stroke="#3a332d" stroke-width="2"/><rect x="172" y="181" width="14" height="14" rx="3" fill="#5a524b"/>
+   <rect id="${id}o2" x="44" y="166" width="132" height="44" rx="22" fill="none" stroke="#D9772B" stroke-width="4" opacity="0"/>
    <g id="${id}flow">${[0, 1, 2, 3, 4, 5].map(k => `<circle id="${id}f${k}" r="5" fill="#D9772B"/>`).join('')}</g>
    <path d="${BODY}" fill="none" stroke="#221d19" stroke-width="5"/>
-   <path id="${id}seal" d="M206 113 L262 60 Q266 53 277 53 L546 51 Q568 51 581 64 L630 107 L656 110 L656 204 L200 204 L200 118 Z" fill="none" stroke="#D9772B" stroke-width="6" stroke-linejoin="round"/>
-   ${wheel(id + 'w0', 175, 205, 54)}${wheel(id + 'w1', 630, 205, 54)}`;
+   <path id="${id}seal" d="M186 114 L246 54 Q252 48 262 48 L566 48 Q580 48 588 58 L632 106 L656 110 L656 234 L178 234 L178 118 Z" fill="none" stroke="#D9772B" stroke-width="6" stroke-linejoin="round"/>
+   ${wheel(id + 'w0', 168, 214, 66)}${wheel(id + 'w1', 650, 214, 66)}`;
 }
 function suvSVG(id) {
-  return `<ellipse cx="270" cy="262" rx="270" ry="14" fill="url(#shG)"/><g clip-path="url(#suvClip)"><rect width="540" height="270" fill="url(#bodyG)"/><circle cx="120" cy="205" r="62" fill="#0f0c0a"/><circle cx="420" cy="205" r="62" fill="#0f0c0a"/></g>
-    <path d="M120 46 L404 46 L438 98 L96 100 Z" fill="url(#glassG)"/><g stroke="#2a241f" stroke-width="12"><line x1="200" y1="44" x2="200" y2="100"/><line x1="310" y1="44" x2="310" y2="100"/></g>
-    <rect x="496" y="112" width="18" height="12" rx="4" fill="#EFE7DA"/>${wheel(id + 'w0', 120, 205, 50)}${wheel(id + 'w1', 420, 205, 50)}`;
+  return `<ellipse cx="290" cy="282" rx="290" ry="14" fill="url(#shG)"/><g clip-path="url(#suvClip)"><rect width="580" height="270" fill="url(#bodyG)"/><circle cx="128" cy="220" r="72" fill="#0f0c0a"/><circle cx="456" cy="220" r="72" fill="#0f0c0a"/></g>
+    <path d="M140 46 L432 46 L466 100 L110 102 Z" fill="url(#glassG)"/><g stroke="#2a241f" stroke-width="13"><line x1="226" y1="44" x2="226" y2="102"/><line x1="340" y1="44" x2="340" y2="102"/></g>
+    <path d="M30 168 L550 168" stroke="rgba(255,255,255,.08)" stroke-width="3"/><rect x="536" y="112" width="18" height="16" rx="4" fill="#EFE7DA"/><rect x="530" y="212" width="26" height="18" rx="6" fill="#0c0908"/>
+    ${wheel(id + 'w0', 128, 220, 60)}${wheel(id + 'w1', 456, 220, 60)}`;
 }
 // mini car symbol for the receipt
 { const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', 0); s.setAttribute('height', 0); s.style.position = 'absolute';
-  s.innerHTML = `<defs><g id="mini"><path d="${BODY}" fill="#7a7068"/><circle cx="175" cy="210" r="50" fill="#7a7068"/><circle cx="630" cy="210" r="50" fill="#7a7068"/></g></defs>`; $('stage').appendChild(s); }
+  s.innerHTML = `<defs><g id="mini"><path d="${BODY}" fill="#7a7068"/><circle cx="168" cy="220" r="62" fill="#7a7068"/><circle cx="650" cy="220" r="62" fill="#7a7068"/></g></defs>`; $('stage').appendChild(s); }
 
 $('car1').innerHTML = carSVG('c1', { xray: true, flag: true });
-$('car2').innerHTML = carSVG('c2');
+$('car2').innerHTML = carSVG('c2', { flag: true });
 $('car4').innerHTML = carCut('c4');
 // S1 road
 { let r = `<rect x="0" y="957" width="1080" height="170" fill="rgba(58,51,45,.07)"/><line x1="0" y1="958" x2="1080" y2="958" stroke="#a39b92" stroke-width="3"/>`;
@@ -296,8 +309,8 @@ $('car4').innerHTML = carCut('c4');
   g += `<line id="needle" x1="540" y1="1110" x2="540" y2="1000" stroke="#221d19" stroke-width="6" stroke-linecap="round"/><circle cx="540" cy="1110" r="12" fill="#221d19"/>`;
   $('gauge').innerHTML = g;
   // armor plates over the three side doors (car2 is at translate(180 647) scale .9)
-  const PL = [[206, 340], [340, 452], [452, 566]]; let p = '';
-  PL.forEach(([a, b], k) => { const x = 180 + a * .9 + 3, w = (b - a) * .9 - 6, y = 647 + 116 * .9, h = 84 * .9;
+  const PL = [[188, 312], [312, 456], [456, 596]]; let p = '';
+  PL.forEach(([a, b], k) => { const x = 180 + a * .9 + 3, w = (b - a) * .9 - 6, y = 628 + 122 * .9, h = 104 * .9;
     p += `<g id="pl${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#steelG)" stroke="#5a524b" stroke-width="2"/>
       ${[0, 1].map(i => [0, 1].map(j => `<circle cx="${x + 12 + i * (w - 24)}" cy="${y + 12 + j * (h - 24)}" r="4" fill="#7a7068"/>`).join('')).join('')}
       <rect x="${x + 16}" y="${y + h / 2 - 3}" width="${w - 32}" height="6" rx="3" fill="rgba(255,255,255,.35)"/></g>`; });
@@ -337,7 +350,7 @@ $('car4').innerHTML = carCut('c4');
 // S7 lanes, beasts, escorts, pills, question marks
 { let l = ''; [640, 820, 1000].forEach((y, k) => { l += `<g id="lane${k}"><line x1="0" y1="${y + 2}" x2="1080" y2="${y + 2}" stroke="#a39b92" stroke-width="3"/>`;
     for (let i = 0; i < 5; i++) l += `<rect id="d7_${k}_${i}" y="${y + 22}" width="80" height="8" rx="4" fill="#fff" opacity=".8"/>`; l += '</g>'; }); $('lanes').innerHTML = l;
-  let b = ''; for (let k = 0; k < 3; k++) b += `<g id="bst${k}">${carSVG('b' + k)}</g>`; $('beasts').innerHTML = b;
+  let b = ''; for (let k = 0; k < 3; k++) b += `<g id="bst${k}">${carSVG('b' + k, { flag: true })}</g>`; $('beasts').innerHTML = b;
   $('esc').innerHTML = `<g id="es0">${suvSVG('e0')}</g><g id="es1">${suvSVG('e1')}</g>`;
   const P = [['8 IN', 'DOORS'], ['5 IN', 'GLASS'], ['', 'SEALED CABIN'], ['', 'RUN-FLATS']]; let p = '';
   P.forEach((q, i) => p += `<div class="pill" id="pi${i}">${q[0] ? `<b>${q[0]}</b>` : ''}${q[1]}</div>`); $('pills').innerHTML = p;
@@ -397,24 +410,24 @@ function seek(t) {
   let l1 = 0, l2 = 0;
   if (ON.s1) {
     const bob = Math.sin(t * 9) * 1.5 + Math.sin(t * 2.3) * 2;
-    $('car1').setAttribute('transform', `translate(140 ${(700 + bob).toFixed(1)})`);
+    $('car1').setAttribute('transform', `translate(140 ${(677 + bob).toFixed(1)})`);
     rot('c1w0', t * 520); rot('c1w1', t * 520);
     dashes('d1_', 6, t, 1100, 220);
     for (let i = 0; i < 7; i++) { const ph = ((t * 1.6 + rnd(i) * 7) % 1), y = 600 + rnd(i + 3) * 330, x = 1120 - ph * 1400, len = 60 + rnd(i + 6) * 120;
       attr($('sp1_' + i), { x1: x, y1: y, x2: x + len, y2: y, opacity: (Math.sin(ph * Math.PI) * .55).toFixed(2) }); }
     // X-ray sweep on "Underneath", back again before "This is the car"
-    const sIn = prog(t, wt(5) - 0.1, 1.2, 'io'), sOut = prog(t, wt(11) - 0.75, 0.6, 'io'), sx = lerp(-30, 830, sIn) - (sIn >= 1 ? 860 * sOut : 0);
+    const sIn = prog(t, wt(5) - 0.1, 1.2, 'io'), sOut = prog(t, wt(11) - 0.75, 0.6, 'io'), sx = lerp(-30, 840, sIn) - (sIn >= 1 ? 870 * sOut : 0);
     $('c1cSr').setAttribute('x', sx.toFixed(1)); $('c1cXr').setAttribute('width', (sx + 200).toFixed(1));
     $('c1beam').setAttribute('transform', `translate(${sx.toFixed(1)} 0)`); $('c1beam').setAttribute('opacity', ((sIn > 0 && sIn < 1) || (sOut > 0 && sOut < 1) ? 1 : 0));
     l1 = prog(t, wt(10) - 0.1, 0.35) * (1 - prog(t, wt(11) - 0.9, 0.3));
     // flags pop on "U.S."
     const fp = prog(t, wt(17) - 0.1, 0.55, 'back');
-    $('c1flag').style.transform = `scale(1.7, ${(1.7 * fp).toFixed(3)})`; $('c1flag').style.opacity = clamp(fp * 3);
+    $('c1flag').style.transform = `scale(1.25, ${(1.25 * fp).toFixed(3)})`; $('c1flag').style.opacity = clamp(fp * 3);
     $('c1flagC').setAttribute('transform', `skewY(${(Math.sin(t * 8) * 3).toFixed(2)})`);
-    $('c1flagC').style.transformOrigin = '705px 80px';
+    $('c1flagC').style.transformOrigin = '740px 66px';
     // push into the rear window on "Donald Trump", silhouette appears, then back out
     const push = prog(t, wt(19) - 0.25, 0.7, 'io'), back = prog(t, wt(27) - 0.1, 0.7, 'io'), z = 1 + .75 * push * (1 - back);
-    $('s1cam').style.transformOrigin = '440px 785px'; $('s1cam').style.transform = `scale(${z.toFixed(4)})`;
+    $('s1cam').style.transformOrigin = '524px 770px'; $('s1cam').style.transform = `scale(${z.toFixed(4)})`;
     $('c1pax').setAttribute('opacity', (prog(t, wt(20) - 0.1, 0.4) * (1 - .6 * back)).toFixed(2));
     l2 = prog(t, wt(20), 0.35) * (1 - prog(t, wt(24), 0.3));
     // headlights flash on "Beast"
@@ -431,7 +444,7 @@ function seek(t) {
     const land = t - (wt(36) + 0.1), dip = land > 0 ? Math.sin(land * 14) * Math.exp(-land * 5) * 6 : 0;
     let drop = 0; for (let k = 0; k < 3; k++) { const d = t - (wt(49) - 0.6 + k * 0.12 + 0.32); if (d > 0) drop += Math.sin(d * 16) * Math.exp(-d * 6) * 5; }
     const sq = clamp(drop, -3, 8) + dip;
-    $('car2').setAttribute('transform', `translate(${(180 + cx).toFixed(1)} ${(647 + sq).toFixed(1)}) scale(.9)`);
+    $('car2').setAttribute('transform', `translate(${(180 + cx).toFixed(1)} ${(628 + sq).toFixed(1)}) scale(.9)`);
     rot('c2w0', -cx * 1.1); rot('c2w1', -cx * 1.1);
     $('platform').setAttribute('transform', `translate(0 ${(Math.max(0, sq) * .5).toFixed(1)})`);
     const w1 = prog(t, wt(41) - 0.1, 1.1, 'out'), w0 = prog(t, wt(36), 0.5, 'out'), w2 = prog(t, wt(49) - 0.1, 0.5, 'back');
@@ -488,7 +501,7 @@ function seek(t) {
   // ===== S4: cutaway cabin: window won't move, seal line, outside air bounces, oxygen flows =====
   if (ON.s4) {
     rot('c4w0', t * 60); rot('c4w1', t * 60);
-    $('car4').setAttribute('transform', `translate(80 ${(702 + Math.sin(t * 1.4) * 3).toFixed(1)}) scale(1.15)`);
+    $('car4').setAttribute('transform', `translate(80 ${(678 + Math.sin(t * 1.4) * 3).toFixed(1)}) scale(1.15)`);
     const jig = t > wt(74) && t < wt(74) + 0.5 ? Math.sin((t - wt(74)) * 60) * 2.5 * (1 - (t - wt(74)) / .5) : 0;
     $('c4glass').setAttribute('transform', `translate(0 ${jig.toFixed(2)})`);
     const seal = prog(t, wt(79) - 0.1, 1.0, 'io'); const sp = $('c4seal'), sl = 1700; sp.setAttribute('stroke-dasharray', sl); sp.setAttribute('stroke-dashoffset', (sl * (1 - seal)).toFixed(1));
@@ -502,7 +515,7 @@ function seek(t) {
     // outside air: grey particles drift in, bounce off the shell
     const aO = prog(t, wt(82) - 0.3, 0.5) * (1 - prog(t, wt(92), 0.6));
     for (let i = 0; i < 34; i++) { const an = rnd(i) * Math.PI * 2, per = 1.6 + rnd(i + 7) * .8, ph = ((t + rnd(i + 3) * per) % per) / per, tri = 1 - Math.abs(ph * 2 - 1);
-      const k = lerp(1.7, 1.0, tri), x = 545 + Math.cos(an) * 480 * k, y = 878 + Math.sin(an) * 150 * k;
+      const k = lerp(1.7, 1.0, tri), x = 550 + Math.cos(an) * 490 * k, y = 862 + Math.sin(an) * 170 * k;
       attr($('ap' + i), { cx: x.toFixed(1), cy: Math.max(640, y).toFixed(1), opacity: (aO * (.35 + .5 * tri)).toFixed(2) }); }
     // oxygen: tank glows, dots flow along the pipe into the cabin
     const o2 = prog(t, wt(92) - 0.1, 0.4); $('c4o2').setAttribute('opacity', (o2 * (.6 + .4 * Math.sin(t * 6))).toFixed(2));
@@ -571,13 +584,13 @@ function seek(t) {
       Y[a] = lerp(ya, yb, p); Y[b] = lerp(yb, ya, p); XO[a] = Math.sin(p * Math.PI) * 90; XO[b] = -Math.sin(p * Math.PI) * 90;
       if (p >= 1) { const s = slots[a]; slots[a] = slots[b]; slots[b] = s; } }
     for (let k = 0; k < 3; k++) { const vis = k === 0 ? 1 : clamp(clone * 3), bob = Math.sin(t * 8 + k) * 1.2;
-      $('bst' + k).setAttribute('transform', `translate(${(cxs + XO[k]).toFixed(1)} ${(Y[k] - 259 * S + bob).toFixed(1)}) scale(${S})`); $('bst' + k).style.opacity = vis;
+      $('bst' + k).setAttribute('transform', `translate(${(cxs + XO[k]).toFixed(1)} ${(Y[k] - 280 * S + bob).toFixed(1)}) scale(${S})`); $('bst' + k).style.opacity = vis;
       rot('b' + k + 'w0', t * 400); rot('b' + k + 'w1', t * 400); }
     $('b0pax').setAttribute('opacity', (prog(t, 49.0, 0.3) * (1 - prog(t, wt(155), 0.4))).toFixed(2));
     // escorts slide in front and behind on "never travels alone"
     const es = prog(t, wt(144) - 0.1, 0.8, 'out');
-    $('es0').setAttribute('transform', `translate(${lerp(-300, 86, es).toFixed(1)} ${(820 - 259 * S + Math.sin(t * 8.5) * 1.2).toFixed(1)}) scale(${S})`);
-    $('es1').setAttribute('transform', `translate(${lerp(1200, 774, es).toFixed(1)} ${(820 - 259 * S + Math.sin(t * 7.5) * 1.2).toFixed(1)}) scale(${S})`);
+    $('es0').setAttribute('transform', `translate(${lerp(-300, 82, es).toFixed(1)} ${(820 - 280 * S + Math.sin(t * 8.5) * 1.2).toFixed(1)}) scale(${S})`);
+    $('es1').setAttribute('transform', `translate(${lerp(1200, 768, es).toFixed(1)} ${(820 - 280 * S + Math.sin(t * 7.5) * 1.2).toFixed(1)}) scale(${S})`);
     for (let k = 0; k < 2; k++) { rot('e' + k + 'w0', t * 420); rot('e' + k + 'w1', t * 420); }
     // spec pills around the car, falling away on "defense"
     const PP = [[150, 560], [640, 560], [170, 880], [640, 880]];
@@ -585,7 +598,7 @@ function seek(t) {
       set($('pi' + i), clamp(p * 2) * (1 - f), `translate(${PP[i][0]}px, ${(PP[i][1] + f * 260 + Math.sin(t * 2 + i) * 4).toFixed(1)}px) rotate(${(f * (i % 2 ? 20 : -20)).toFixed(1)}deg) scale(${(.8 + .2 * p).toFixed(3)})`, f * 4); }
     // question marks above each lane
     for (let k = 0; k < 3; k++) { const p = prog(t, wt(161) + k * 0.1, 0.4, 'back');
-      set($('qm' + k), clamp(p * 2), `translate(540px, ${(LY[k] - 170 + Math.sin(t * 2.4 + k) * 5).toFixed(1)}px) scale(${p.toFixed(3)})`, 0); }
+      set($('qm' + k), clamp(p * 2), `translate(540px, ${(LY[k] - 190 + Math.sin(t * 2.4 + k) * 5).toFixed(1)}px) scale(${p.toFixed(3)})`, 0); }
   }
 
   // ===== S8: the file: values listed, then redacted; padlock stamp on "steel" =====

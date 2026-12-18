@@ -76,9 +76,16 @@ The person wants scripts that make people watch to the end, save, share, comment
 - **Clean text, always:** text (labels, captions, badges, counters, big words) must **never touch or overlap**
   objects, lines or other text. Keep clear space around every piece of text. If an object has to pass where a
   label is, fade the label out for that moment. Check this in the stills before sending the storyboard.
-- **Brands:** never draw a manufacturer's real logo, badge or grille emblem, or copy real documents or real
-  race footage. Draw generic cars that suggest the shape (a low wedge supercar, a boxy SUV) without
-  copying a trademarked design detail. Saying the car's name in the script is fine.
+- **Real look, always (the person's standing rule):** every car must look like the real car being talked about:
+  its real proportions, stance and shape, so anyone who knows the car recognises it ("The Beast" is tall, boxy, high
+  beltline with small windows, a blunt front and truck-size wheels, not a generic sedan). The same goes for every other
+  object (escort SUVs, flags, parts): draw it how it really looks. This applies to every video, not just one.
+- **Real people:** when the script names a real person, show a simple, recognisable look-alike character
+  (e.g. Trump: swept blond hair, dark suit, red tie), keeping the clean minimal style. Real flags use real colours
+  (US flag in red, white and blue); these are the only exceptions to the one-accent palette.
+- **Brands:** still never draw a manufacturer's real logo, badge or grille emblem, or copy real documents or real
+  race footage. Leave the crest off; everything else about the car's shape should match the real car.
+  Saying the car's name in the script is fine.
 
 ## Motion and storytelling
 
