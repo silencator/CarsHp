@@ -132,6 +132,7 @@ crash-test slow motion; a showroom configurator with cursor clicks (options addi
 
 | Video | Folder | Hero object | Devices used |
 |---|---|---|---|
+| The Beast: Why Nothing Gets Inside Trump's Car | `the-beast/` | Presidential limo (real Beast proportions), Trump look-alike, US flags | X-ray scan revealing the truck frame; push into rear window; car rolling onto a scale with a dial needle; armor plates dropping on doors; door swinging open to show its layered thickness; glass sheets stacking + bullet crack; cutaway cabin with icon card that flips (window/lock/air/O₂), orange seal trace, air particles bouncing off, oxygen flowing through a pipe; tire hit with sparks + run-flat cutaway; blood fridge opening; receipt printer with rolling total; motorcade with escorts, cloned cars and a lane-swap shell game; spec file redacted + padlock stamp |
 
 Add a row after every finished video.
 
